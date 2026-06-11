@@ -1,0 +1,168 @@
+<div class="f-title">KFZA – Kurzfragebogen zur Arbeitsanalyse</div>
+<div class="f-sub">{{ case().v }} {{ case().n }} · {{ case().firma || case().ab }}</div>
+
+@if (!submitted()) {
+  <!-- Fortschrittspanel -->
+  <div class="kfza-progress-panel">
+    <h4>Fortschritt</h4>
+    @for (g of groups; track g.id) {
+      @let gp = groupProgress(g.id);
+      <div class="kpg-group">
+        <div class="kpg-name" style="font-weight:700;margin-bottom:.25rem;">{{ g.label }}</div>
+        <div class="kpg-bar-wrap"><div class="kpg-bar" [style.width.%]="gp.pct"></div></div>
+        <div class="kpg-count" style="margin-bottom:.35rem;">{{ gp.answered }} / {{ gp.total }}</div>
+        @for (sub of g.subs; track sub.id) {
+          @let sp = subProgress(sub.questions);
+          <div style="padding-left:.6rem;margin-bottom:.2rem;">
+            <div style="font-size:.7rem;color:rgba(0,0,0,.5);display:flex;justify-content:space-between;">
+              <span>{{ sub.label }}</span><span>{{ sp.answered }}/{{ sp.total }}</span>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="kfza-wrap">
+    <div class="hint"><strong>Hinweis</strong>Alle Angaben sind freiwillig und dienen als Gesprächsgrundlage. 1-2 = grün (kein Handlungsbedarf), 3 = gelb, 4-5 = rot (Handlungsbedarf).</div>
+
+    <div class="sector-bar">
+      <label>Branche:</label>
+      <select [value]="sector()" (change)="sector.set($any($event.target).value)">
+        <option value="">Allgemein</option>
+        <option value="energie">Energie</option>
+        <option value="gala">Garten- und Landschaftsbau</option>
+        <option value="verkehr">Verkehr</option>
+      </select>
+      <span style="font-size:.78rem;color:rgba(0,0,0,.45);">Sektorspezifische Maßnahmen werden in der Auswertung berücksichtigt.</span>
+    </div>
+
+    @for (g of groups; track g.id) {
+      <div class="kfza-section-title">{{ g.label }}</div>
+      @for (sub of g.subs; track sub.id) {
+        <div class="kfza-sub-header">
+          <span class="kfza-sub-title-inline" style="grid-column:1/3;text-align:left;">{{ sub.label }}</span>
+          <div class="ksh-labels">
+            @for (l of labels(g.id); track $index) {
+              <span [innerHTML]="l"></span>
+            }
+          </div>
+          <span class="ksh-hb">Handlungs-<br>bedarf?</span>
+        </div>
+        @for (q of sub.questions; track q.id) {
+          <div class="kfza-q-row" [class]="rowClass(q.id)">
+            <span class="kfza-q-id">{{ q.id }}</span>
+            <span class="kfza-q-text">{{ q.text }}</span>
+            <div class="kfza-scale-row">
+              @for (v of scale; track v) {
+                <button class="kfza-btn" [attr.data-v]="v" [class.sel]="answers()[q.id] === v" (click)="select(q.id, v)">{{ v }}</button>
+              }
+            </div>
+            @let hb = handlungsbedarf(q.id);
+            <span class="kfza-handlung" [class]="hb.cls">{{ hb.text }}</span>
+          </div>
+        }
+      }
+    }
+
+    <div class="kfza-section-title">Sonstiges</div>
+    <div class="hint" style="font-size:.8rem"><strong>Weitere Belastungen</strong>Weitere Belastungen beschreiben und bewerten.</div>
+    <div>
+      @for (bel of customBels(); track $index) {
+        <div class="custom-bel">
+          <input type="text" placeholder="Beschreibung der psychischen Belastung" style="flex:1" [value]="bel.desc" (input)="setCustomDesc($index, $any($event.target).value)"/>
+          <div class="kfza-scale-row">
+            @for (v of scale; track v) {
+              <button class="kfza-btn" [attr.data-v]="v" [class.sel]="bel.value === v" (click)="setCustomValue($index, v)">{{ v }}</button>
+            }
+          </div>
+          @let chb = customHb(bel.value);
+          <span class="kfza-handlung" [class]="chb.cls">{{ chb.text }}</span>
+          @if ($index > 0) {
+            <button class="btn-remove" (click)="removeCustomBel($index)">✕</button>
+          }
+        </div>
+      }
+    </div>
+    <button class="btn-add-bel" (click)="addCustomBel()">+ Weitere Belastung hinzufügen</button>
+
+    <div class="factions" style="margin-top:2rem">
+      <button class="btn-s" [disabled]="!submitEnabled()" [style.opacity]="submitEnabled() ? '1' : '.5'" (click)="submit()">Zu den Ergebnissen</button>
+      <button class="btn-d">Entwurf speichern</button>
+    </div>
+  </div>
+} @else {
+  <!-- Ergebnisansicht -->
+  <div class="kfza-results">
+    <div class="kfza-tabs">
+      <button class="kfza-tab" [class.active]="activeTab() === 'gesp'" (click)="switchTab('gesp')">Gesprächsgrundlage</button>
+      <button class="kfza-tab" [class.active]="activeTab() === 'mass'" (click)="switchTab('mass')">Gesprächsimpulse &amp; Maßnahmen</button>
+    </div>
+
+    @if (activeTab() === 'gesp') {
+      <div>
+        @if (sector()) {
+          <span class="sector-badge">{{ sectorName() }}</span>
+        }
+        <div class="kfza-pie-wrap">
+          <canvas #kfzaChart width="160" height="160"></canvas>
+          <div class="kfza-pie-text">Bei <strong>{{ critCount() }}</strong> von insgesamt <strong>{{ totalQuestions }}</strong> Fragen wurde die psychische Belastung <span class="crit">kritisch</span> bewertet.</div>
+        </div>
+
+        @if (critCount() > 0) {
+          @for (g of criticalByGroup(); track g.label) {
+            <div class="measures-group-hd">{{ g.label }}</div>
+            <table class="measures-table">
+              <thead><tr><th>Frage</th><th>Mögliche Gründe</th><th>Gesprächsimpulse &amp; Maßnahmen</th></tr></thead>
+              <tbody>
+                @for (row of g.rows; track row.text) {
+                  <tr>
+                    <td>{{ row.text }}</td>
+                    <td><ul>@for (gr of row.grunde; track gr) {<li>{{ gr }}</li>}</ul></td>
+                    <td>
+                      <ul>
+                        @for (m of row.massnahmenAllg; track m) {<li>{{ m }}</li>}
+                        @for (m of row.massnahmenSektor; track m) {<li style="color:#3a8a7e;font-weight:500">{{ m }}</li>}
+                        @if (row.fallback) {<li>{{ row.fallback }}</li>}
+                      </ul>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          }
+        } @else {
+          <div class="hint"><strong>Kein kritischer Handlungsbedarf.</strong> Alle Bereiche wurden positiv bewertet.</div>
+        }
+      </div>
+    }
+
+    @if (activeTab() === 'mass') {
+      <div>
+        @if (critCount() > 0) {
+          <div class="hint"><strong>Maßnahmen dokumentieren</strong>Vereinbarte Maßnahmen gemeinsam im Gespräch festhalten.</div>
+          <table class="measures-table">
+            <thead><tr><th>Frage mit Handlungsbedarf</th><th>Maßnahme vereinbart?</th><th>Titel der Maßnahme</th></tr></thead>
+            <tbody>
+              @for (q of criticalQs(); track q.id) {
+                <tr>
+                  <td>{{ q.id }}: {{ q.text }}</td>
+                  <td>
+                    <label style="margin-right:.5rem;cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="ja" style="accent-color:var(--plum)"/> Ja</label>
+                    <label style="cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="nein" style="accent-color:var(--plum)"/> Nein</label>
+                  </td>
+                  <td><input type="text" placeholder="Maßnahme..." style="width:100%;padding:.4rem .65rem;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);font-family:var(--font);font-size:.82rem;background:var(--cream)"/></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+      </div>
+    }
+
+    <div class="factions" style="margin-top:1.5rem">
+      <button class="btn-s" (click)="saved()">Ergebnisse speichern</button>
+      <button class="btn-d" (click)="reset()">Neu ausfüllen</button>
+    </div>
+  </div>
+}

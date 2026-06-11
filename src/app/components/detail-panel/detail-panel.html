@@ -1,0 +1,39 @@
+<aside class="panel" [class.open]="open()">
+  <div class="panel-inner">
+    @let c = svc.selectedCase();
+    <div class="panel-hd">
+      @if (c) {
+        <button class="close-btn" (click)="svc.closePanel()">✕</button>
+        <svg class="panel-shape" viewBox="0 0 563 601" fill="none"><path d="M543.235 265.489C569.35 280.29 569.646 317.804 543.769 333.017L87.8508 601C32.1452 510.267 0 403.512 0 289.248C0.00109449 184.297 27.1264 85.6864 74.7103 0L543.235 265.489Z" fill="#7A2352"/></svg>
+        <div style="font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#7A2352;margin-bottom:.3rem;">BEM-Fallakte</div>
+        <div style="font-size:1rem;font-weight:500;margin:.15rem 0">{{ c.v }} {{ c.n }}</div>
+        <div style="font-size:.77rem;color:rgba(0,0,0,.45);margin-bottom:.55rem">{{ c.ab }} · seit {{ c.d }}</div>
+        <span class="badge" [class]="statusClasses[c.s]">{{ statusLabels[c.s] }}</span>
+      } @else {
+        <div class="empty-state">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          <p>Person auswählen</p>
+        </div>
+      }
+    </div>
+    <div class="panel-body">
+      @if (c) {
+        @for (sec of sections; track sec.title) {
+          <div class="panel-sec">{{ sec.title }}</div>
+          @for (doc of sec.docs; track doc.type) {
+            <div class="doc-item" (click)="svc.openForm(doc.type, c.id)">
+              <div class="doc-l">
+                <div class="dic" [class]="doc.cls" [innerHTML]="doc.svg"></div>
+                <div>
+                  <div class="doc-name">{{ doc.label }}</div>
+                  <div class="doc-sub">{{ doc.sub }}</div>
+                </div>
+              </div>
+              <span class="arr">›</span>
+            </div>
+          }
+        }
+      }
+    </div>
+  </div>
+</aside>

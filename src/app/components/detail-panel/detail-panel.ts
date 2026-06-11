@@ -1,0 +1,42 @@
+import { Component, computed, inject } from '@angular/core';
+import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { CaseService } from '../../services/case.service';
+import { STATUS_CLASSES, STATUS_LABELS } from '../../models/case.model';
+import { DocType, ICON_STROKE, PANEL_SECTIONS } from '../../models/document.model';
+
+interface PanelDoc {
+  type: DocType;
+  cls: string;
+  label: string;
+  sub: string;
+  svg: SafeHtml;
+}
+
+@Component({
+  selector: 'app-detail-panel',
+  templateUrl: './detail-panel.html',
+  styleUrl: './detail-panel.css',
+})
+export class DetailPanel {
+  protected readonly svc = inject(CaseService);
+  private readonly sanitizer = inject(DomSanitizer);
+
+  protected readonly statusLabels = STATUS_LABELS;
+  protected readonly statusClasses = STATUS_CLASSES;
+
+  /** Dokumentabschnitte mit vorgerendertem (sicherem) SVG-Markup */
+  protected readonly sections = PANEL_SECTIONS.map((sec) => ({
+    title: sec.title,
+    docs: sec.docs.map<PanelDoc>((d) => ({
+      type: d.type,
+      cls: d.cls,
+      label: d.label,
+      sub: d.sub,
+      svg: this.sanitizer.bypassSecurityTrustHtml(
+        `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke="${ICON_STROKE[d.cls]}">${d.icon}</svg>`,
+      ),
+    })),
+  }));
+
+  protected readonly open = computed(() => this.svc.selectedCase() !== null);
+}

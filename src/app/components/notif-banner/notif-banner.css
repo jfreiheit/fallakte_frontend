@@ -1,0 +1,5 @@
+.notif-banner{background:var(--teal-lt);border-bottom:1px solid rgba(0,0,0,.07);padding:.65rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;font-size:.82rem;}
+.notif-banner strong{color:var(--plum);}
+.nb-actions{display:flex;gap:.75rem;align-items:center;}
+.nb-btn{background:var(--plum);color:#fff;padding:.35rem .9rem;border-radius:var(--r-sm);font-size:.78rem;font-weight:700;cursor:pointer;border:none;}
+.nb-dismiss{background:none;border:none;font-size:.78rem;color:rgba(0,0,0,.4);cursor:pointer;text-decoration:underline;}

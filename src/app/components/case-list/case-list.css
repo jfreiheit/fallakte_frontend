@@ -1,0 +1,32 @@
+:host{flex:1;min-width:0;overflow-y:auto;display:flex;flex-direction:column;}
+
+/* PAGE HEADER */
+.pg-hd{padding:1.25rem 2rem 1rem;border-bottom:1px solid rgba(0,0,0,.07);background:var(--white);display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+.pg-hd h1{font-size:1.2rem;font-weight:500;}
+.lbl{font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--plum);margin-bottom:.25rem;}
+.srch{display:flex;align-items:center;gap:.5rem;background:var(--cream);border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);padding:.4rem .8rem;}
+.srch input{background:none;border:none;outline:none;font-family:var(--font);font-size:.82rem;width:180px;}
+.btn-new{background:var(--yellow);color:var(--black);border:none;border-radius:var(--r-sm);padding:.5rem 1rem;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.4rem;cursor:pointer;transition:background .15s;}
+.btn-new:hover{background:#d8dc00;}
+
+/* TABLE */
+.tbl-wrap{padding:1.5rem 2rem;flex:1;}
+.stats{display:flex;gap:.75rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.stat{background:var(--white);border:1px solid rgba(0,0,0,.07);border-radius:var(--r-md);padding:.5rem .9rem;font-size:.75rem;}
+.stat strong{font-weight:700;font-size:.95rem;display:block;}
+.stat.cp strong{color:var(--plum);}
+.stat.ct strong{color:#3a8a7e;}
+.stat.cg strong{color:#7a5a00;}
+table{width:100%;border-collapse:collapse;background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+thead tr{background:var(--cream);}
+th{padding:.7rem 1rem;text-align:left;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(0,0,0,.4);border-bottom:1px solid rgba(0,0,0,.07);}
+td{padding:.8rem 1rem;font-size:.84rem;border-bottom:1px solid rgba(0,0,0,.05);vertical-align:middle;}
+tbody tr{cursor:pointer;transition:background .1s;}
+tbody tr:hover{background:var(--teal-lt);}
+tbody tr.sel{background:var(--teal-lt);box-shadow:inset 3px 0 0 var(--plum);}
+tbody tr:last-child td{border-bottom:none;}
+.badge{display:inline-block;border-radius:100px;padding:.18rem .65rem;font-size:.7rem;font-weight:700;}
+.s-a{background:rgba(58,138,126,.12);color:#3a8a7e;}
+.s-o{background:rgba(122,35,82,.1);color:var(--plum);}
+.s-u{background:rgba(200,150,0,.12);color:#7a5a00;}
+.s-x{background:rgba(0,0,0,.07);color:rgba(0,0,0,.45);}

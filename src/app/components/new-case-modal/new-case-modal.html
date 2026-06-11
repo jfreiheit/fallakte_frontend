@@ -1,0 +1,55 @@
+<div class="modal-overlay" [class.open]="svc.modalOpen()">
+  <div class="modal">
+    <button class="modal-close" (click)="svc.closeModal()">✕</button>
+    <h2>Neuen BEM-Fall anlegen</h2>
+    <div class="modal-sub">Legen Sie einen neuen Fall manuell an oder übernehmen Sie erkannte Berechtigungen.</div>
+
+    <div class="fsec" style="margin-top:0;">Unternehmen &amp; Kontext</div>
+    <div class="fg">
+      <div class="ff"><label>Unternehmen / Auftraggeber</label><input type="text" placeholder="z. B. Musterbetrieb GmbH" [value]="firma()" (input)="firma.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Branche / Sektor</label>
+        <select [value]="sektor()" (change)="sektor.set($any($event.target).value)">
+          <option value="">Allgemein</option>
+          <option value="energie">Energie</option>
+          <option value="gala">Garten- und Landschaftsbau</option>
+          <option value="verkehr">Verkehr</option>
+          <option value="handwerk">Handwerk</option>
+          <option value="gesundheit">Gesundheits- &amp; Sozialwesen</option>
+          <option value="handel">Handel &amp; Einzelhandel</option>
+          <option value="produktion">Produktion &amp; Industrie</option>
+          <option value="verwaltung">Öffentliche Verwaltung</option>
+          <option value="sonstige">Sonstige</option>
+        </select>
+      </div>
+    </div>
+    <div class="fsec">Persönliche Daten der/des BEM-Berechtigten</div>
+    <div class="fg">
+      <div class="ff"><label>Vorname</label><input type="text" placeholder="Vorname" [value]="vorname()" (input)="vorname.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Nachname</label><input type="text" placeholder="Nachname" [value]="nachname()" (input)="nachname.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Funktion / Tätigkeit</label><input type="text" placeholder="z. B. Fahrer, Gärtner, Techniker" [value]="abteilung()" (input)="abteilung.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Datum BEM-Berechtigung</label><input type="date" [value]="datum()" (input)="datum.set($any($event.target).value)"/></div>
+      <div class="ff full"><label>E-Mail (für Anschreiben)</label><input type="email" placeholder="beschaeftigte@firma.de" [value]="email()" (input)="email.set($any($event.target).value)"/></div>
+    </div>
+
+    <div class="fsec">Erkannte Berechtigungen übernehmen</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
+      <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
+        <input type="checkbox" style="accent-color:var(--plum);width:16px;height:16px;"/>
+        <div><strong>Luisa Hartmann</strong> · Buchhaltung <span style="font-size:.72rem;background:rgba(122,35,82,.08);color:var(--plum);padding:.1rem .5rem;border-radius:100px;margin-left:.3rem;">Energie</span> <span style="font-size:.75rem;color:rgba(0,0,0,.4);">· 7 Wochen krank</span></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
+        <input type="checkbox" style="accent-color:var(--plum);width:16px;height:16px;"/>
+        <div><strong>Erik Sommer</strong> · Lager <span style="font-size:.72rem;background:rgba(122,35,82,.08);color:var(--plum);padding:.1rem .5rem;border-radius:100px;margin-left:.3rem;">GaLa-Bau</span> <span style="font-size:.75rem;color:rgba(0,0,0,.4);">· 9 Wochen krank</span></div>
+      </label>
+      <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
+        <input type="checkbox" style="accent-color:var(--plum);width:16px;height:16px;"/>
+        <div><strong>Monika Ziegler</strong> · Verwaltung <span style="font-size:.72rem;background:rgba(122,35,82,.08);color:var(--plum);padding:.1rem .5rem;border-radius:100px;margin-left:.3rem;">Verkehr</span> <span style="font-size:.75rem;color:rgba(0,0,0,.4);">· 8 Wochen krank</span></div>
+      </label>
+    </div>
+
+    <div class="factions">
+      <button class="btn-s" [disabled]="saving()" (click)="createCase()">{{ saving() ? 'Speichern…' : 'Fall(e) anlegen' }}</button>
+      <button class="btn-d" (click)="svc.closeModal()">Abbrechen</button>
+    </div>
+  </div>
+</div>

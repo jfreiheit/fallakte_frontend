@@ -1,0 +1,25 @@
+<nav class="sidebar">
+  <div class="sb-sec">
+    <div class="sb-lbl">Navigation</div>
+    <div class="sb-item" [class.active]="listActive()" (click)="svc.showList()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      Meine BEM-Fälle
+    </div>
+    <div class="sb-item" [class.active]="templatesActive()" (click)="svc.showTemplates()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Vorlagen
+    </div>
+    <div class="sb-item">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      Hilfe
+    </div>
+  </div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Status-Filter</div>
+    <div class="sb-item" (click)="setFilter('aktiv')"><div class="sb-dot" style="background:#3a8a7e"></div>Aktiv (3)</div>
+    <div class="sb-item" (click)="setFilter('offen')"><div class="sb-dot" style="background:var(--plum)"></div>Offen (2)</div>
+    <div class="sb-item" (click)="setFilter('ausstehend')"><div class="sb-dot" style="background:#8a7a00"></div>Ausstehend (1)</div>
+    <div class="sb-item" (click)="setFilter('abgeschlossen')"><div class="sb-dot" style="background:rgba(0,0,0,.3)"></div>Abgeschlossen (2)</div>
+    <div class="sb-item" (click)="setFilter(null)"><div class="sb-dot" style="background:rgba(0,0,0,.15)"></div>Alle anzeigen</div>
+  </div>
+</nav>

@@ -1,0 +1,21 @@
+<app-topbar/>
+<app-notif-banner/>
+
+<div class="app">
+  <app-sidebar/>
+
+  @switch (svc.view()) {
+    @case ('list') {
+      <app-case-list/>
+      <app-detail-panel/>
+    }
+    @case ('form') {
+      <app-form-view/>
+    }
+    @case ('templates') {
+      <app-templates/>
+    }
+  }
+</div>
+
+<app-new-case-modal/>

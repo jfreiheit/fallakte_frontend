@@ -1,0 +1,44 @@
+<div class="pg-hd">
+  <div>
+    <div class="lbl">AF Coach-Portal</div>
+    <h1>Meine BEM-Fälle</h1>
+  </div>
+  <button class="btn-new" (click)="svc.openModal()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Neuer BEM-Fall
+  </button>
+  <div class="srch">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input type="text" placeholder="Name suchen..." [value]="svc.search()" (input)="onSearch($any($event.target).value)"/>
+  </div>
+</div>
+
+<div class="tbl-wrap">
+  <div class="stats">
+    <div class="stat"><strong>8</strong>Gesamt</div>
+    <div class="stat ct"><strong>3</strong>Aktiv</div>
+    <div class="stat cp"><strong>2</strong>Offen</div>
+    <div class="stat cg"><strong>1</strong>Ausstehend</div>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:36px"><input type="checkbox" style="accent-color:var(--plum)"/></th>
+        <th>Name</th><th>BEM-Status</th><th>Berechtigung seit</th><th>Letzte Aktivität</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of svc.filteredCases(); track p.id) {
+        <tr (click)="svc.selectCase(p.id)" [class.sel]="p.id === svc.selectedId()">
+          <td><input type="checkbox" style="accent-color:var(--plum)" (click)="$event.stopPropagation()"/></td>
+          <td>
+            <span style="font-weight:500">{{ p.v }} {{ p.n }}</span><br/>
+            <span style="font-size:.72rem;color:rgba(0,0,0,.4)">{{ p.ab }}</span>
+          </td>
+          <td><span class="badge" [class]="statusClasses[p.s]">{{ statusLabels[p.s] }}</span></td>
+          <td>{{ p.d }}</td>
+          <td style="color:rgba(0,0,0,.4)">{{ p.la }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

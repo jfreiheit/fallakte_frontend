@@ -1,0 +1,107 @@
+<button class="f-back" (click)="svc.showList()">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+  Zurück zur Übersicht
+</button>
+
+@let p = svc.formCase();
+
+@switch (svc.formType()) {
+
+  @case ('anschreiben') {
+    <div class="f-title">Anschreiben vor BEM-Beginn</div>
+    <div class="f-sub">{{ p.v }} {{ p.n }} · {{ p.ab }}</div>
+    <div class="letter">
+      <div class="letter-hd">BEM digital · Vertraulich · {{ today }}</div>
+      <p>Sehr geehrte/r {{ p.v }} {{ p.n }},</p>
+      <p>Sie waren in den letzten zwölf Monaten länger als sechs Wochen arbeitsunfähig erkrankt. Daher möchten wir Ihnen das Betriebliche Eingliederungsmanagement (BEM) anbieten.</p>
+      <p>Das BEM ist freiwillig. Ihre Entscheidung hat keine negativen Auswirkungen auf Ihr Arbeitsverhältnis.</p>
+      <div class="popt" [class.sel]="selectedOption() === 'a'" (click)="selectOption('a')">
+        <div class="popt-hd"><div class="pkey">A</div><div class="popt-title">Mit einem ersten Informationsgespräch bin ich einverstanden.</div></div>
+        <div class="popt-body">Bitte kontaktieren Sie mich unter:</div>
+        <div class="cext">
+          <div class="fg" style="margin-top:.7rem">
+            <div class="ff"><label>Telefon</label><input type="tel" placeholder="030 123456" [(ngModel)]="payload['telefon']"/></div>
+            <div class="ff"><label>E-Mail</label><input type="email" placeholder="ihre@email.de" [(ngModel)]="payload['email']"/></div>
+            <div class="ff full"><label>Erreichbarkeit</label><input type="text" placeholder="z. B. Mo–Fr 9–16 Uhr" [(ngModel)]="payload['erreichbarkeit']"/></div>
+          </div>
+        </div>
+      </div>
+      <div class="popt" [class.sel]="selectedOption() === 'b'" (click)="selectOption('b')">
+        <div class="popt-hd"><div class="pkey">B</div><div class="popt-title">Ich habe kein Interesse an BEM oder einem Informationsgespräch.</div></div>
+      </div>
+    </div>
+    <div class="factions">
+      <button class="btn-y" (click)="saved()">Entscheidung speichern</button>
+      <button class="btn-d">Entwurf</button>
+    </div>
+  }
+
+  @case ('info') {
+    <div class="f-title">Dokumentation Informationsgespräch</div>
+    <div class="f-sub">{{ p.v }} {{ p.n }} · {{ p.ab }}</div>
+    <div class="fsec">Gesprächsdaten</div>
+    <div class="fg">
+      <div class="ff"><label>Datum</label><input type="date" [(ngModel)]="payload['datum']"/></div>
+      <div class="ff"><label>Uhrzeit</label><input type="time" [(ngModel)]="payload['uhrzeit']"/></div>
+      <div class="ff"><label>Format</label><select [(ngModel)]="payload['format']"><option>Persönlich</option><option>Telefonisch</option><option>Video</option></select></div>
+      <div class="ff"><label>Dauer (Min.)</label><input type="number" placeholder="45" [(ngModel)]="payload['dauer']"/></div>
+      <div class="ff full"><label>Anwesende Personen</label><input type="text" placeholder="AFCoach, Beschäftigte/r, Betriebsrat" [(ngModel)]="payload['anwesende']"/></div>
+    </div>
+    <div class="fsec">Inhalte</div>
+    <div class="fg">
+      <div class="ff full"><label>Vorstellung des BEM-Verfahrens</label><textarea [(ngModel)]="payload['vorstellung']"></textarea></div>
+      <div class="ff full"><label>Reaktion der/des Beschäftigten</label><textarea [(ngModel)]="payload['reaktion']"></textarea></div>
+      <div class="ff full"><label>Offene Fragen</label><textarea [(ngModel)]="payload['offeneFragen']"></textarea></div>
+      <div class="ff full"><label>Ergebnis und nächste Schritte</label><textarea [(ngModel)]="payload['ergebnis']"></textarea></div>
+    </div>
+    <div class="factions">
+      <button class="btn-s" (click)="saved()">Speichern</button>
+      <button class="btn-d">Entwurf</button>
+    </div>
+  }
+
+  @case ('analyse') {
+    <div class="f-title">Dokumentation Analyse</div>
+    <div class="f-sub">{{ p.v }} {{ p.n }} · {{ p.ab }}</div>
+    <div class="hint"><strong>Hinweise vor Gesprächsbeginn</strong>Einstiegsfrage: „Wie geht es Ihnen?" · Alle Angaben sind freiwillig · Klärung offener Fragen aus dem Informationsgespräch.</div>
+    <div class="fsec">Gesprächsdaten</div>
+    <div class="fg">
+      <div class="ff"><label>Datum</label><input type="date" [(ngModel)]="payload['datum']"/></div>
+      <div class="ff"><label>Dauer (Min.)</label><input type="number" placeholder="60" [(ngModel)]="payload['dauer']"/></div>
+    </div>
+    <div class="fsec">Arbeitssituation</div>
+    <div class="fg">
+      <div class="ff full"><label>Aktuelle Arbeitssituation</label><textarea [(ngModel)]="payload['arbeitssituation']"></textarea></div>
+      <div class="ff full"><label>Belastungsfaktoren (Muster A)</label><textarea placeholder="Körperliche Belastungen, Arbeitszeit, Arbeitsorganisation..." [(ngModel)]="payload['belastungen']"></textarea></div>
+      <div class="ff full"><label>Ressourcen und Stärken (Muster B)</label><textarea placeholder="Handlungsspielraum, soziale Unterstützung, Sinnerleben..." [(ngModel)]="payload['ressourcen']"></textarea></div>
+    </div>
+    <div class="fsec">Ergebnis</div>
+    <div class="fg">
+      <div class="ff full"><label>Zusammenfassung und Handlungsbedarf</label><textarea [(ngModel)]="payload['zusammenfassung']"></textarea></div>
+      <div class="ff full"><label>Nächste Schritte</label><textarea [(ngModel)]="payload['naechsteSchritte']"></textarea></div>
+    </div>
+    <div class="factions">
+      <button class="btn-s" (click)="saved()">Speichern</button>
+      <button class="btn-d">Entwurf</button>
+    </div>
+  }
+
+  @case ('kfza') {
+    <app-kfza-form [case]="p"/>
+  }
+
+  @default {
+    <div class="f-title">{{ genericTitle() }}</div>
+    <div class="f-sub">{{ p.v }} {{ p.n }} · {{ p.ab }}</div>
+    <div class="hint"><strong>Prototyp-Hinweis</strong>Dieses Formular wird anhand des entsprechenden Anhangs strukturiert. Inhalte folgen im nächsten Entwicklungsschritt.</div>
+    <div class="fg">
+      <div class="ff"><label>Datum</label><input type="date" [(ngModel)]="payload['datum']"/></div>
+      <div class="ff"><label>Bearbeiter/in</label><input type="text" [ngModel]="payload['bearbeiter'] ?? 'Maria Koch'" (ngModelChange)="payload['bearbeiter']=$event"/></div>
+      <div class="ff full"><label>Notizen</label><textarea rows="6" [(ngModel)]="payload['notizen']"></textarea></div>
+    </div>
+    <div class="factions">
+      <button class="btn-s" (click)="saved()">Speichern</button>
+      <button class="btn-d">Entwurf</button>
+    </div>
+  }
+}

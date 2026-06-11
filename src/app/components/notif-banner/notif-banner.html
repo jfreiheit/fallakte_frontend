@@ -1,0 +1,11 @@
+@if (svc.bannerVisible()) {
+  <div class="notif-banner">
+    <div>
+      <strong>3 neue BEM-Berechtigungen</strong> wurden automatisch erkannt (Krankmeldungen &gt; 6 Wochen).
+    </div>
+    <div class="nb-actions">
+      <button class="nb-btn" (click)="svc.openModal()">Fälle anlegen</button>
+      <button class="nb-dismiss" (click)="svc.dismissBanner()">Später</button>
+    </div>
+  </div>
+}

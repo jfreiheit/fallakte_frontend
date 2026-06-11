@@ -1,0 +1,20 @@
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:200;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:var(--r-lg);padding:2rem;width:480px;max-width:95vw;position:relative;box-shadow:0 8px 40px rgba(0,0,0,.15);max-height:92vh;overflow-y:auto;}
+.modal h2{font-size:1.1rem;font-weight:500;margin-bottom:.3rem;}
+.modal-sub{font-size:.82rem;color:rgba(0,0,0,.45);margin-bottom:1.5rem;}
+.modal-close{position:absolute;top:1rem;right:1rem;background:var(--cream);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;font-size:.85rem;color:rgba(0,0,0,.5);}
+.modal-close:hover{background:var(--blush);}
+
+/* Formular-Bausteine im Modal */
+.fsec{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--plum);margin:1.4rem 0 .7rem;padding-bottom:.35rem;border-bottom:1px solid rgba(0,0,0,.07);}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem;}
+.ff{display:flex;flex-direction:column;gap:.32rem;}
+.ff.full{grid-column:1/-1;}
+.ff label{font-size:.77rem;font-weight:500;}
+.ff input,.ff select{font-family:var(--font);font-size:.84rem;padding:.55rem .75rem;border:1.5px solid rgba(0,0,0,.12);border-radius:var(--r-sm);background:var(--cream);transition:border-color .15s;}
+.ff input:focus,.ff select:focus{outline:none;border-color:var(--plum);}
+.factions{display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap;}
+.btn-s{background:var(--plum);color:#fff;padding:.6rem 1.4rem;border-radius:var(--r-sm);font-size:.84rem;font-weight:700;}
+.btn-s:hover{background:#5c1a3d;}
+.btn-d{background:var(--cream);color:var(--black);padding:.6rem 1.1rem;border-radius:var(--r-sm);font-size:.84rem;border:1.5px solid rgba(0,0,0,.12);}

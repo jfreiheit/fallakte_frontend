@@ -1,0 +1,12 @@
+/* Globale Styles & Design-Tokens */
+:root {
+  --plum:#7A2352; --yellow:#FAFF04; --cream:#F8F6F0;
+  --teal:#CBE2DB; --teal-lt:#E4EEE8; --blush:#EEDACE;
+  --white:#FFFFFF; --black:#000000;
+  --font:'Roboto',system-ui,sans-serif;
+  --r-sm:6px; --r-md:12px; --r-lg:20px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;}
+body{font-family:var(--font);background:var(--cream);color:var(--black);font-size:14px;line-height:1.6;display:flex;flex-direction:column;}
+button{font-family:var(--font);cursor:pointer;border:none;}
