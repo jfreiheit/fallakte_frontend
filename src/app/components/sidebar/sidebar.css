@@ -5,3 +5,5 @@
 .sb-item:hover{background:var(--cream);color:var(--black);}
 .sb-item.active{background:var(--teal-lt);color:var(--black);font-weight:500;}
 .sb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+@media (max-width:768px){.sidebar{display:none;}}

@@ -3,3 +3,8 @@
 .portal-tag{font-size:.68rem;font-weight:700;background:var(--plum);color:#fff;padding:.18rem .7rem;border-radius:100px;letter-spacing:.06em;}
 .t-right{display:flex;align-items:center;gap:.75rem;font-size:.8rem;color:rgba(0,0,0,.5);}
 .avatar{width:30px;height:30px;border-radius:50%;background:#CBE2DB;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#3a8a7e;}
+
+@media (max-width:768px){
+  .topbar{padding:.65rem 1.25rem;}
+  .t-right span{display:none;}
+}

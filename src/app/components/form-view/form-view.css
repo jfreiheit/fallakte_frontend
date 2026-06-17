@@ -33,3 +33,12 @@
 .popt-body{font-size:.79rem;color:rgba(0,0,0,.5);padding-left:2rem;}
 .cext{padding-left:2rem;margin-top:.7rem;display:none;}
 .popt.sel .cext{display:block;}
+
+@media (max-width:768px){
+  :host{padding:1.25rem 1.25rem 1.5rem;}
+  .fg{grid-template-columns:1fr;}
+  .ff.full{grid-column:auto;}
+  .letter{padding:1.25rem;}
+  .factions{flex-direction:column;}
+  .btn-s,.btn-y{text-align:center;}
+}

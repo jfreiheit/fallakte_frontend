@@ -2,3 +2,38 @@
 
 /* APP SHELL */
 .app{display:flex;height:calc(100vh - 50px);overflow:hidden;}
+
+/* BOTTOM NAV (nur mobil sichtbar) */
+.mobile-nav{
+  display:none;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  background:var(--white);
+  border-top:1px solid rgba(0,0,0,.08);
+  padding:.4rem 0 max(.4rem, env(safe-area-inset-bottom));
+  z-index:100;
+}
+.mn-item{
+  display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  font-size:.62rem;font-weight:500;color:rgba(0,0,0,.38);
+  background:none;border:none;padding:.35rem .5rem;flex:1;
+  -webkit-tap-highlight-color:transparent;cursor:pointer;
+}
+.mn-item.active{color:var(--plum);}
+.mn-icon{width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.mn-icon-add{
+  background:var(--yellow);border-radius:50%;
+  width:40px;height:40px;margin-bottom:.1rem;
+}
+.mn-add{color:var(--black);}
+
+@media (max-width:768px){
+  .app{
+    flex-direction:column;
+    height:auto;
+    min-height:calc(100svh - 50px);
+    overflow:visible;
+    padding-bottom:72px;
+  }
+  .mobile-nav{display:flex;}
+}

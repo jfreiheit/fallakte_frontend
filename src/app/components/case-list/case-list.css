@@ -30,3 +30,39 @@ tbody tr:last-child td{border-bottom:none;}
 .s-o{background:rgba(122,35,82,.1);color:var(--plum);}
 .s-u{background:rgba(200,150,0,.12);color:#7a5a00;}
 .s-x{background:rgba(0,0,0,.07);color:rgba(0,0,0,.45);}
+
+@media (max-width:768px){
+  :host{overflow-y:visible;}
+
+  /* Page header */
+  .pg-hd{padding:1rem 1.25rem .75rem;flex-wrap:wrap;gap:.75rem;}
+  .pg-hd > div{flex:0 0 100%;}
+  .srch{flex:1;min-width:0;}
+  .srch input{width:100%;}
+
+  /* Stats: horizontales Scrollen */
+  .tbl-wrap{padding:.75rem 1.25rem;}
+  .stats{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.4rem;}
+  .stats::-webkit-scrollbar{height:3px;}
+  .stats::-webkit-scrollbar-thumb{background:rgba(0,0,0,.15);border-radius:2px;}
+
+  /* Tabelle → Karten */
+  table{display:block;background:none;box-shadow:none;border-radius:0;}
+  thead{display:none;}
+  tbody{display:flex;flex-direction:column;gap:.55rem;}
+  tbody tr{
+    display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    padding:.9rem 1.1rem;
+    background:var(--white);
+    border-radius:var(--r-lg);
+    border-bottom:none;
+    box-shadow:0 1px 4px rgba(0,0,0,.06);
+  }
+  tbody tr.sel{box-shadow:inset 3px 0 0 var(--plum),0 1px 4px rgba(0,0,0,.06);}
+  td{padding:0;border-bottom:none;font-size:.84rem;}
+  td:first-child{display:none;}   /* Checkbox */
+  td:nth-child(2){flex:1;min-width:0;}
+  td:nth-child(3){flex-shrink:0;}
+  td:nth-child(4){display:none;}  /* Berechtigung seit */
+  td:nth-child(5){display:none;}  /* Letzte Aktivität */
+}

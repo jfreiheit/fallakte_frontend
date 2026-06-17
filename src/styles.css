@@ -7,6 +7,6 @@
   --r-sm:6px; --r-md:12px; --r-lg:20px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 body{font-family:var(--font);background:var(--cream);color:var(--black);font-size:14px;line-height:1.6;display:flex;flex-direction:column;}
 button{font-family:var(--font);cursor:pointer;border:none;}

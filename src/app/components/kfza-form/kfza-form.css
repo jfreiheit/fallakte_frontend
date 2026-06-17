@@ -107,3 +107,21 @@
 .ksh-labels { display: flex; gap: .4rem; justify-content: center; }
 .ksh-labels span { width: 32px; flex-shrink: 0; }
 .ksh-hb { text-align: center; }
+
+@media (max-width:768px){
+  .kfza-progress-panel{display:none;}
+  .kfza-sub-header{display:none;}
+  .kfza-q-row{
+    grid-template-columns:1fr;
+    gap:.4rem;
+    padding:.75rem .65rem;
+  }
+  .kfza-q-id{display:none;}
+  .kfza-scale-row{justify-content:flex-start;gap:8px;}
+  .kfza-handlung{align-self:flex-start;}
+  .sector-bar{flex-direction:column;align-items:flex-start;gap:.5rem;}
+  .sector-bar select{width:100%;}
+  .kfza-pie-wrap{flex-direction:column;gap:1rem;align-items:flex-start;}
+  .measures-table{font-size:.8rem;}
+  .measures-table td:first-child{width:auto;}
+}

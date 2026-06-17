@@ -75,3 +75,24 @@
 .doc-sub{font-size:.7rem;color:rgba(0,0,0,.4);}
 .arr{color:rgba(0,0,0,.22);}
 .doc-item:hover .arr{color:var(--plum);}
+
+@media (max-width:768px){
+  .panel{
+    position:fixed;
+    inset:0;
+    width:100% !important;
+    z-index:150;
+    overflow:hidden;
+    transition:transform .3s ease;
+    transform:translateX(100%);
+  }
+  .panel.open{
+    width:100% !important;
+    transform:translateX(0);
+  }
+  .panel-inner{
+    width:100%;
+    min-width:0;
+    padding-bottom:72px;
+  }
+}

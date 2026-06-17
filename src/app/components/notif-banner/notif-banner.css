@@ -3,3 +3,7 @@
 .nb-actions{display:flex;gap:.75rem;align-items:center;}
 .nb-btn{background:var(--plum);color:#fff;padding:.35rem .9rem;border-radius:var(--r-sm);font-size:.78rem;font-weight:700;cursor:pointer;border:none;}
 .nb-dismiss{background:none;border:none;font-size:.78rem;color:rgba(0,0,0,.4);cursor:pointer;text-decoration:underline;}
+
+@media (max-width:768px){
+  .notif-banner{flex-direction:column;align-items:flex-start;gap:.5rem;padding:.75rem 1.25rem;}
+}
