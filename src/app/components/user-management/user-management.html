@@ -1,0 +1,128 @@
+<div class="um-wrap">
+  <div class="um-header">
+    <div class="um-header-title">
+      <div class="um-lbl">Administration</div>
+      <h1>Fallmanager verwalten</h1>
+    </div>
+  </div>
+
+  <div class="um-body">
+
+    @if (error()) {
+      <div class="um-alert um-alert-err">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        {{ error() }}
+      </div>
+    }
+    @if (success()) {
+      <div class="um-alert um-alert-ok">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        {{ success() }}
+      </div>
+    }
+
+    <!-- Übersicht -->
+    <section class="um-section">
+      <div class="um-sec-title">Aktive Fallmanager</div>
+
+      @if (loading()) {
+        <div class="um-empty">Lade …</div>
+      } @else if (users().length === 0) {
+        <div class="um-empty">Noch keine Fallmanager vorhanden.</div>
+      } @else {
+        <div class="um-table-wrap">
+          <table class="um-table">
+            <thead>
+              <tr>
+                <th>Benutzername</th>
+                <th>Fälle</th>
+                <th>Erstellt am</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (u of users(); track u.id) {
+                <tr>
+                  <td>
+                    <div class="um-user-row">
+                      <div class="um-avatar">{{ u.username[0].toUpperCase() }}</div>
+                      <span class="um-username">{{ u.username }}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <span class="um-count">{{ u._count.cases }}</span>
+                  </td>
+                  <td class="um-date">{{ u.createdAt | slice:0:10 }}</td>
+                  <td>
+                    @if (deletingId() === u.id) {
+                      <div class="um-confirm">
+                        <span>Sicher?</span>
+                        <button type="button" class="btn-del-confirm" (click)="deleteUser(u.id)">Löschen</button>
+                        <button type="button" class="btn-cancel" (click)="cancelDelete()">Abbrechen</button>
+                      </div>
+                    } @else {
+                      <button type="button" class="btn-del" (click)="confirmDelete(u.id)" title="Fallmanager löschen">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/></svg>
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+
+    <!-- Neuer Fallmanager -->
+    <section class="um-section">
+      <div class="um-sec-title">Neuen Fallmanager anlegen</div>
+
+      @if (createError()) {
+        <div class="um-alert um-alert-err" style="margin-bottom:.75rem">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          {{ createError() }}
+        </div>
+      }
+
+      <form class="um-form" (ngSubmit)="createUser()">
+        <div class="um-fg">
+          <div class="um-ff">
+            <label for="newUsername">Benutzername</label>
+            <input
+              id="newUsername"
+              type="text"
+              placeholder="vorname.nachname"
+              [(ngModel)]="newUsername"
+              name="newUsername"
+              required
+              [disabled]="createLoading()"
+            />
+          </div>
+          <div class="um-ff">
+            <label for="newPassword">Passwort (mind. 6 Zeichen)</label>
+            <input
+              id="newPassword"
+              type="password"
+              placeholder="••••••••"
+              [(ngModel)]="newPassword"
+              name="newPassword"
+              required
+              [disabled]="createLoading()"
+            />
+          </div>
+        </div>
+        <button
+          type="submit"
+          class="btn-create"
+          [disabled]="createLoading() || !newUsername.trim() || !newPassword"
+        >
+          @if (createLoading()) { <span class="um-spinner"></span> }
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Fallmanager anlegen
+        </button>
+      </form>
+    </section>
+
+  </div>
+</div>

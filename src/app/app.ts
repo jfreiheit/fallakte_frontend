@@ -1,5 +1,7 @@
 import { Component, inject } from '@angular/core';
+import { AuthService } from './services/auth.service';
 import { CaseService } from './services/case.service';
+import { Login } from './components/login/login';
 import { Topbar } from './components/topbar/topbar';
 import { NotifBanner } from './components/notif-banner/notif-banner';
 import { Sidebar } from './components/sidebar/sidebar';
@@ -8,10 +10,12 @@ import { DetailPanel } from './components/detail-panel/detail-panel';
 import { FormView } from './components/form-view/form-view';
 import { Templates } from './components/templates/templates';
 import { NewCaseModal } from './components/new-case-modal/new-case-modal';
+import { UserManagement } from './components/user-management/user-management';
 
 @Component({
   selector: 'app-root',
   imports: [
+    Login,
     Topbar,
     NotifBanner,
     Sidebar,
@@ -20,10 +24,12 @@ import { NewCaseModal } from './components/new-case-modal/new-case-modal';
     FormView,
     Templates,
     NewCaseModal,
+    UserManagement,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
+  protected readonly auth = inject(AuthService);
   protected readonly svc = inject(CaseService);
 }

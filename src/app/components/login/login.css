@@ -1,0 +1,129 @@
+:host { display: block; }
+
+.login-page {
+  min-height: 100svh;
+  background: var(--cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.login-card {
+  background: var(--white);
+  border-radius: var(--r-lg);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 32px rgba(0,0,0,.08);
+}
+
+.login-logo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: 2rem;
+}
+
+.login-portal-tag {
+  font-size: .68rem;
+  font-weight: 700;
+  background: var(--plum);
+  color: #fff;
+  padding: .18rem .7rem;
+  border-radius: 100px;
+  letter-spacing: .06em;
+}
+
+.login-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: .3rem;
+}
+
+.login-sub {
+  font-size: .82rem;
+  color: rgba(0,0,0,.42);
+  margin-bottom: 1.75rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.lf {
+  display: flex;
+  flex-direction: column;
+  gap: .32rem;
+}
+
+.lf label {
+  font-size: .77rem;
+  font-weight: 500;
+}
+
+.lf input {
+  font-family: var(--font);
+  font-size: .9rem;
+  padding: .65rem .85rem;
+  border: 1.5px solid rgba(0,0,0,.12);
+  border-radius: var(--r-sm);
+  background: var(--cream);
+  transition: border-color .15s;
+  width: 100%;
+}
+
+.lf input:focus {
+  outline: none;
+  border-color: var(--plum);
+}
+
+.lf input:disabled {
+  opacity: .6;
+}
+
+.login-error {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: rgba(122,35,82,.07);
+  border-left: 3px solid var(--plum);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  padding: .65rem .85rem;
+  font-size: .82rem;
+  color: var(--plum);
+}
+
+.login-btn {
+  background: var(--plum);
+  color: #fff;
+  padding: .75rem 1.5rem;
+  border-radius: var(--r-sm);
+  font-size: .9rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  margin-top: .5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  transition: background .15s;
+}
+
+.login-btn:hover:not(:disabled) { background: #5c1a3d; }
+.login-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.login-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,.4);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin .7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

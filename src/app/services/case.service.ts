@@ -1,7 +1,8 @@
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { BemCase, BemStatus } from '../models/case.model';
 import { DocType } from '../models/document.model';
 import { ApiService, KfzaPayload, NewCaseInput } from './api.service';
+import { AuthService } from './auth.service';
 
 export type ViewName = 'list' | 'form' | 'templates';
 
@@ -14,15 +15,24 @@ const PLACEHOLDER_CASE: BemCase = {
 @Injectable({ providedIn: 'root' })
 export class CaseService {
   private readonly api = inject(ApiService);
+  private readonly auth = inject(AuthService);
 
   readonly cases = signal<BemCase[]>([]);
   readonly loading = signal(false);
 
   constructor() {
-    this.reloadCases();
+    // Fälle laden sobald ein Fallmanager eingeloggt ist; bei Logout leeren
+    effect(() => {
+      if (this.auth.isFallmanager()) {
+        this.reloadCases();
+      } else {
+        this.cases.set([]);
+        this.selectedId.set(null);
+      }
+    });
   }
 
-  /** Fälle aus der Datenbank laden */
+  /** Fälle des eingeloggten Fallmanagers aus der Datenbank laden */
   reloadCases(): void {
     this.loading.set(true);
     this.api.getCases().subscribe({
