@@ -30,6 +30,26 @@ export class CaseService {
         this.selectedId.set(null);
       }
     });
+
+    // Browser-Zurück-Taste innerhalb der App abfangen
+    history.replaceState({ bemView: 'list' }, '');
+    window.addEventListener('popstate', (e: PopStateEvent) => {
+      const s = (e.state ?? {}) as { bemView?: string; caseId?: number };
+      if (s.bemView === 'form') {
+        this.view.set('form');
+      } else if (s.bemView === 'templates') {
+        this.view.set('templates');
+      } else if (s.bemView === 'panel') {
+        this.view.set('list');
+        this.formType.set(null);
+        if (s.caseId != null) this.selectedId.set(s.caseId);
+      } else {
+        // bemView === 'list' oder kein App-State → zur Liste zurückkehren
+        this.view.set('list');
+        this.formType.set(null);
+        this.selectedId.set(null);
+      }
+    });
   }
 
   /** Fälle des eingeloggten Fallmanagers aus der Datenbank laden */
@@ -86,25 +106,30 @@ export class CaseService {
 
   selectCase(id: number): void {
     this.selectedId.set(id);
+    history.replaceState({ bemView: 'panel', caseId: id }, '');
   }
 
   closePanel(): void {
     this.selectedId.set(null);
+    history.replaceState({ bemView: 'list' }, '');
   }
 
   openForm(type: DocType, caseId: number): void {
     this.formType.set(type);
     this.formCaseId.set(caseId);
     this.view.set('form');
+    history.pushState({ bemView: 'form' }, '');
   }
 
   showList(): void {
     this.view.set('list');
     this.formType.set(null);
+    history.replaceState({ bemView: 'list' }, '');
   }
 
   showTemplates(): void {
     this.view.set('templates');
+    history.pushState({ bemView: 'templates' }, '');
   }
 
   openModal(): void {
