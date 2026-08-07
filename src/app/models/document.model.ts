@@ -9,6 +9,29 @@ export type DocType =
   | 'kfza'
   | 'vereinbarung';
 
+/** BEM-Schritte, denen laut Fachanforderung Dokumente (Word/PDF) zugeordnet werden können */
+export const ATTACHMENT_DOC_TYPES: DocType[] = [
+  'info',
+  'analyse',
+  'massnahmen',
+  'beendigung',
+  'kfza',
+  'vereinbarung',
+];
+
+/** Ein zu einem BEM-Schritt hochgeladenes Dokument (Word/PDF) */
+export interface Attachment {
+  id: number;
+  caseId: number;
+  docType: DocType;
+  /** Ursprünglicher Dateiname, wie hochgeladen */
+  filename: string;
+  mimeType: string;
+  /** Größe in Byte */
+  size: number;
+  uploadedAt: string;
+}
+
 export interface DocItem {
   type: DocType;
   /** Icon-Hintergrundklasse: dic-t | dic-b | dic-p */

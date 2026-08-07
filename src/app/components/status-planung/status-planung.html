@@ -1,0 +1,73 @@
+@if (loading()) {
+  <div class="sp-empty">Lade Termine…</div>
+}
+@if (error()) {
+  <div class="sp-error">{{ error() }}</div>
+}
+
+@for (step of steps; track step.type) {
+  <div class="sp-step">
+    <div class="sp-step-hd">
+      <span class="sp-step-label">{{ step.label }}</span>
+      <button class="sp-add-btn" type="button" (click)="startAdd(step.type)" [disabled]="isDraftFor(step.type, null)">
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Termin
+      </button>
+    </div>
+
+    @if (terminesFor(step.type).length === 0 && !isDraftFor(step.type, null)) {
+      <div class="sp-empty">Noch kein Termin erfasst.</div>
+    }
+
+    @for (t of terminesFor(step.type); track t.id) {
+      @if (isDraftFor(step.type, t.id)) {
+        <div class="sp-form">
+          <input type="date" [value]="draft()!.datum" (input)="updateDraft({ datum: $any($event.target).value })"/>
+          <select [value]="draft()!.status" (change)="updateDraft({ status: $any($event.target).value })">
+            <option value="geplant">Geplant</option>
+            <option value="durchgefuehrt">Durchgeführt</option>
+          </select>
+          <input type="text" placeholder="Notiz (optional)" [value]="draft()!.notiz" (input)="updateDraft({ notiz: $any($event.target).value })"/>
+          <div class="sp-form-actions">
+            <button class="sp-btn-s" type="button" [disabled]="saving()" (click)="saveDraft()">{{ saving() ? 'Speichern…' : 'Speichern' }}</button>
+            <button class="sp-btn-d" type="button" (click)="cancelDraft()">Abbrechen</button>
+          </div>
+        </div>
+      } @else {
+        <div class="sp-termin">
+          <div class="sp-termin-main">
+            <span class="sp-status-dot" [class.done]="t.status === 'durchgefuehrt'"></span>
+            <span class="sp-date">{{ formatDate(t.datum) }}</span>
+            <span class="sp-status-label" [class.done]="t.status === 'durchgefuehrt'">{{ statusLabels[t.status] }}</span>
+          </div>
+          @if (t.notiz) {
+            <div class="sp-notiz">{{ t.notiz }}</div>
+          }
+          <div class="sp-term-actions">
+            <button class="sp-icon-btn" type="button" title="Bearbeiten" (click)="startEdit(t)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+            </button>
+            <button class="sp-icon-btn sp-icon-btn-del" type="button" title="Löschen" (click)="remove(t)">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
+          </div>
+        </div>
+      }
+    }
+
+    @if (isDraftFor(step.type, null)) {
+      <div class="sp-form">
+        <input type="date" [value]="draft()!.datum" (input)="updateDraft({ datum: $any($event.target).value })"/>
+        <select [value]="draft()!.status" (change)="updateDraft({ status: $any($event.target).value })">
+          <option value="geplant">Geplant</option>
+          <option value="durchgefuehrt">Durchgeführt</option>
+        </select>
+        <input type="text" placeholder="Notiz (optional)" [value]="draft()!.notiz" (input)="updateDraft({ notiz: $any($event.target).value })"/>
+        <div class="sp-form-actions">
+          <button class="sp-btn-s" type="button" [disabled]="saving()" (click)="saveDraft()">{{ saving() ? 'Speichern…' : 'Speichern' }}</button>
+          <button class="sp-btn-d" type="button" (click)="cancelDraft()">Abbrechen</button>
+        </div>
+      </div>
+    }
+  </div>
+}

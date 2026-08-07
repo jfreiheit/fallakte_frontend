@@ -18,7 +18,23 @@ export interface BemCase {
   firma: string;
   /** Branche / Sektor */
   sektor: string;
+  /** E-Mail-Adresse (für Anschreiben) */
+  email: string;
+  /** Gewünschte Interessenvertretungen bei der Teilnahme (Keys aus INTERESSENVERTRETUNG_OPTIONS) */
+  interessenvertretung: string[];
 }
+
+/** Auswählbare Interessenvertretungen bei der BEM-Teilnahme */
+export const INTERESSENVERTRETUNG_OPTIONS: { key: string; label: string }[] = [
+  { key: 'betriebsrat', label: 'Betriebsrat/Personalrat' },
+  { key: 'gleichstellung', label: 'Gleichstellungsbeauftragte' },
+  { key: 'schwerbehinderung', label: 'Schwerbehindertenvertretung' },
+];
+
+/** Lesbare Bezeichnung je Interessenvertretungs-Key */
+export const INTERESSENVERTRETUNG_LABELS: Record<string, string> = Object.fromEntries(
+  INTERESSENVERTRETUNG_OPTIONS.map((o) => [o.key, o.label]),
+);
 
 /** Lesbare Status-Bezeichnungen */
 export const STATUS_LABELS: Record<BemStatus, string> = {

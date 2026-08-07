@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Anwenderhandbuch für Fallmanager – BEM digital · Fallakte</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bedienungsanleitung für Fallmanager der BEM-Fallakte – ohne Vorkenntnisse verständlich.">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#7A2352; --yellow:#FAFF04; --cream:#F8F6F0;
+    --teal:#CBE2DB; --teal-lt:#E4EEE8; --blush:#EEDACE;
+    --white:#FFFFFF; --black:#000000;
+    --font:'Roboto',system-ui,sans-serif;
+    --r-sm:6px; --r-md:12px; --r-lg:20px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; font-family:var(--font); background:var(--cream); color:var(--black);
+    font-size:17px; line-height:1.65;
+  }
+  a{color:var(--plum);}
+  header.hb-hero{
+    background:var(--white); border-bottom:1px solid rgba(0,0,0,.07);
+    padding:2rem 1.5rem 1.75rem;
+  }
+  .hb-hero-inner{max-width:760px;margin:0 auto;}
+  .hb-logo{display:flex;align-items:center;gap:.6rem;margin-bottom:1.25rem;}
+  .hb-logo svg{height:28px;width:auto;}
+  .hb-tag{font-size:.68rem;font-weight:700;background:var(--plum);color:#fff;padding:.18rem .7rem;border-radius:100px;letter-spacing:.06em;}
+  .hb-hero h1{font-size:1.7rem;font-weight:500;margin:.2rem 0 .4rem;}
+  .hb-hero p.hb-sub{margin:0;color:rgba(0,0,0,.5);font-size:.95rem;}
+  .hb-stamp{display:inline-block;margin-top:.9rem;font-size:.78rem;color:rgba(0,0,0,.4);background:var(--cream);padding:.3rem .7rem;border-radius:100px;}
+
+  main{max-width:760px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+
+  .hb-intro-box{
+    background:var(--teal-lt); border-left:5px solid var(--teal);
+    border-radius:0 var(--r-md) var(--r-md) 0; padding:1.1rem 1.3rem; margin:0 0 2rem;
+    font-size:.94rem; line-height:1.7;
+  }
+  .hb-intro-box strong{display:block;margin-bottom:.3rem;}
+
+  nav.hb-toc{
+    background:var(--white); border:1px solid rgba(0,0,0,.08); border-radius:var(--r-lg);
+    padding:1.5rem 1.75rem; margin-bottom:2.5rem; box-shadow:0 2px 12px rgba(0,0,0,.04);
+  }
+  nav.hb-toc h2{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--plum);margin:0 0 1rem;}
+  nav.hb-toc ol{margin:0;padding-left:1.3rem;columns:1;}
+  nav.hb-toc li{margin-bottom:.5rem;font-size:.92rem;}
+  nav.hb-toc a{text-decoration:none;}
+  nav.hb-toc a:hover{text-decoration:underline;}
+
+  section.hb-section{margin-bottom:3rem;scroll-margin-top:1.5rem;}
+  section.hb-section h2{
+    font-size:1.3rem; font-weight:500; margin:0 0 1.1rem;
+    padding-bottom:.6rem; border-bottom:2px solid var(--blush);
+  }
+  section.hb-section h2 .hb-num{color:var(--plum);font-weight:700;margin-right:.5rem;}
+  section.hb-section h3{font-size:1.02rem;font-weight:500;margin:1.6rem 0 .7rem;color:var(--plum);}
+  section.hb-section p{margin:0 0 1rem;}
+  section.hb-section ol,section.hb-section ul{margin:0 0 1.1rem;padding-left:1.4rem;}
+  section.hb-section li{margin-bottom:.45rem;}
+
+  figure.hb-fig{margin:1.3rem 0 1.6rem;}
+  figure.hb-fig img{
+    width:100%; height:auto; display:block; border-radius:var(--r-md);
+    border:1px solid rgba(0,0,0,.1); box-shadow:0 4px 20px rgba(0,0,0,.08);
+  }
+  figure.hb-fig figcaption{font-size:.8rem;color:rgba(0,0,0,.45);margin-top:.55rem;text-align:center;}
+
+  .hb-tip, .hb-warn, .hb-error{
+    border-radius:0 var(--r-md) var(--r-md) 0; padding:.9rem 1.15rem; margin:0 0 1.2rem;
+    font-size:.9rem; line-height:1.65;
+  }
+  .hb-tip{background:var(--teal-lt);border-left:5px solid #8bbfb5;}
+  .hb-warn{background:rgba(122,35,82,.06);border-left:5px solid var(--plum);}
+  .hb-error{background:rgba(178,42,42,.07);border-left:5px solid #b22a2a;}
+  .hb-tip strong,.hb-warn strong,.hb-error strong{display:block;margin-bottom:.25rem;}
+
+  table.hb-table{width:100%;border-collapse:collapse;margin:0 0 1.4rem;background:var(--white);border-radius:var(--r-md);overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.05);}
+  table.hb-table th{background:var(--cream);text-align:left;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgba(0,0,0,.5);padding:.65rem .9rem;border-bottom:1px solid rgba(0,0,0,.07);}
+  table.hb-table td{padding:.7rem .9rem;font-size:.88rem;border-bottom:1px solid rgba(0,0,0,.05);vertical-align:top;}
+  table.hb-table tr:last-child td{border-bottom:none;}
+
+  dl.hb-faq dt{font-weight:500;margin-top:1.2rem;}
+  dl.hb-faq dt:first-child{margin-top:0;}
+  dl.hb-faq dd{margin:.35rem 0 0;color:rgba(0,0,0,.7);}
+
+  kbd{background:var(--cream);border:1px solid rgba(0,0,0,.15);border-radius:4px;padding:.05rem .4rem;font-family:inherit;font-size:.85em;}
+
+  .hb-back-top{display:inline-block;margin-top:2.5rem;font-size:.85rem;}
+
+  footer.hb-footer{max-width:760px;margin:0 auto;padding:0 1.5rem 3rem;color:rgba(0,0,0,.4);font-size:.82rem;text-align:center;}
+
+  @media (max-width:600px){
+    body{font-size:16px;}
+    header.hb-hero{padding:1.5rem 1.1rem 1.4rem;}
+    main{padding:1.6rem 1.1rem 3.5rem;}
+    .hb-hero h1{font-size:1.35rem;}
+    nav.hb-toc{padding:1.2rem 1.3rem;}
+  }
+
+  @media print{
+    header.hb-hero{border-bottom:none;}
+    nav.hb-toc{box-shadow:none;break-inside:avoid;}
+    figure.hb-fig{break-inside:avoid;}
+    section.hb-section{break-inside:avoid-page;}
+    .hb-back-top{display:none;}
+  }
+</style>
+</head>
+<body id="top">
+
+<header class="hb-hero">
+  <div class="hb-hero-inner">
+    <div class="hb-logo">
+      <svg viewBox="0 0 340 240" fill="none">
+        <path d="M0.000256583 7.6987C-0.0463253 1.82799 6.25896 -1.8918 11.3498 1.00308L213.158 115.761C218.248 118.656 218.307 125.994 213.263 128.97L13.3012 246.936C8.25694 249.912 1.89342 246.294 1.84684 240.423L0.000256583 7.6987Z" fill="#EEDACE"/>
+        <path d="M340 120.409C340 184.884 287.905 237.15 223.642 237.15C159.379 237.15 107.284 184.884 107.284 120.409C107.284 55.9353 159.379 3.66869 223.642 3.66869C287.905 3.66869 340 55.9353 340 120.409Z" fill="#CBE2DB"/>
+        <path d="M213.158 115.761C218.248 118.656 218.307 125.994 213.263 128.97L124.405 181.387C113.548 163.639 107.284 142.759 107.284 120.409C107.284 99.8809 112.57 80.5915 121.844 63.8313L213.158 115.761Z" fill="#7DC7CC"/>
+      </svg>
+      <span style="font-weight:700;color:#68838B;font-size:1.1rem;">BEM.</span>
+      <span class="hb-tag">digital</span>
+    </div>
+    <h1>Anwenderhandbuch für Fallmanager</h1>
+    <p class="hb-sub">AF Coach-Portal · BEM-Fallakte — verständlich erklärt, ohne Computer-Vorkenntnisse.</p>
+    <span class="hb-stamp">Stand: 07.08.2026</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="hb-intro-box">
+    <strong>Über dieses Handbuch</strong>
+    Dieses Handbuch richtet sich an <strong>Fallmanager</strong> (AF-Coaches), die mit der
+    Anwendung „BEM digital – Fallakte“ Fälle des Betrieblichen Eingliederungsmanagements (BEM)
+    bearbeiten. Es setzt keine Computer-Vorkenntnisse voraus – alle Schritte werden so beschrieben,
+    wie sie am Bildschirm zu sehen sind, inklusive Bildschirmfotos. Diese Seite ist auch ohne Anmeldung
+    in der Fallakte aufrufbar und kann bei Bedarf gedruckt werden.
+  </div>
+
+  <nav class="hb-toc" aria-label="Inhaltsverzeichnis">
+    <h2>Inhaltsverzeichnis</h2>
+    <ol>
+      <li><a href="#s1">Erste Schritte: Anmelden</a></li>
+      <li><a href="#s2">Die Oberfläche im Überblick</a></li>
+      <li><a href="#s3">Die Fallübersicht: Fälle finden</a></li>
+      <li><a href="#s4">Einen neuen BEM-Fall anlegen</a></li>
+      <li><a href="#s5">Eine Fallakte öffnen: Aufbau der rechten Spalte</a></li>
+      <li><a href="#s6">Das Profil einer/eines BEM-Berechtigten bearbeiten</a></li>
+      <li><a href="#s7">Mit den Dokumentationsschritten arbeiten</a></li>
+      <li><a href="#s8">Dokumente hochladen (Word/PDF)</a></li>
+      <li><a href="#s9">Termine planen: „Status und Planung“</a></li>
+      <li><a href="#s10">Der KFZA-Fragebogen</a></li>
+      <li><a href="#s11">Vorlagen</a></li>
+      <li><a href="#s12">Abmelden</a></li>
+      <li><a href="#s13">Am Smartphone oder Tablet arbeiten</a></li>
+      <li><a href="#s14">Häufige Fragen und Problembehebung</a></li>
+      <li><a href="#s15">Glossar</a></li>
+    </ol>
+  </nav>
+
+  <section class="hb-section" id="s1">
+    <h2><span class="hb-num">1.</span>Erste Schritte: Anmelden</h2>
+    <p>
+      <strong>Kurz erklärt, was ein „Browser“ ist:</strong> Ein Browser ist das Programm, mit dem
+      Sie im Internet surfen, z.&nbsp;B. Google Chrome, Microsoft Edge oder Firefox. Die Fallakte
+      ist keine Software, die Sie installieren müssen – Sie rufen sie einfach über eine
+      Internetadresse in Ihrem Browser auf, so wie eine Webseite.
+    </p>
+    <p>Wenn Sie die genaue Internetadresse Ihrer Fallakte nicht kennen, fragen Sie bitte Ihre IT-Abteilung oder Ihre vorgesetzte Stelle danach.</p>
+    <ol>
+      <li>Öffnen Sie Ihren Browser und rufen Sie die Internetadresse Ihrer Fallakte auf. Es erscheint die Anmeldeseite:
+        <figure class="hb-fig">
+          <img src="bilder/01-anmeldung.png" alt="Anmeldeseite der BEM-Fallakte mit Feldern für Benutzername und Passwort" loading="lazy">
+          <figcaption>Die Anmeldeseite der BEM-Fallakte.</figcaption>
+        </figure>
+      </li>
+      <li>Tragen Sie Ihren <strong>Benutzernamen</strong> und Ihr <strong>Passwort</strong> ein. Beides haben Sie von Ihrer Administration erhalten.</li>
+      <li>Klicken Sie auf <strong>„Anmelden“</strong>.</li>
+    </ol>
+    <div class="hb-tip">
+      <strong>Hinweis</strong>
+      Wenn Benutzername oder Passwort falsch sind, erscheint eine rote Fehlermeldung oberhalb der
+      Eingabefelder. Prüfen Sie in diesem Fall Groß-/Kleinschreibung und Tippfehler. Wenn Sie Ihr
+      Passwort vergessen haben, wenden Sie sich an Ihre Administration – Fallmanager können ihr
+      Passwort in dieser Anwendung nicht selbst zurücksetzen.
+    </div>
+    <p>Nach erfolgreicher Anmeldung bleiben Sie angemeldet, bis Sie sich aktiv <a href="#s12">abmelden</a> (siehe Kapitel 12) oder Ihre Sitzung abläuft.</p>
+  </section>
+
+  <section class="hb-section" id="s2">
+    <h2><span class="hb-num">2.</span>Die Oberfläche im Überblick</h2>
+    <p>Nach der Anmeldung sehen Sie die <strong>Fallübersicht</strong> – Ihre Startseite:</p>
+    <figure class="hb-fig">
+      <img src="bilder/02-falluebersicht.png" alt="Fallübersicht mit Tabelle aller BEM-Fälle" loading="lazy">
+      <figcaption>Die Fallübersicht nach der Anmeldung.</figcaption>
+    </figure>
+    <p>Die Oberfläche gliedert sich in vier feste Bereiche:</p>
+    <table class="hb-table">
+      <thead><tr><th>Bereich</th><th>Beschreibung</th></tr></thead>
+      <tbody>
+        <tr><td>Kopfleiste (oben)</td><td>Logo, Ihr Benutzername und der Abmelden-Knopf ganz rechts (Pfeil-Symbol).</td></tr>
+        <tr><td>Hinweisbanner (falls vorhanden)</td><td>Zeigt automatisch erkannte, neue BEM-Berechtigungen an. Über „Fälle anlegen“ gelangen Sie direkt zum Anlegen neuer Fälle, über „Später“ blenden Sie den Hinweis für diese Sitzung aus.</td></tr>
+        <tr><td>Navigation (links)</td><td>Wechseln Sie zwischen „Meine BEM-Fälle“ und „Vorlagen“; darunter der Status-Filter (siehe Kapitel 3).</td></tr>
+        <tr><td>Hauptbereich (Mitte/rechts)</td><td>Zeigt je nach Auswahl die Fallliste, eine geöffnete Fallakte oder ein Formular.</td></tr>
+      </tbody>
+    </table>
+    <p>Ein Klick auf einen Fall in der Liste öffnet rechts die <strong>Fallakte</strong> als seitliches Panel, ohne dass Sie die Übersicht verlassen (siehe Kapitel 5).</p>
+  </section>
+
+  <section class="hb-section" id="s3">
+    <h2><span class="hb-num">3.</span>Die Fallübersicht: Fälle finden</h2>
+    <p>
+      Die Tabelle „Meine BEM-Fälle“ zeigt ausschließlich <strong>Ihre eigenen Fälle</strong> – also
+      die Fälle, für die Sie als Fallmanager zuständig sind. Andere Fallmanager sehen ihre eigenen
+      Fälle in ihrer eigenen Übersicht; ein gegenseitiger Einblick ist nicht vorgesehen.
+    </p>
+    <p>Über den Statistik-Kacheln oben (Gesamt, Aktiv, Offen, Ausstehend) stehen Ihnen drei Möglichkeiten zur Verfügung, die Liste einzugrenzen. Sie lassen sich <strong>beliebig miteinander kombinieren</strong>:</p>
+
+    <h3>3.1 Nach Namen suchen</h3>
+    <p>Tippen Sie in das Suchfeld <strong>„Name suchen…“</strong> einen Vor- oder Nachnamen (oder einen Teil davon) ein. Die Liste filtert sich sofort beim Tippen:</p>
+    <figure class="hb-fig">
+      <img src="bilder/03-suche-und-filter.png" alt="Suchfeld mit eingegebenem Namen, gefilterte Ergebnisliste" loading="lazy">
+      <figcaption>Die Fallliste filtert sich sofort während der Eingabe.</figcaption>
+    </figure>
+    <p>Um die Suche zu beenden, löschen Sie einfach den eingegebenen Text.</p>
+
+    <h3>3.2 Nach Unternehmen filtern</h3>
+    <p>Über das Auswahlfeld <strong>„Alle Unternehmen“</strong> rechts neben dem Suchfeld können Sie
+      die Liste auf ein einzelnes Unternehmen eingrenzen. Klicken Sie auf das Feld und wählen Sie ein
+      Unternehmen aus der Liste – dort erscheinen automatisch alle Unternehmen, denen mindestens
+      einer Ihrer Fälle zugeordnet ist. Über den Eintrag <strong>„Alle Unternehmen“</strong> setzen
+      Sie den Filter wieder zurück.</p>
+    <p>Das zugeordnete Unternehmen sehen Sie auch direkt als eigene Spalte „Unternehmen“ in der Tabelle.</p>
+
+    <h3>3.3 Nach Status filtern</h3>
+    <p>In der linken Navigation, unter <strong>„Status-Filter“</strong>, können Sie auf einen der
+      vier Status klicken (Aktiv, Offen, Ausstehend, Abgeschlossen), um nur Fälle mit genau diesem
+      Status zu sehen. Über <strong>„Alle anzeigen“</strong> heben Sie diesen Filter wieder auf.</p>
+    <div class="hb-tip"><strong>Tipp</strong> Die Zahl in Klammern hinter jedem Status zeigt an, wie viele Fälle diesen Status aktuell haben.</div>
+  </section>
+
+  <section class="hb-section" id="s4">
+    <h2><span class="hb-num">4.</span>Einen neuen BEM-Fall anlegen</h2>
+    <ol>
+      <li>Klicken Sie in der Fallübersicht oben auf den gelben Knopf <strong>„+ Neuer BEM-Fall“</strong>. Es öffnet sich ein Fenster:
+        <figure class="hb-fig">
+          <img src="bilder/04-neuer-fall.png" alt="Formular zum Anlegen eines neuen BEM-Falls, inkl. Auswahl der Interessenvertretung" loading="lazy">
+          <figcaption>Formular „Neuen BEM-Fall anlegen“.</figcaption>
+        </figure>
+      </li>
+      <li>Füllen Sie die Felder aus:
+        <ul>
+          <li><strong>Unternehmen / Auftraggeber</strong> und <strong>Branche / Sektor</strong>: der Betrieb, in dem die Person beschäftigt ist.</li>
+          <li><strong>Vorname</strong>, <strong>Nachname</strong> (Pflichtfelder – ohne diese beiden Angaben kann der Fall nicht angelegt werden).</li>
+          <li><strong>Funktion / Tätigkeit</strong>: z.&nbsp;B. „Fahrer“, „Gärtnerin“, „Techniker“.</li>
+          <li><strong>Datum BEM-Berechtigung</strong>: seit wann die Person zur Teilnahme am BEM berechtigt ist.</li>
+          <li><strong>E-Mail</strong>: wird im Anschreiben als Kontaktmöglichkeit verwendet.</li>
+          <li><strong>Gewünschte Beteiligung Interessenvertretung</strong>: Haken Sie an, ob bei diesem Fall Betriebsrat/Personalrat, Gleichstellungsbeauftragte und/oder Schwerbehindertenvertretung beteiligt werden sollen. Sie können keine, eine oder mehrere Optionen auswählen. Diese Angabe lässt sich später jederzeit über „Profil bearbeiten“ ändern (siehe Kapitel 6).</li>
+        </ul>
+      </li>
+      <li>Klicken Sie unten auf <strong>„Fall(e) anlegen“</strong>.</li>
+    </ol>
+    <p>Der neue Fall erscheint sofort in der Fallübersicht mit dem Status „Offen“.</p>
+    <div class="hb-tip">
+      <strong>Hinweis zum Abschnitt „Erkannte Berechtigungen übernehmen“</strong>
+      Dieser Bereich im selben Fenster zeigt Personen, für die automatisch anhand von
+      Krankmeldungen eine mögliche BEM-Berechtigung erkannt wurde. Er dient nur als
+      Beispiel/Orientierung.
+    </div>
+    <p>Über den Knopf <strong>✕</strong> oben rechts oder <strong>„Abbrechen“</strong> unten schließen Sie das Fenster, ohne einen Fall anzulegen.</p>
+  </section>
+
+  <section class="hb-section" id="s5">
+    <h2><span class="hb-num">5.</span>Eine Fallakte öffnen: Aufbau der rechten Spalte</h2>
+    <p>Klicken Sie in der Fallübersicht auf eine Zeile (nicht auf die Checkbox), um die <strong>Fallakte</strong> der jeweiligen Person als Panel am rechten Bildschirmrand zu öffnen:</p>
+    <figure class="hb-fig">
+      <img src="bilder/06-fallakte-gesamt.png" alt="Vollständig geöffnete Fallakte mit den drei Bereichen Vor BEM-Beginn, Dokumentation und Status und Planung" loading="lazy">
+      <figcaption>Vollständige Fallakte mit allen drei Bereichen.</figcaption>
+    </figure>
+    <p>
+      Im Kopf der Fallakte sehen Sie Name, Funktion, das Datum der BEM-Berechtigung, den aktuellen
+      <strong>BEM-Status</strong> (farbiges Schild) sowie – falls angegeben – die gewünschten
+      Interessenvertretungen als kleine Beschriftungen darunter. Über das Stift-Symbol oben rechts
+      öffnen Sie das Bearbeiten-Fenster für das Profil (Kapitel 6); über das <strong>✕</strong>
+      schließen Sie die Fallakte wieder.
+    </p>
+    <p>Darunter gliedert sich die Fallakte in <strong>drei Oberpunkte</strong>:</p>
+    <ol>
+      <li><strong>Vor BEM-Beginn</strong> – „Anschreiben“ und „Datenschutzerklärung“: die Schritte vor der eigentlichen BEM-Teilnahme.</li>
+      <li><strong>Dokumentation</strong> – die sechs inhaltlichen Arbeitsschritte des BEM-Prozesses: Informationsgespräch, Analyse, Maßnahmen, Beendigungsprotokoll, KFZA und Vereinbarung.</li>
+      <li><strong>Status und Planung</strong> – eine Übersicht, wann jeder der sieben Schritte (Anschreiben plus die sechs Dokumentationsschritte) geplant ist bzw. durchgeführt wurde (siehe Kapitel 9).</li>
+    </ol>
+    <p>Ein Klick auf einen Eintrag unter „Vor BEM-Beginn“ oder „Dokumentation“ öffnet das dazugehörige Formular (siehe Kapitel 7 und 8).</p>
+  </section>
+
+  <section class="hb-section" id="s6">
+    <h2><span class="hb-num">6.</span>Das Profil einer/eines BEM-Berechtigten bearbeiten</h2>
+    <p>Stammdaten wie Name, Unternehmen, Funktion, E-Mail-Adresse und die gewünschten Interessenvertretungen lassen sich jederzeit nachträglich ändern:</p>
+    <ol>
+      <li>Öffnen Sie die Fallakte der betreffenden Person (siehe Kapitel 5).</li>
+      <li>Klicken Sie oben rechts im Panel auf das <strong>Stift-Symbol</strong> („Profil bearbeiten“).</li>
+      <li>Es öffnet sich ein Fenster mit den aktuellen Daten, bereits ausgefüllt:
+        <figure class="hb-fig">
+          <img src="bilder/05-profil-bearbeiten.png" alt="Fenster Profil bearbeiten mit ausgefüllten Feldern und angehakter Interessenvertretung" loading="lazy">
+          <figcaption>Profil bearbeiten – bereits mit den aktuellen Daten befüllt.</figcaption>
+        </figure>
+      </li>
+      <li>Ändern Sie die gewünschten Felder. Vorname und Nachname dürfen dabei nicht leer bleiben.</li>
+      <li>Klicken Sie auf <strong>„Änderungen speichern“</strong>.</li>
+    </ol>
+    <p>Die Änderungen erscheinen sofort in der Fallübersicht und in der Fallakte – ein Neuladen der Seite ist nicht nötig. Über <strong>„Abbrechen“</strong> oder das <strong>✕</strong> verwerfen Sie Ihre Eingaben.</p>
+    <div class="hb-tip"><strong>Hinweis</strong> Der BEM-Status (Aktiv/Offen/Ausstehend/Abgeschlossen) sowie das Datum der BEM-Berechtigung lassen sich über dieses Fenster aktuell nicht ändern.</div>
+  </section>
+
+  <section class="hb-section" id="s7">
+    <h2><span class="hb-num">7.</span>Mit den Dokumentationsschritten arbeiten</h2>
+    <p>Jeder Eintrag unter „Vor BEM-Beginn“ und „Dokumentation“ in der Fallakte öffnet ein eigenes Formular, in dem Sie den jeweiligen Schritt inhaltlich festhalten:</p>
+    <table class="hb-table">
+      <thead><tr><th>Schritt</th><th>Wofür er dient</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Anschreiben</strong></td><td>Musterbrief zur Einleitung des BEM mit den zwei Teilnahmeoptionen A (Informationsgespräch gewünscht) und B (kein Interesse).</td></tr>
+        <tr><td><strong>Datenschutzerklärung</strong></td><td>Datenschutzhinweise zur Einsicht.</td></tr>
+        <tr><td><strong>Informationsgespräch</strong></td><td>Dokumentation des ersten Gesprächs: Datum, Uhrzeit, Format, Dauer, Anwesende, Gesprächsinhalte.</td></tr>
+        <tr><td><strong>Analyse</strong></td><td>Strukturierte Arbeitsanalyse (Belastungen und Ressourcen).</td></tr>
+        <tr><td><strong>Maßnahmen</strong></td><td>Vereinbarte BEM-Maßnahmen.</td></tr>
+        <tr><td><strong>Beendigungsprotokoll</strong></td><td>Abschlussprotokoll bei Beendigung des BEM-Verfahrens.</td></tr>
+        <tr><td><strong>KFZA</strong></td><td>Der Kurzfragebogen zur Arbeitsanalyse – siehe eigenes Kapitel 10.</td></tr>
+        <tr><td><strong>Vereinbarung</strong></td><td>Schriftliche Vereinbarung zwischen Arbeitgeber und Beschäftigten.</td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.1 Ein Formular öffnen, ausfüllen und speichern</h3>
+    <ol>
+      <li>Klicken Sie in der Fallakte auf den gewünschten Schritt.</li>
+      <li>Füllen Sie die Felder aus. Bei „Anschreiben“ wählen Sie zusätzlich durch Anklicken eine der beiden Teilnahmeoptionen A oder B aus.
+        <figure class="hb-fig">
+          <img src="bilder/08-formular-dokumentation.png" alt="Formular Dokumentation Informationsgespräch mit Eingabefeldern" loading="lazy">
+          <figcaption>Formular „Dokumentation Informationsgespräch“.</figcaption>
+        </figure>
+      </li>
+      <li>Klicken Sie unten auf <strong>„Speichern“</strong>.</li>
+      <li>Es erscheint eine Bestätigung, und Sie gelangen automatisch zurück zur Fallübersicht.</li>
+    </ol>
+    <p>Über <strong>„← Zurück zur Übersicht“</strong> oben links verlassen Sie ein Formular jederzeit, ohne zu speichern.</p>
+    <div class="hb-warn">
+      <strong>Wichtig</strong>
+      Ein Formular kann <strong>mehrfach</strong> gespeichert werden – jede Speicherung legt einen
+      neuen Eintrag an (z.&nbsp;B. für ein zweites Informationsgespräch). Bereits gespeicherte
+      Formularinhalte werden in diesem Formular selbst nicht wieder angezeigt; einen chronologischen
+      Überblick, <strong>wann</strong> ein Schritt stattgefunden hat oder geplant ist, gibt der
+      Bereich „Status und Planung“ (Kapitel 9).
+    </div>
+    <div class="hb-error">
+      <strong>Fehlermeldung „Speichern fehlgeschlagen. Läuft der API-Server?“</strong>
+      Diese Meldung bedeutet, dass die Anwendung Ihre Eingaben nicht an die Datenbank übertragen
+      konnte – meist ein vorübergehendes technisches Problem. Warten Sie einen Moment und versuchen
+      Sie es erneut. Bleibt die Meldung bestehen, wenden Sie sich an Ihre IT-Abteilung.
+    </div>
+  </section>
+
+  <section class="hb-section" id="s8">
+    <h2><span class="hb-num">8.</span>Dokumente hochladen (Word/PDF)</h2>
+    <p>
+      Zu den sechs Dokumentationsschritten – <strong>Informationsgespräch, Analyse, Maßnahmen,
+      Beendigungsprotokoll, KFZA und Vereinbarung</strong> – können Sie zusätzlich Dateien
+      hochladen, z.&nbsp;B. ein unterschriebenes Protokoll als Word-Datei oder eine eingescannte
+      Vereinbarung als PDF. (Bei „Anschreiben“ und „Datenschutzerklärung“ steht diese Funktion
+      nicht zur Verfügung.)
+    </p>
+    <ol>
+      <li>Öffnen Sie den betreffenden Schritt in der Fallakte.</li>
+      <li>Scrollen Sie im geöffneten Formular ganz nach unten zum Bereich <strong>„Dokumente“</strong>.</li>
+      <li>Klicken Sie auf <strong>„Datei hochladen“</strong> und wählen Sie im Dateiauswahlfenster Ihres Computers die gewünschte Datei aus.</li>
+      <li>Die Datei erscheint nach kurzer Zeit in der Liste, mit Dateigröße und Zeitpunkt des Hochladens:
+        <figure class="hb-fig">
+          <img src="bilder/09-dokument-hochgeladen.png" alt="Bereich Dokumente mit einer erfolgreich hochgeladenen PDF-Datei" loading="lazy">
+          <figcaption>Ein hochgeladenes Dokument im Bereich „Dokumente“.</figcaption>
+        </figure>
+      </li>
+    </ol>
+    <p>Sie können pro Schritt <strong>beliebig viele Dokumente</strong> hochladen. Über das Download-Symbol laden Sie eine Datei wieder herunter, über das Papierkorb-Symbol löschen Sie sie (mit Sicherheitsabfrage).</p>
+    <div class="hb-error">
+      <strong>Erlaubte Dateien</strong>
+      Nur <strong>Word-Dokumente</strong> (<code>.doc</code>, <code>.docx</code>) und
+      <strong>PDF-Dateien</strong>, jeweils bis <strong>20&nbsp;MB</strong>. Andere Dateitypen (z.&nbsp;B.
+      Fotos, Excel-Tabellen) werden mit der Meldung „Nur Word- (.doc, .docx) und PDF-Dateien sind
+      erlaubt.“ abgelehnt. Zu große Dateien mit der Meldung „Datei ist zu groß (max. 20&nbsp;MB).“
+    </div>
+  </section>
+
+  <section class="hb-section" id="s9">
+    <h2><span class="hb-num">9.</span>Termine planen: „Status und Planung“</h2>
+    <p>
+      Im dritten Oberpunkt der Fallakte, <strong>„Status und Planung“</strong>, behalten Sie auf
+      einen Blick im Überblick, wann jeder der sieben Schritte – Anschreiben, Informationsgespräch,
+      Analyse, Maßnahmen, KFZA, Vereinbarung, Beendigungsprotokoll – geplant ist oder bereits
+      stattgefunden hat:
+    </p>
+    <figure class="hb-fig">
+      <img src="bilder/07-status-und-planung.png" alt="Bereich Status und Planung mit Terminen zu mehreren Schritten" loading="lazy">
+      <figcaption>Bereich „Status und Planung“ mit erfassten Terminen.</figcaption>
+    </figure>
+    <p>Zu jedem Schritt können Sie <strong>einen oder mehrere Termine</strong> erfassen – etwa wenn ein Gesprächstermin verschoben wurde und beide Termine nachvollziehbar bleiben sollen.</p>
+
+    <h3>9.1 Einen Termin hinzufügen</h3>
+    <ol>
+      <li>Klicken Sie beim gewünschten Schritt auf <strong>„+ Termin“</strong>.</li>
+      <li>Es öffnet sich ein kleines Eingabefeld direkt unterhalb des Schritts:
+        <ul>
+          <li><strong>Datum</strong>: der geplante oder tatsächliche Termin.</li>
+          <li><strong>Status</strong>: „Geplant“ oder „Durchgeführt“.</li>
+          <li><strong>Notiz</strong> (freiwillig): ein kurzer Vermerk, z.&nbsp;B. „Termin mit AF-Coach vereinbart“.</li>
+        </ul>
+      </li>
+      <li>Klicken Sie auf <strong>„Speichern“</strong>.</li>
+    </ol>
+
+    <h3>9.2 Einen Termin ändern</h3>
+    <p>Klicken Sie beim betreffenden Termin auf das <strong>Stift-Symbol</strong>. Die
+      Eingabefelder öffnen sich erneut mit den bisherigen Werten, sodass Sie z.&nbsp;B. den Status
+      von „Geplant“ auf „Durchgeführt“ umstellen können, sobald der Termin stattgefunden hat.
+      Bestätigen Sie mit <strong>„Speichern“</strong>.</p>
+
+    <h3>9.3 Einen Termin löschen</h3>
+    <p>Klicken Sie auf das <strong>Papierkorb-Symbol</strong> beim betreffenden Termin und
+      bestätigen Sie die Sicherheitsabfrage. Dies eignet sich, um versehentlich angelegte Termine
+      wieder zu entfernen.</p>
+    <div class="hb-tip"><strong>Farbcodierung</strong> Ein gelber Punkt vor dem Datum steht für „Geplant“, ein grüner Punkt für „Durchgeführt“.</div>
+  </section>
+
+  <section class="hb-section" id="s10">
+    <h2><span class="hb-num">10.</span>Der KFZA-Fragebogen</h2>
+    <p>Der <strong>KFZA</strong> (Kurzfragebogen zur Arbeitsanalyse) ist ein eigenständiges, umfangreicheres Formular mit Ampel-Bewertung:</p>
+    <figure class="hb-fig">
+      <img src="bilder/10-kfza-formular.png" alt="KFZA-Formular mit Fragen, Bewertungsskala 1 bis 5 und Fortschrittsanzeige" loading="lazy">
+      <figcaption>Der KFZA-Fragebogen mit Bewertungsskala und Fortschrittsanzeige.</figcaption>
+    </figure>
+    <ol>
+      <li>Öffnen Sie „KFZA“ in der Fallakte.</li>
+      <li>Wählen Sie oben die passende <strong>Branche</strong> aus – dies beeinflusst später die vorgeschlagenen Maßnahmen.</li>
+      <li>Beantworten Sie jede Frage auf einer Skala von <strong>1 bis 5</strong>:
+        <ul>
+          <li><strong>1–2</strong> (grün umrandet): kein Handlungsbedarf.</li>
+          <li><strong>3</strong> (gelb umrandet): mittlere Bewertung.</li>
+          <li><strong>4–5</strong> (rot/dunkel umrandet): möglicher Handlungsbedarf.</li>
+        </ul>
+        Rechts zeigt das Feld „Fortschritt“ an, wie viele Fragen je Bereich bereits beantwortet sind.
+      </li>
+      <li>Unter „Sonstiges“ können Sie zusätzliche, frei beschriebene Belastungen ergänzen (über „+ Weitere Belastung hinzufügen“).</li>
+      <li>Sobald alle Pflichtfragen beantwortet sind, wird der Knopf <strong>„Zu den Ergebnissen“</strong> aktiv. Ein Klick zeigt eine Auswertung mit Kreisdiagramm und – bei kritischen Bewertungen – konkreten Gesprächsimpulsen und Maßnahmenvorschlägen je Frage.</li>
+      <li>Über die beiden Reiter <strong>„Gesprächsgrundlage“</strong> und <strong>„Gesprächsimpulse &amp; Maßnahmen“</strong> wechseln Sie zwischen der reinen Auswertung und der Erfassung vereinbarter Maßnahmen.</li>
+      <li>Klicken Sie abschließend auf <strong>„Ergebnisse speichern“</strong>.</li>
+    </ol>
+    <p>Über <strong>„Neu ausfüllen“</strong> in der Ergebnisansicht können Sie den Fragebogen zurücksetzen und erneut beginnen (z.&nbsp;B. für eine erneute Erhebung zu einem späteren Zeitpunkt).</p>
+    <div class="hb-tip"><strong>Hinweis</strong> Alle Angaben im KFZA sind freiwillig und dienen als Gesprächsgrundlage – das wird auch im Formular selbst so angezeigt.</div>
+  </section>
+
+  <section class="hb-section" id="s11">
+    <h2><span class="hb-num">11.</span>Vorlagen</h2>
+    <p>Über den Menüpunkt <strong>„Vorlagen“</strong> in der linken Navigation sehen Sie eine Übersicht aller Formulartypen mit einer kurzen Beschreibung, wofür sie gedacht sind:</p>
+    <figure class="hb-fig">
+      <img src="bilder/11-vorlagen.png" alt="Vorlagenübersicht mit Kacheln für Anschreiben, Datenschutzerklärung, Informationsgespräch, Analyse, KFZA, Maßnahmen und weiteren" loading="lazy">
+      <figcaption>Übersicht aller Vorlagen.</figcaption>
+    </figure>
+    <p>
+      Ein Klick auf eine Vorlage öffnet das jeweilige Formular als <strong>Vorschau</strong>, ohne
+      dass es einem konkreten Fall zugeordnet ist. Wenn Sie in dieser Vorschau auf „Speichern“
+      klicken, erscheint der Hinweis, dass es sich um eine Vorlagen-Vorschau handelt – zum
+      tatsächlichen Ausfüllen und Speichern öffnen Sie den entsprechenden Schritt immer über die
+      Fallakte der jeweiligen Person (siehe Kapitel 7).
+    </p>
+  </section>
+
+  <section class="hb-section" id="s12">
+    <h2><span class="hb-num">12.</span>Abmelden</h2>
+    <p>Klicken Sie oben rechts in der Kopfleiste auf das <strong>Ausgang-Symbol</strong> (Pfeil) neben Ihrem Benutzernamen, um sich abzumelden. Sie gelangen zurück zur Anmeldeseite.</p>
+    <div class="hb-warn"><strong>Sicherheitshinweis</strong> Melden Sie sich insbesondere an gemeinsam genutzten Computern immer ab, wenn Sie Ihren Arbeitsplatz verlassen.</div>
+  </section>
+
+  <section class="hb-section" id="s13">
+    <h2><span class="hb-num">13.</span>Am Smartphone oder Tablet arbeiten</h2>
+    <p>Die Fallakte passt sich automatisch an kleinere Bildschirme an. Auf dem Smartphone werden die Fälle als Karten statt als Tabelle dargestellt, und am unteren Bildschirmrand erscheint eine eigene Navigationsleiste:</p>
+    <figure class="hb-fig">
+      <img src="bilder/12-mobile-ansicht.png" alt="Fallübersicht in der mobilen Kartenansicht mit unterer Navigationsleiste" loading="lazy" style="max-width:340px;margin:0 auto;display:block;">
+      <figcaption>Fallübersicht auf dem Smartphone.</figcaption>
+    </figure>
+    <p>
+      Alle in diesem Handbuch beschriebenen Funktionen stehen auch am Smartphone/Tablet zur
+      Verfügung; aus Platzgründen werden in der Kartenansicht nicht alle Tabellenspalten (z.&nbsp;B.
+      Unternehmen, letzte Aktivität) angezeigt – diese Angaben finden Sie beim Öffnen der jeweiligen
+      Fallakte.
+    </p>
+    <div class="hb-tip"><strong>Hinweis zur Zurück-Taste</strong> Die Zurück-Taste Ihres Browsers bzw. Ihres Smartphones führt Sie innerhalb der Fallakte immer einen Schritt zurück (z.&nbsp;B. aus einem Formular zurück zur Fallübersicht), statt die Anwendung ungewollt ganz zu verlassen.</div>
+  </section>
+
+  <section class="hb-section" id="s14">
+    <h2><span class="hb-num">14.</span>Häufige Fragen und Problembehebung</h2>
+    <dl class="hb-faq">
+      <dt>Ich sehe einen Fall nicht in meiner Liste, obwohl er existiert.</dt>
+      <dd>Jeder Fallmanager sieht ausschließlich die eigenen Fälle. Prüfen Sie außerdem, ob ein Namens-, Unternehmens- oder Status-Filter aktiv ist (Kapitel 3) – das Zurücksetzen der Filter zeigt wieder alle eigenen Fälle.</dd>
+
+      <dt>Beim Speichern erscheint „Speichern fehlgeschlagen. Läuft der API-Server?“</dt>
+      <dd>Das deutet auf ein vorübergehendes technisches Problem hin. Prüfen Sie Ihre Internetverbindung, laden Sie die Seite neu und versuchen Sie es erneut. Bleibt das Problem bestehen, wenden Sie sich an Ihre IT-Abteilung.</dd>
+
+      <dt>Beim Datei-Hochladen erscheint eine Fehlermeldung.</dt>
+      <dd>Es sind nur Word-Dateien (.doc, .docx) und PDF-Dateien bis 20&nbsp;MB erlaubt (siehe Kapitel 8). Speichern Sie die Datei ggf. in einem dieser Formate und versuchen Sie es erneut.</dd>
+
+      <dt>Ich habe versehentlich ein falsches Datum bei einem Termin eingetragen.</dt>
+      <dd>Öffnen Sie „Status und Planung“, klicken Sie beim betreffenden Termin auf das Stift-Symbol und korrigieren Sie das Datum (Kapitel 9.2).</dd>
+
+      <dt>Ich habe ein Dokument oder einen Termin versehentlich angelegt.</dt>
+      <dd>Beides lässt sich über das Papierkorb-Symbol wieder löschen (Kapitel 8 bzw. 9.3), jeweils mit einer Sicherheitsabfrage, damit nichts versehentlich gelöscht wird.</dd>
+
+      <dt>Ich habe mein Passwort vergessen.</dt>
+      <dd>Fallmanager können ihr Passwort in dieser Anwendung nicht selbst zurücksetzen. Wenden Sie sich an Ihre Administration.</dd>
+
+      <dt>Die Anwendung reagiert gar nicht mehr oder zeigt eine leere Seite.</dt>
+      <dd>Laden Sie die Seite in Ihrem Browser neu (meist Taste <kbd>F5</kbd> oder das Kreispfeil-Symbol in der Adressleiste). Bleibt das Problem bestehen, wenden Sie sich an Ihre IT-Abteilung.</dd>
+    </dl>
+  </section>
+
+  <section class="hb-section" id="s15">
+    <h2><span class="hb-num">15.</span>Glossar</h2>
+    <table class="hb-table">
+      <thead><tr><th>Begriff</th><th>Erklärung</th></tr></thead>
+      <tbody>
+        <tr><td><strong>BEM</strong></td><td>Betriebliches Eingliederungsmanagement – ein gesetzlich vorgesehenes, freiwilliges Verfahren zur Unterstützung von Beschäftigten nach längerer Erkrankung.</td></tr>
+        <tr><td><strong>AF-Coach / Fallmanager</strong></td><td>Die für einen BEM-Fall zuständige, begleitende Person – in dieser Anwendung die Nutzerrolle, für die dieses Handbuch geschrieben ist.</td></tr>
+        <tr><td><strong>BEM-Berechtigte/r</strong></td><td>Die Person, der aufgrund der gesetzlichen Voraussetzungen (i.&nbsp;d.&nbsp;R. mehr als sechs Wochen Arbeitsunfähigkeit innerhalb von zwölf Monaten) ein BEM angeboten wird.</td></tr>
+        <tr><td><strong>KFZA</strong></td><td>Kurzfragebogen zur Arbeitsanalyse – ein strukturiertes Instrument zur Erfassung von Arbeitsinhalten, Stressoren und Ressourcen.</td></tr>
+        <tr><td><strong>Interessenvertretung</strong></td><td>Sammelbegriff für Betriebsrat/Personalrat, Gleichstellungsbeauftragte und Schwerbehindertenvertretung, die auf Wunsch der/des Beschäftigten am BEM beteiligt werden können.</td></tr>
+        <tr><td><strong>BEM-Status</strong></td><td>Der Bearbeitungsstand eines Falls: Offen, Aktiv, Ausstehend oder Abgeschlossen.</td></tr>
+        <tr><td><strong>Fallakte</strong></td><td>Die vollständige, digitale Akte einer/eines BEM-Berechtigten mit allen Formularen, Dokumenten und Terminen.</td></tr>
+        <tr><td><strong>Dropdown-Menü / Auswahlfeld</strong></td><td>Ein Eingabefeld, das sich beim Anklicken zu einer Liste auswählbarer Werte öffnet (z.&nbsp;B. die Unternehmens- oder Branchenauswahl).</td></tr>
+      </tbody>
+    </table>
+    <a class="hb-back-top" href="#top">↑ Zum Seitenanfang</a>
+  </section>
+
+</main>
+
+<footer class="hb-footer">
+  Bei technischen Fragen zu dieser Anwendung, die über dieses Handbuch hinausgehen, wenden Sie sich bitte an Ihre IT-Abteilung.
+</footer>
+
+</body>
+</html>

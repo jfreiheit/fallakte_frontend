@@ -1,8 +1,9 @@
 import { Component, computed, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { CaseService } from '../../services/case.service';
-import { STATUS_CLASSES, STATUS_LABELS } from '../../models/case.model';
+import { INTERESSENVERTRETUNG_LABELS, STATUS_CLASSES, STATUS_LABELS } from '../../models/case.model';
 import { DocType, ICON_STROKE, PANEL_SECTIONS } from '../../models/document.model';
+import { StatusPlanung } from '../status-planung/status-planung';
 
 interface PanelDoc {
   type: DocType;
@@ -14,6 +15,7 @@ interface PanelDoc {
 
 @Component({
   selector: 'app-detail-panel',
+  imports: [StatusPlanung],
   templateUrl: './detail-panel.html',
   styleUrl: './detail-panel.css',
 })
@@ -23,6 +25,7 @@ export class DetailPanel {
 
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly statusClasses = STATUS_CLASSES;
+  protected readonly ivLabels = INTERESSENVERTRETUNG_LABELS;
 
   /** Dokumentabschnitte mit vorgerendertem (sicherem) SVG-Markup */
   protected readonly sections = PANEL_SECTIONS.map((sec) => ({

@@ -15,4 +15,8 @@ export class CaseList {
   protected onSearch(value: string): void {
     this.svc.search.set(value);
   }
+
+  protected onCompanyFilter(value: string): void {
+    this.svc.setCompanyFilter(value === '' ? null : value);
+  }
 }

@@ -1,6 +1,7 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { BemCase, BemStatus } from '../models/case.model';
-import { DocType } from '../models/document.model';
+import { Attachment, DocType } from '../models/document.model';
+import { Termin, TerminStatus } from '../models/termin.model';
 import { ApiService, KfzaPayload, NewCaseInput } from './api.service';
 import { AuthService } from './auth.service';
 
@@ -9,7 +10,8 @@ export type ViewName = 'list' | 'form' | 'templates';
 /** Platzhalter-Fall für ein neu anzulegendes Dokument (kein realer Fall gewählt) */
 const PLACEHOLDER_CASE: BemCase = {
   id: 0, v: '[Vorname]', n: '[Nachname]', ab: '[Abteilung]',
-  firma: '[Unternehmen]', d: '[Datum]', la: '', s: 'offen', sektor: '',
+  firma: '[Unternehmen]', d: '[Datum]', la: '', s: 'offen', sektor: '', email: '',
+  interessenvertretung: [],
 };
 
 @Injectable({ providedIn: 'root' })
@@ -66,6 +68,7 @@ export class CaseService {
 
   // Listen-/Filterzustand
   readonly filter = signal<BemStatus | null>(null);
+  readonly companyFilter = signal<string | null>(null);
   readonly search = signal('');
   readonly selectedId = signal<number | null>(null);
 
@@ -76,17 +79,26 @@ export class CaseService {
 
   // Overlays
   readonly modalOpen = signal(false);
+  readonly editModalOpen = signal(false);
   readonly bannerVisible = signal(true);
 
   /** Nach Filter und Suche eingeschränkte Fälle */
   readonly filteredCases = computed(() => {
     const q = this.search().toLowerCase().trim();
     const f = this.filter();
+    const c = this.companyFilter();
     return this.cases().filter((p) => {
       if (f && p.s !== f) return false;
+      if (c && p.firma !== c) return false;
       if (q && !`${p.v} ${p.n}`.toLowerCase().includes(q)) return false;
       return true;
     });
+  });
+
+  /** Unternehmen aller geladenen Fälle, alphabetisch sortiert (für Filter-Dropdown) */
+  readonly companies = computed(() => {
+    const set = new Set(this.cases().map((p) => p.firma).filter((f) => f));
+    return Array.from(set).sort((a, b) => a.localeCompare(b, 'de'));
   });
 
   readonly selectedCase = computed(() =>
@@ -102,6 +114,10 @@ export class CaseService {
 
   setFilter(s: BemStatus | null): void {
     this.filter.set(s);
+  }
+
+  setCompanyFilter(firma: string | null): void {
+    this.companyFilter.set(firma);
   }
 
   selectCase(id: number): void {
@@ -140,6 +156,14 @@ export class CaseService {
     this.modalOpen.set(false);
   }
 
+  openEditModal(): void {
+    this.editModalOpen.set(true);
+  }
+
+  closeEditModal(): void {
+    this.editModalOpen.set(false);
+  }
+
   dismissBanner(): void {
     this.bannerVisible.set(false);
   }
@@ -153,6 +177,19 @@ export class CaseService {
         next: (created) => {
           this.cases.update((list) => [...list, created]);
           resolve(created);
+        },
+        error: reject,
+      });
+    });
+  }
+
+  /** Profildaten eines bestehenden Falls aktualisieren */
+  updateCaseProfile(id: number, patch: Partial<NewCaseInput>): Promise<BemCase> {
+    return new Promise((resolve, reject) => {
+      this.api.updateCase(id, patch).subscribe({
+        next: (updated) => {
+          this.cases.update((list) => list.map((c) => (c.id === id ? updated : c)));
+          resolve(updated);
         },
         error: reject,
       });
@@ -173,6 +210,93 @@ export class CaseService {
   saveKfza(caseId: number, data: KfzaPayload): Promise<void> {
     return new Promise((resolve, reject) => {
       this.api.saveKfza(caseId, data).subscribe({
+        next: () => resolve(),
+        error: reject,
+      });
+    });
+  }
+
+  /** Hochgeladene Dokumente eines BEM-Schritts abrufen */
+  listAttachments(caseId: number, docType: DocType): Promise<Attachment[]> {
+    return new Promise((resolve, reject) => {
+      this.api.getAttachments(caseId, docType).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Ein Dokument (Word/PDF) zu einem BEM-Schritt hochladen */
+  uploadAttachment(caseId: number, docType: DocType, file: File): Promise<Attachment> {
+    return new Promise((resolve, reject) => {
+      this.api.uploadAttachment(caseId, docType, file).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Ein hochgeladenes Dokument herunterladen (liefert Blob zum Speichern im Browser) */
+  downloadAttachment(caseId: number, id: number): Promise<Blob> {
+    return new Promise((resolve, reject) => {
+      this.api.downloadAttachment(caseId, id).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Ein hochgeladenes Dokument löschen */
+  deleteAttachment(caseId: number, id: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.api.deleteAttachment(caseId, id).subscribe({
+        next: () => resolve(),
+        error: reject,
+      });
+    });
+  }
+
+  /** Alle Termine eines Falls abrufen (Bereich "Status und Planung") */
+  listTermine(caseId: number): Promise<Termin[]> {
+    return new Promise((resolve, reject) => {
+      this.api.getTermine(caseId).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Einen neuen Termin zu einem BEM-Schritt anlegen */
+  createTermin(
+    caseId: number,
+    input: { docType: DocType; datum: string; status: TerminStatus; notiz: string },
+  ): Promise<Termin> {
+    return new Promise((resolve, reject) => {
+      this.api.createTermin(caseId, input).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Einen bestehenden Termin aktualisieren */
+  updateTermin(
+    caseId: number,
+    id: number,
+    patch: Partial<{ datum: string; status: TerminStatus; notiz: string }>,
+  ): Promise<Termin> {
+    return new Promise((resolve, reject) => {
+      this.api.updateTermin(caseId, id, patch).subscribe({
+        next: resolve,
+        error: reject,
+      });
+    });
+  }
+
+  /** Einen Termin löschen */
+  deleteTermin(caseId: number, id: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.api.deleteTermin(caseId, id).subscribe({
         next: () => resolve(),
         error: reject,
       });

@@ -127,3 +127,19 @@
 }
 
 @keyframes spin { to { transform: rotate(360deg); } }
+
+.login-help-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  margin-top: 1.5rem;
+  font-size: .8rem;
+  color: rgba(0,0,0,.45);
+  text-decoration: none;
+}
+
+.login-help-link:hover {
+  color: var(--plum);
+  text-decoration: underline;
+}

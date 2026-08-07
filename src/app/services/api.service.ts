@@ -2,7 +2,8 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { BemCase, BemStatus } from '../models/case.model';
-import { DocType } from '../models/document.model';
+import { Attachment, DocType } from '../models/document.model';
+import { Termin, TerminStatus } from '../models/termin.model';
 
 /**
  * Basis-Pfad der REST-API – bewusst relativ ("/api").
@@ -24,6 +25,7 @@ interface ApiCase {
   firma: string;
   sektor: string;
   email: string;
+  interessenvertretung: string[];
 }
 
 /** Eingabedaten zum Anlegen eines Falls */
@@ -35,6 +37,7 @@ export interface NewCaseInput {
   sektor?: string;
   email?: string;
   berechtigtSeit?: string;
+  interessenvertretung?: string[];
 }
 
 export interface KfzaPayload {
@@ -61,6 +64,8 @@ export class ApiService {
       ab: c.abteilung,
       firma: c.firma,
       sektor: c.sektor,
+      email: c.email,
+      interessenvertretung: c.interessenvertretung,
     };
   }
 
@@ -76,6 +81,13 @@ export class ApiService {
       .pipe(map((c) => this.toBemCase(c)));
   }
 
+  /** Profildaten eines bestehenden Falls aktualisieren */
+  updateCase(id: number, patch: Partial<NewCaseInput>): Observable<BemCase> {
+    return this.http
+      .patch<ApiCase>(`${API_BASE}/cases/${id}`, patch)
+      .pipe(map((c) => this.toBemCase(c)));
+  }
+
   /** Ein Formular/Dokument zu einem Fall speichern */
   saveDocument(caseId: number, type: DocType, payload: Record<string, unknown>): Observable<unknown> {
     return this.http.post(`${API_BASE}/cases/${caseId}/documents`, { type, payload });
@@ -84,5 +96,59 @@ export class ApiService {
   /** Eine KFZA-Auswertung speichern */
   saveKfza(caseId: number, data: KfzaPayload): Observable<unknown> {
     return this.http.post(`${API_BASE}/cases/${caseId}/kfza`, data);
+  }
+
+  /** Hochgeladene Dokumente eines BEM-Schritts abrufen */
+  getAttachments(caseId: number, docType: DocType): Observable<Attachment[]> {
+    return this.http.get<Attachment[]>(`${API_BASE}/cases/${caseId}/attachments`, {
+      params: { docType },
+    });
+  }
+
+  /** Ein Dokument (Word/PDF) zu einem BEM-Schritt hochladen */
+  uploadAttachment(caseId: number, docType: DocType, file: File): Observable<Attachment> {
+    const form = new FormData();
+    form.append('docType', docType);
+    form.append('file', file);
+    return this.http.post<Attachment>(`${API_BASE}/cases/${caseId}/attachments`, form);
+  }
+
+  /** Ein hochgeladenes Dokument als Blob herunterladen */
+  downloadAttachment(caseId: number, id: number): Observable<Blob> {
+    return this.http.get(`${API_BASE}/cases/${caseId}/attachments/${id}/download`, {
+      responseType: 'blob',
+    });
+  }
+
+  /** Ein hochgeladenes Dokument löschen */
+  deleteAttachment(caseId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`${API_BASE}/cases/${caseId}/attachments/${id}`);
+  }
+
+  /** Alle Termine eines Falls (Bereich "Status und Planung") */
+  getTermine(caseId: number): Observable<Termin[]> {
+    return this.http.get<Termin[]>(`${API_BASE}/cases/${caseId}/termine`);
+  }
+
+  /** Einen neuen Termin zu einem BEM-Schritt anlegen */
+  createTermin(
+    caseId: number,
+    input: { docType: DocType; datum: string; status: TerminStatus; notiz: string },
+  ): Observable<Termin> {
+    return this.http.post<Termin>(`${API_BASE}/cases/${caseId}/termine`, input);
+  }
+
+  /** Einen bestehenden Termin aktualisieren (Datum, Status, Notiz) */
+  updateTermin(
+    caseId: number,
+    id: number,
+    patch: Partial<{ datum: string; status: TerminStatus; notiz: string }>,
+  ): Observable<Termin> {
+    return this.http.patch<Termin>(`${API_BASE}/cases/${caseId}/termine/${id}`, patch);
+  }
+
+  /** Einen Termin löschen */
+  deleteTermin(caseId: number, id: number): Observable<void> {
+    return this.http.delete<void>(`${API_BASE}/cases/${caseId}/termine/${id}`);
   }
 }

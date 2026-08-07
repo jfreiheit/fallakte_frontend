@@ -1,0 +1,48 @@
+<div class="modal-overlay" [class.open]="svc.editModalOpen()">
+  <div class="modal">
+    <button class="modal-close" (click)="svc.closeEditModal()">✕</button>
+    <h2>Profil bearbeiten</h2>
+    <div class="modal-sub">Ändern Sie die Stammdaten der/des BEM-Berechtigten.</div>
+
+    <div class="fsec" style="margin-top:0;">Unternehmen &amp; Kontext</div>
+    <div class="fg">
+      <div class="ff"><label>Unternehmen / Auftraggeber</label><input type="text" placeholder="z. B. Musterbetrieb GmbH" [value]="firma()" (input)="firma.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Branche / Sektor</label>
+        <select [value]="sektor()" (change)="sektor.set($any($event.target).value)">
+          <option value="">Allgemein</option>
+          <option value="energie">Energie</option>
+          <option value="gala">Garten- und Landschaftsbau</option>
+          <option value="verkehr">Verkehr</option>
+          <option value="handwerk">Handwerk</option>
+          <option value="gesundheit">Gesundheits- &amp; Sozialwesen</option>
+          <option value="handel">Handel &amp; Einzelhandel</option>
+          <option value="produktion">Produktion &amp; Industrie</option>
+          <option value="verwaltung">Öffentliche Verwaltung</option>
+          <option value="sonstige">Sonstige</option>
+        </select>
+      </div>
+    </div>
+    <div class="fsec">Persönliche Daten der/des BEM-Berechtigten</div>
+    <div class="fg">
+      <div class="ff"><label>Vorname</label><input type="text" placeholder="Vorname" [value]="vorname()" (input)="vorname.set($any($event.target).value)"/></div>
+      <div class="ff"><label>Nachname</label><input type="text" placeholder="Nachname" [value]="nachname()" (input)="nachname.set($any($event.target).value)"/></div>
+      <div class="ff full"><label>Funktion / Tätigkeit</label><input type="text" placeholder="z. B. Fahrer, Gärtner, Techniker" [value]="abteilung()" (input)="abteilung.set($any($event.target).value)"/></div>
+      <div class="ff full"><label>E-Mail (für Anschreiben)</label><input type="email" placeholder="beschaeftigte@firma.de" [value]="email()" (input)="email.set($any($event.target).value)"/></div>
+    </div>
+
+    <div class="fsec">Gewünschte Beteiligung Interessenvertretung</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
+      @for (opt of interessenvertretungOptions; track opt.key) {
+        <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
+          <input type="checkbox" style="accent-color:var(--plum);width:16px;height:16px;" [checked]="interessenvertretung().includes(opt.key)" (change)="toggleInteressenvertretung(opt.key)"/>
+          {{ opt.label }}
+        </label>
+      }
+    </div>
+
+    <div class="factions">
+      <button class="btn-s" [disabled]="saving()" (click)="save()">{{ saving() ? 'Speichern…' : 'Änderungen speichern' }}</button>
+      <button class="btn-d" (click)="svc.closeEditModal()">Abbrechen</button>
+    </div>
+  </div>
+</div>

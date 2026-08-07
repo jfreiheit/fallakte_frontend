@@ -1,17 +1,23 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CaseService } from '../../services/case.service';
-import { DocType } from '../../models/document.model';
+import { ATTACHMENT_DOC_TYPES, DocType } from '../../models/document.model';
 import { KfzaForm } from '../kfza-form/kfza-form';
+import { Attachments } from '../attachments/attachments';
 
 @Component({
   selector: 'app-form-view',
-  imports: [KfzaForm, FormsModule],
+  imports: [KfzaForm, Attachments, FormsModule],
   templateUrl: './form-view.html',
   styleUrl: './form-view.css',
 })
 export class FormView {
   protected readonly svc = inject(CaseService);
+
+  /** Ob für den aktuellen Formulartyp Dokumente hochgeladen werden können */
+  protected readonly showAttachments = computed(() =>
+    ATTACHMENT_DOC_TYPES.includes(this.svc.formType() as DocType),
+  );
 
   /** Auswahl der Teilnahmeoption im Anschreiben ('a' | 'b' | null) */
   protected readonly selectedOption = signal<'a' | 'b' | null>(null);

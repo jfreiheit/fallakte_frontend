@@ -105,3 +105,8 @@
     </div>
   }
 }
+
+@if (showAttachments() && p.id !== 0) {
+  <div class="fsec">Dokumente</div>
+  <app-attachments [caseId]="p.id" [docType]="svc.formType()!"/>
+}

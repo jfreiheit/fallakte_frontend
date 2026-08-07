@@ -4,11 +4,21 @@
     <div class="panel-hd">
       @if (c) {
         <button class="close-btn" (click)="svc.closePanel()">✕</button>
+        <button class="edit-btn" (click)="svc.openEditModal()" title="Profil bearbeiten">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+        </button>
         <svg class="panel-shape" viewBox="0 0 563 601" fill="none"><path d="M543.235 265.489C569.35 280.29 569.646 317.804 543.769 333.017L87.8508 601C32.1452 510.267 0 403.512 0 289.248C0.00109449 184.297 27.1264 85.6864 74.7103 0L543.235 265.489Z" fill="#7A2352"/></svg>
         <div style="font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:#7A2352;margin-bottom:.3rem;">BEM-Fallakte</div>
         <div style="font-size:1rem;font-weight:500;margin:.15rem 0">{{ c.v }} {{ c.n }}</div>
         <div style="font-size:.77rem;color:rgba(0,0,0,.45);margin-bottom:.55rem">{{ c.ab }} · seit {{ c.d }}</div>
         <span class="badge" [class]="statusClasses[c.s]">{{ statusLabels[c.s] }}</span>
+        @if (c.interessenvertretung.length > 0) {
+          <div class="iv-tags">
+            @for (key of c.interessenvertretung; track key) {
+              <span class="iv-tag">{{ ivLabels[key] }}</span>
+            }
+          </div>
+        }
       } @else {
         <div class="empty-state">
           <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
@@ -33,6 +43,8 @@
             </div>
           }
         }
+        <div class="panel-sec">Status und Planung</div>
+        <app-status-planung [caseId]="c.id"/>
       }
     </div>
   </div>

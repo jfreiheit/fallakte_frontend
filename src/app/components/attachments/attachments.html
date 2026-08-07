@@ -1,0 +1,41 @@
+<div class="att-hd">
+  <div class="att-title">Dokumente</div>
+  <button class="btn-upload" type="button" (click)="triggerUpload()" [disabled]="uploading()">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+    {{ uploading() ? 'Wird hochgeladen…' : 'Datei hochladen' }}
+  </button>
+  <input #fileInput type="file" accept=".pdf,.doc,.docx" hidden (change)="onFileSelected($event)"/>
+</div>
+<div class="att-hint">Word- (.doc, .docx) oder PDF-Dateien, max. 20 MB.</div>
+
+@if (error()) {
+  <div class="att-error">{{ error() }}</div>
+}
+
+@if (loading()) {
+  <div class="att-empty">Lade Dokumente…</div>
+} @else if (items().length === 0) {
+  <div class="att-empty">Noch keine Dokumente hochgeladen.</div>
+} @else {
+  <ul class="att-list">
+    @for (item of items(); track item.id) {
+      <li class="att-item">
+        <div class="att-l">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="att-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <div>
+            <div class="att-name">{{ item.filename }}</div>
+            <div class="att-meta">{{ formatSize(item.size) }} · {{ formatDate(item.uploadedAt) }}</div>
+          </div>
+        </div>
+        <div class="att-actions">
+          <button class="att-btn" type="button" title="Herunterladen" (click)="download(item)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button class="att-btn att-btn-del" type="button" title="Löschen" (click)="remove(item)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        </div>
+      </li>
+    }
+  </ul>
+}

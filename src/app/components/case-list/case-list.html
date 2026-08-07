@@ -10,6 +10,15 @@
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
     <input type="text" placeholder="Name suchen..." [value]="svc.search()" (input)="onSearch($any($event.target).value)"/>
   </div>
+  <div class="company-filter">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 9h1M9 13h1M14 9h1M14 13h1"/></svg>
+    <select [value]="svc.companyFilter() ?? ''" (change)="onCompanyFilter($any($event.target).value)">
+      <option value="">Alle Unternehmen</option>
+      @for (firma of svc.companies(); track firma) {
+        <option [value]="firma">{{ firma }}</option>
+      }
+    </select>
+  </div>
 </div>
 
 <div class="tbl-wrap">
@@ -23,7 +32,7 @@
     <thead>
       <tr>
         <th style="width:36px"><input type="checkbox" style="accent-color:var(--plum)"/></th>
-        <th>Name</th><th>BEM-Status</th><th>Berechtigung seit</th><th>Letzte Aktivität</th>
+        <th>Name</th><th>Unternehmen</th><th>BEM-Status</th><th>Berechtigung seit</th><th>Letzte Aktivität</th>
       </tr>
     </thead>
     <tbody>
@@ -34,6 +43,7 @@
             <span style="font-weight:500">{{ p.v }} {{ p.n }}</span><br/>
             <span style="font-size:.72rem;color:rgba(0,0,0,.4)">{{ p.ab }}</span>
           </td>
+          <td>{{ p.firma }}</td>
           <td><span class="badge" [class]="statusClasses[p.s]">{{ statusLabels[p.s] }}</span></td>
           <td>{{ p.d }}</td>
           <td style="color:rgba(0,0,0,.4)">{{ p.la }}</td>

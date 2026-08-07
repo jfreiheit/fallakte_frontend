@@ -6,6 +6,8 @@
 .lbl{font-size:.65rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--plum);margin-bottom:.25rem;}
 .srch{display:flex;align-items:center;gap:.5rem;background:var(--cream);border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);padding:.4rem .8rem;}
 .srch input{background:none;border:none;outline:none;font-family:var(--font);font-size:.82rem;width:180px;}
+.company-filter{display:flex;align-items:center;gap:.5rem;background:var(--cream);border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);padding:.4rem .8rem;color:rgba(0,0,0,.5);}
+.company-filter select{background:none;border:none;outline:none;font-family:var(--font);font-size:.82rem;max-width:180px;color:var(--black);cursor:pointer;}
 .btn-new{background:var(--yellow);color:var(--black);border:none;border-radius:var(--r-sm);padding:.5rem 1rem;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:.4rem;cursor:pointer;transition:background .15s;}
 .btn-new:hover{background:#d8dc00;}
 
@@ -39,6 +41,8 @@ tbody tr:last-child td{border-bottom:none;}
   .pg-hd > div{flex:0 0 100%;}
   .srch{flex:1;min-width:0;}
   .srch input{width:100%;}
+  .company-filter{flex:1;min-width:0;}
+  .company-filter select{max-width:100%;width:100%;}
 
   /* Stats: horizontales Scrollen */
   .tbl-wrap{padding:.75rem 1.25rem;}
@@ -62,7 +66,8 @@ tbody tr:last-child td{border-bottom:none;}
   td{padding:0;border-bottom:none;font-size:.84rem;}
   td:first-child{display:none;}   /* Checkbox */
   td:nth-child(2){flex:1;min-width:0;}
-  td:nth-child(3){flex-shrink:0;}
-  td:nth-child(4){display:none;}  /* Berechtigung seit */
-  td:nth-child(5){display:none;}  /* Letzte Aktivität */
+  td:nth-child(3){display:none;}  /* Unternehmen */
+  td:nth-child(4){flex-shrink:0;}
+  td:nth-child(5){display:none;}  /* Berechtigung seit */
+  td:nth-child(6){display:none;}  /* Letzte Aktivität */
 }

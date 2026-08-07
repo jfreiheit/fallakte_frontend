@@ -31,6 +31,16 @@
       <div class="ff full"><label>E-Mail (für Anschreiben)</label><input type="email" placeholder="beschaeftigte@firma.de" [value]="email()" (input)="email.set($any($event.target).value)"/></div>
     </div>
 
+    <div class="fsec">Gewünschte Beteiligung Interessenvertretung</div>
+    <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
+      @for (opt of interessenvertretungOptions; track opt.key) {
+        <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
+          <input type="checkbox" style="accent-color:var(--plum);width:16px;height:16px;" [checked]="interessenvertretung().includes(opt.key)" (change)="toggleInteressenvertretung(opt.key)"/>
+          {{ opt.label }}
+        </label>
+      }
+    </div>
+
     <div class="fsec">Erkannte Berechtigungen übernehmen</div>
     <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem;">
       <label style="display:flex;align-items:center;gap:.75rem;padding:.7rem .9rem;background:var(--cream);border-radius:var(--r-md);cursor:pointer;font-size:.84rem;">
