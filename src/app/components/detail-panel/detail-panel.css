@@ -1,7 +1,14 @@
 /* DETAIL PANEL */
+:host{
+  display:flex;
+  flex-direction:column;
+  min-height:0;
+  overflow:hidden;
+}
 .panel{
   width:0;
-  flex-shrink:0;
+  flex:1;
+  min-height:0;
   overflow:hidden;
   transition:width .3s ease;
   background:var(--white);
