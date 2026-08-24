@@ -206,6 +206,17 @@ export class CaseService {
     });
   }
 
+  /** Zuletzt gespeicherten Stand eines Formulars laden (oder null, falls noch keiner existiert) */
+  loadLatestDocument(caseId: number, type: DocType): Promise<Record<string, unknown> | null> {
+    return new Promise((resolve, reject) => {
+      this.api.getDocuments(caseId).subscribe({
+        // Backend liefert bereits nach updatedAt absteigend sortiert
+        next: (docs) => resolve(docs.find((d) => d.type === type)?.payload ?? null),
+        error: reject,
+      });
+    });
+  }
+
   /** Eine KFZA-Auswertung speichern */
   saveKfza(caseId: number, data: KfzaPayload): Promise<void> {
     return new Promise((resolve, reject) => {

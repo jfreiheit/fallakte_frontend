@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CaseService } from '../../services/case.service';
 import { ATTACHMENT_DOC_TYPES, DocType } from '../../models/document.model';
@@ -13,6 +13,7 @@ import { Attachments } from '../attachments/attachments';
 })
 export class FormView {
   protected readonly svc = inject(CaseService);
+  private readonly cdr = inject(ChangeDetectorRef);
 
   /** Ob für den aktuellen Formulartyp Dokumente hochgeladen werden können */
   protected readonly showAttachments = computed(() =>
@@ -40,11 +41,32 @@ export class FormView {
   );
 
   constructor() {
-    // Bei Wechsel des Formulartyps Eingaben zurücksetzen
+    // Bei Wechsel des Formulartyps Eingaben zurücksetzen und zuletzt gespeicherten Stand laden
     effect(() => {
-      this.svc.formType();
+      const caseId = this.svc.formCaseId();
+      const type = this.svc.formType();
       this.payload = {};
       this.selectedOption.set(null);
+      if (caseId === 0 || !type) return;
+      this.svc.loadLatestDocument(caseId, type).then((saved) => {
+        if (!saved) return;
+        // Zuweisung in einem eigenen Makrotask: Die App läuft zoneless, und die
+        // HTTP-Antwort selbst löst bereits einen Change-Detection-Durchlauf aus
+        // (Angulars PendingTasks-Tracking für HttpClient). Eine synchrone
+        // Zuweisung hier würde Angulars checkNoChanges-Prüfung genau dieses
+        // Durchlaufs stören (NG0100). setTimeout verschiebt sie in einen neuen
+        // Durchlauf, den markForCheck() anschließend explizit anstößt – nötig,
+        // weil `payload` (anders als selectedOption) kein Signal ist.
+        setTimeout(() => {
+          // Nur übernehmen, wenn Formular in der Zwischenzeit nicht gewechselt wurde
+          if (this.svc.formCaseId() !== caseId || this.svc.formType() !== type) return;
+          this.payload = { ...saved };
+          if (type === 'anschreiben' && (saved['teilnahmeoption'] === 'a' || saved['teilnahmeoption'] === 'b')) {
+            this.selectedOption.set(saved['teilnahmeoption']);
+          }
+          this.cdr.markForCheck();
+        });
+      });
     });
   }
 

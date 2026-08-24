@@ -40,6 +40,16 @@ export interface NewCaseInput {
   interessenvertretung?: string[];
 }
 
+/** Ein zu einem Fall gespeichertes Formulardokument */
+export interface ApiFormDocument {
+  id: number;
+  caseId: number;
+  type: DocType;
+  payload: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface KfzaPayload {
   sektor: string;
   answers: Record<string, number>;
@@ -91,6 +101,11 @@ export class ApiService {
   /** Ein Formular/Dokument zu einem Fall speichern */
   saveDocument(caseId: number, type: DocType, payload: Record<string, unknown>): Observable<unknown> {
     return this.http.post(`${API_BASE}/cases/${caseId}/documents`, { type, payload });
+  }
+
+  /** Alle gespeicherten Formulardokumente eines Falls (neueste zuerst) */
+  getDocuments(caseId: number): Observable<ApiFormDocument[]> {
+    return this.http.get<ApiFormDocument[]>(`${API_BASE}/cases/${caseId}/documents`);
   }
 
   /** Eine KFZA-Auswertung speichern */
