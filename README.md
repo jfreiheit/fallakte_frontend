@@ -1,59 +1,56 @@
-# Fallakte
+# BEM digital – Fallakte · Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.1.4.
+Web-Oberfläche der **BEM-Fallakte**, einer Anwendung für das Betriebliche Eingliederungsmanagement (BEM).
+Fallmanager:innen (AF-Coaches) verwalten damit BEM-Fälle, füllen Formulare und den KFZA-Fragebogen aus,
+planen Termine und laden Dokumente hoch. Admins verwalten zusätzlich die Benutzerkonten.
 
-## Development server
+Das zugehörige Backend (REST-API) liegt in **[fallakte_backend](https://github.com/jfreiheit/fallakte_backend)**.
+Planung und Fortschritt: **[GitHub Project 6](https://github.com/users/jfreiheit/projects/6)**.
 
-To start a local development server, run:
+📖 **Anwenderhandbuch:** [docs/handbuch-fallmanager.md](./docs/handbuch-fallmanager.md) – in der App ohne Login über die
+Anmeldeseite und den Menüpunkt „Hilfe“ erreichbar.
 
-```bash
-ng serve
-```
+## Technik
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Bereich | Technologie |
+|---------|-------------|
+| Framework | Angular 21 (Standalone-Komponenten, Signals, **ohne zone.js**) |
+| Sprache | TypeScript |
+| Styling | reines CSS je Komponente, globale Design-Tokens in `src/styles.css` |
+| Tests | Vitest (`ng test`) |
 
-## Code scaffolding
+Ein Update auf Angular 22 ist geplant ([US-05](https://github.com/jfreiheit/fallakte_frontend/issues/4)).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Lokal starten
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+Voraussetzungen: Node.js 22+ und ein laufendes Backend auf `http://localhost:3000`
+(siehe [fallakte_backend](https://github.com/jfreiheit/fallakte_backend#lokal-starten)).
 
 ```bash
-ng build
+npm install
+npm start          # App auf http://localhost:4200, /api wird per proxy.conf.json an :3000 weitergeleitet
+npm test           # Unit-Tests
+npm run build      # Produktions-Build nach dist/fallakte/browser
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## Projektstruktur
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
+```
+src/styles.css            globale Design-Tokens (Farben, Radien, Schrift)
+src/app/app.*             Root-Shell (Layout, Sicht-Umschaltung)
+src/app/models/           Datentypen: Fall, Dokument, KFZA, Termin, Benutzer
+src/app/services/         api.service (HTTP + Mapping), case.service (zentraler State), auth.service
+src/app/interceptors/     hängt das Anmelde-Token an jede API-Anfrage
+src/app/components/       je Komponente .ts/.html/.css (Fallliste, Fallakte, Formulare, KFZA, Uploads, Termine, …)
+public/handbuch/          Anwenderhandbuch als HTML für die App
+docs/                     Anwenderhandbuch (Markdown + Bilder)
 ```
 
-## Running end-to-end tests
+## Mitarbeiten
 
-For end-to-end (e2e) testing, run:
+Der Ablauf (User Story → Sub-Issue → Feature-Branch → Pull Request) ist in
+[`CONTRIBUTING.md`](./CONTRIBUTING.md) beschrieben.
 
-```bash
-ng e2e
-```
+## Lizenz
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+[EUPL-1.2](./LICENSE) – European Union Public Licence v. 1.2.
