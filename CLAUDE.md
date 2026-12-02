@@ -28,5 +28,7 @@ Angular-Frontend der BEM-Fallakte. Backend: `../fallakte_backend` bzw. https://g
 
 ## Produktion
 
-- `gaw.f4.htw-berlin.de`, statisches Build wird von Apache ausgeliefert. Kein Root-SSH für Claude – Server-Befehle dem Nutzer geben.
-- Deployment noch über die alte GitLab-Pipeline; Umstellung auf GitHub Actions in US-03 (jfreiheit/fallakte_backend#11).
+- `gaw.f4.htw-berlin.de`, Apache liefert `/opt/fallakte/frontend/current` aus. Kein Root-SSH für Claude – Server-Befehle dem Nutzer geben.
+- **Deployment automatisch** bei Merge auf `main` (`.github/workflows/ci.yml`): Build/Tests auf GitHub-Runnern, Auslieferung
+  durch Self-hosted Runner `gaw-frontend` nach `/opt/fallakte/frontend/releases/<sha>`, Link `current`, Prüfung der ausgelieferten `index.html`.
+- Betriebsdoku (Rollback, Server, Wartung): https://github.com/jfreiheit/fallakte_backend/tree/main/docs/betrieb
