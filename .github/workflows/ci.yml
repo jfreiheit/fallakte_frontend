@@ -1,4 +1,6 @@
-# CI: bei jedem Pull Request und jedem Push auf main bauen und testen (GitHub-gehostete Runner).
+# CI/CD: bei jedem Pull Request bauen und testen (GitHub-gehostete Runner);
+# bei Push auf main zusätzlich auf gaw ausliefern (selbst gehosteter Runner,
+# siehe fallakte_backend/docs/adr/0002-deployment-self-hosted-runner.md).
 name: CI
 on:
   pull_request:
@@ -26,9 +28,59 @@ jobs:
       - name: Produktions-Build
         run: npm run build
       - name: Build-Artefakt sichern
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: dist/fallakte/browser
           retention-days: 7
+
+  deploy:
+    name: Deployment gaw
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, gaw]
+    environment:
+      name: production
+      url: https://gaw.f4.htw-berlin.de/
+    concurrency:
+      group: deploy-production-frontend
+      cancel-in-progress: false
+    timeout-minutes: 10
+    env:
+      BASE: /opt/fallakte/frontend
+      RELEASE: /opt/fallakte/frontend/releases/${{ github.sha }}
+      KEEP: "3"
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: frontend-dist
+          path: ${{ runner.temp }}/dist
+      - name: Release anlegen und umschalten
+        run: |
+          rm -rf "$RELEASE" && mkdir -p "$RELEASE"
+          cp -R "${{ runner.temp }}/dist/." "$RELEASE/"
+          rm -rf "${{ runner.temp }}/dist"
+          test -f "$RELEASE/index.html"
+          ln -sfn "$RELEASE" "$BASE/current.new" && mv -T "$BASE/current.new" "$BASE/current"
+      - name: Prüfen, ob Apache die neue Version ausliefert
+        run: |
+          if ! grep -Rqs "DocumentRoot $BASE/current" /etc/apache2/sites-enabled/; then
+            echo "::warning::Apache zeigt noch nicht auf $BASE/current – Release nur bereitgestellt (Umschaltung US-03.5 ausstehend)."
+            exit 0
+          fi
+          WANT=$(sha256sum "$RELEASE/index.html" | cut -d' ' -f1)
+          for i in $(seq 1 10); do
+            GOT=$(curl -sf https://gaw.f4.htw-berlin.de/index.html | sha256sum | cut -d' ' -f1)
+            [ "$GOT" = "$WANT" ] && { echo "Deployment ${{ github.sha }} ist live."; exit 0; }
+            sleep 2
+          done
+          echo "::error::Apache liefert nicht die neue index.html aus."; exit 1
+      - name: Alte Releases aufräumen (die neuesten ${{ env.KEEP }} bleiben)
+        if: always()
+        run: |
+          CUR=$(readlink -f "$BASE/current" || true)
+          ls -1dt "$BASE"/releases/*/ 2>/dev/null | tail -n +$((KEEP + 1)) | while read -r d; do
+            d=${d%/}; [ "$d" = "$CUR" ] && continue; echo "entferne $d"; rm -rf "$d"
+          done
+          df -h / | tail -1
