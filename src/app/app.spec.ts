@@ -3,6 +3,7 @@ import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
     }).compileComponents();
@@ -14,10 +15,12 @@ describe('App', () => {
     expect(app).toBeTruthy();
   });
 
-  it('should render the topbar with the portal tag', async () => {
+  it('zeigt ohne Anmeldung den Login statt der Kopfleiste', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('.portal-tag')?.textContent).toContain('digital');
+    expect(compiled.querySelector('app-login')).not.toBeNull();
+    expect(compiled.querySelector('.login-title')?.textContent).toContain('Anmelden');
+    expect(compiled.querySelector('app-topbar')).toBeNull();
   });
 });
