@@ -46,6 +46,11 @@ public/handbuch/          Anwenderhandbuch als HTML für die App
 docs/                     Anwenderhandbuch (Markdown + Bilder)
 ```
 
+## Deployment
+
+Jeder Merge auf `main` wird automatisch auf https://gaw.f4.htw-berlin.de ausgeliefert –
+siehe [Betriebsdoku im Backend-Repo](https://github.com/jfreiheit/fallakte_backend/blob/main/docs/betrieb/deployment.md).
+
 ## Mitarbeiten
 
 Der Ablauf (User Story → Sub-Issue → Feature-Branch → Pull Request) ist in
