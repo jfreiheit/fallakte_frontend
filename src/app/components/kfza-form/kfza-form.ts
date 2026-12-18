@@ -3,13 +3,17 @@ import {
   ElementRef,
   afterRenderEffect,
   computed,
+  effect,
   inject,
   input,
   signal,
+  untracked,
   viewChild,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { CaseService } from '../../services/case.service';
 import { BemCase } from '../../models/case.model';
+import { KfzaAssessment } from '../../services/api.service';
 import {
   KFZA_GROUPS,
   KFZA_MEASURES,
@@ -25,6 +29,7 @@ interface CustomBel {
 
 @Component({
   selector: 'app-kfza-form',
+  imports: [NgTemplateOutlet],
   templateUrl: './kfza-form.html',
   styleUrl: './kfza-form.css',
 })
@@ -41,6 +46,12 @@ export class KfzaForm {
   protected readonly submitted = signal(false);
   protected readonly activeTab = signal<'gesp' | 'mass'>('gesp');
 
+  /** Gespeicherte Auswertungen des Falls, neueste zuerst */
+  protected readonly auswertungen = signal<KfzaAssessment[]>([]);
+  /** Angezeigte gespeicherte Auswertung (nur lesen) oder null, wenn ein Bogen bearbeitet wird */
+  protected readonly angezeigt = signal<KfzaAssessment | null>(null);
+  protected readonly ladefehler = signal(false);
+
   /** Alle Fragen flach */
   private readonly allQuestions = KFZA_GROUPS.flatMap((g) =>
     g.subs.flatMap((s) => s.questions),
@@ -54,9 +65,15 @@ export class KfzaForm {
     // Sektor aus dem Fall übernehmen, falls unterstützt
     afterRenderEffect(() => {
       const sek = this.case().sektor;
-      if (['energie', 'gala', 'verkehr'].includes(sek) && !this.sector()) {
+      if (['energie', 'gala', 'verkehr'].includes(sek) && !this.sector() && !this.angezeigt()) {
         this.sector.set(sek);
       }
+    });
+
+    // Gespeicherte Auswertungen laden, sobald der Fall feststeht (nicht in der Vorlagen-Vorschau)
+    effect(() => {
+      const caseId = this.case().id;
+      untracked(() => this.auswertungenLaden(caseId));
     });
 
     // Tortendiagramm zeichnen, sobald die Ergebnisansicht sichtbar ist
@@ -149,10 +166,59 @@ export class KfzaForm {
   }
 
   protected reset(): void {
+    this.angezeigt.set(null);
     this.answers.set({});
     this.customBels.set([{ desc: '', value: null }]);
     this.submitted.set(false);
     this.activeTab.set('gesp');
+  }
+
+  // --- Gespeicherte Auswertungen ---
+  private async auswertungenLaden(caseId: number): Promise<void> {
+    this.auswertungen.set([]);
+    this.ladefehler.set(false);
+    if (caseId === 0) return;
+    try {
+      const liste = await this.svc.loadKfza(caseId);
+      // Fall inzwischen gewechselt: Antwort verwerfen
+      if (this.case().id !== caseId) return;
+      this.auswertungen.set(liste);
+      // Neueste anzeigen, solange noch nichts eingegeben wurde
+      if (liste.length > 0 && !this.submitted() && this.answeredCount() === 0) {
+        this.anzeigen(liste[0]);
+      }
+    } catch {
+      if (this.case().id === caseId) this.ladefehler.set(true);
+    }
+  }
+
+  /** Eine gespeicherte Auswertung in der Ergebnisansicht zeigen (nur lesen) */
+  protected anzeigen(a: KfzaAssessment): void {
+    this.angezeigt.set(a);
+    this.answers.set(antwortenAus(a.answers));
+    this.sector.set(a.sektor ?? '');
+    const bels = belastungenAus(a.customBelastungen);
+    this.customBels.set(bels.length > 0 ? bels : [{ desc: '', value: null }]);
+    this.submitted.set(true);
+    this.activeTab.set('gesp');
+  }
+
+  /** Angezeigte Auswertung als Vorlage für einen neuen Bogen übernehmen */
+  protected alsVorlage(): void {
+    this.angezeigt.set(null);
+    this.submitted.set(false);
+  }
+
+  /** Eingetragene weitere Belastungen (für die Ergebnisansicht) */
+  protected beschriebeneBelastungen = computed(() =>
+    this.customBels().filter((b) => b.desc.trim() !== '' || b.value != null),
+  );
+
+  protected datum(iso: string): string {
+    const d = new Date(iso);
+    return isNaN(d.getTime())
+      ? iso
+      : d.toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
   }
 
   protected async saved(): Promise<void> {
@@ -179,6 +245,7 @@ export class KfzaForm {
     this.activeTab.set(tab);
   }
 
+  protected readonly sectorNames: Partial<Record<string, string>> = KFZA_SECTOR_NAMES;
   protected sectorName = computed(() => KFZA_SECTOR_NAMES[this.sector()] ?? '');
 
   /** Kritisch bewertete Fragen */
@@ -241,4 +308,25 @@ export class KfzaForm {
     ctx.fillStyle = '#fff';
     ctx.fill();
   }
+}
+
+/** Antworten aus gespeichertem JSON; nur Zahlen 1–5 werden übernommen. */
+function antwortenAus(roh: unknown): Record<string, number> {
+  if (roh == null || typeof roh !== 'object' || Array.isArray(roh)) return {};
+  const out: Record<string, number> = {};
+  for (const [k, v] of Object.entries(roh as Record<string, unknown>)) {
+    if (typeof v === 'number' && v >= 1 && v <= 5) out[k] = v;
+  }
+  return out;
+}
+
+/** Weitere Belastungen aus gespeichertem JSON; fehlt oder ist kaputt → leere Liste. */
+function belastungenAus(roh: unknown): CustomBel[] {
+  if (!Array.isArray(roh)) return [];
+  return roh
+    .filter((b): b is Record<string, unknown> => b != null && typeof b === 'object')
+    .map((b) => ({
+      desc: typeof b['desc'] === 'string' ? b['desc'] : '',
+      value: typeof b['value'] === 'number' && b['value'] >= 1 && b['value'] <= 5 ? b['value'] : null,
+    }));
 }

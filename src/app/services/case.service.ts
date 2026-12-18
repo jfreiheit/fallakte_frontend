@@ -2,7 +2,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { BemCase, BemStatus } from '../models/case.model';
 import { Attachment, DocType } from '../models/document.model';
 import { Termin, TerminStatus } from '../models/termin.model';
-import { ApiService, KfzaPayload, NewCaseInput } from './api.service';
+import { ApiService, KfzaAssessment, KfzaPayload, NewCaseInput } from './api.service';
 import { AuthService } from './auth.service';
 
 export type ViewName = 'list' | 'form' | 'templates';
@@ -224,6 +224,13 @@ export class CaseService {
         next: () => resolve(),
         error: reject,
       });
+    });
+  }
+
+  /** Alle KFZA-Auswertungen eines Falls laden (neueste zuerst) */
+  loadKfza(caseId: number): Promise<KfzaAssessment[]> {
+    return new Promise((resolve, reject) => {
+      this.api.getKfza(caseId).subscribe({ next: resolve, error: reject });
     });
   }
 

@@ -255,10 +255,12 @@ jederzeit, ohne zu speichern.
 
 > **Wichtig:** Ein Formular kann **mehrfach** gespeichert werden – jede
 > Speicherung legt einen neuen Eintrag an (z. B. für ein zweites
-> Informationsgespräch). Bereits gespeicherte Formularinhalte werden in
-> diesem Formular selbst nicht wieder angezeigt; einen chronologischen
-> Überblick, **wann** ein Schritt stattgefunden hat oder geplant ist,
-> gibt der Bereich „Status und Planung" (Kapitel 9).
+> Informationsgespräch). Wenn Sie ein Formular erneut öffnen, ist es mit
+> dem **zuletzt gespeicherten Stand vorausgefüllt**; ältere Stände bleiben
+> gespeichert, werden aber nicht angezeigt (Ausnahme: der KFZA, siehe
+> Kapitel 10). Einen chronologischen Überblick, **wann** ein Schritt
+> stattgefunden hat oder geplant ist, gibt der Bereich „Status und
+> Planung" (Kapitel 9).
 
 > **Fehlermeldung „Speichern fehlgeschlagen. Läuft der API-Server?"**
 > Diese Meldung bedeutet, dass die Anwendung Ihre Eingaben nicht an die
@@ -370,6 +372,33 @@ umfangreicheres Formular mit Ampel-Bewertung:
 Über **„Neu ausfüllen"** in der Ergebnisansicht können Sie den Fragebogen
 zurücksetzen und erneut beginnen (z. B. für eine erneute Erhebung zu
 einem späteren Zeitpunkt).
+
+### 10.1 Gespeicherte Auswertungen ansehen
+
+Jedes Speichern legt eine **neue Auswertung** an; frühere Auswertungen
+bleiben erhalten. So können Sie eine erneute Erhebung später mit der
+ersten vergleichen.
+
+![Gespeicherte KFZA-Auswertungen](handbuch-fallmanager/bilder/13-kfza-gespeicherte-auswertungen.png)
+
+- Öffnen Sie den KFZA eines Falls, für den schon eine Auswertung
+  gespeichert ist, sehen Sie sofort die **neueste Auswertung** mit dem
+  Hinweis „Gespeichert am … · nur zum Lesen".
+- Gibt es mehrere, stehen sie im Kasten **„Gespeicherte Auswertungen"**
+  mit Datum, Branche und der Zahl kritischer Bewertungen. Ein Klick auf
+  einen Eintrag zeigt diese Auswertung an.
+- Unter „Weitere Belastungen" sehen Sie Ihre frei beschriebenen
+  Belastungen mit Bewertung und Handlungsbedarf.
+- **„Als Vorlage übernehmen"** öffnet den Fragebogen mit den Antworten der
+  angezeigten Auswertung. Sie ändern nur, was sich verändert hat, und
+  speichern dann – dabei entsteht eine neue Auswertung, die alte bleibt
+  unverändert.
+- **„Neu ausfüllen"** öffnet einen leeren Fragebogen.
+
+> **Hinweis:** Gespeicherte Auswertungen lassen sich nicht nachträglich
+> ändern. Die Einträge im Reiter „Gesprächsimpulse & Maßnahmen"
+> (vereinbarte Maßnahmen) werden derzeit noch **nicht** gespeichert –
+> halten Sie diese bitte zusätzlich in der Dokumentation „Maßnahmen" fest.
 
 > **Hinweis:** Alle Angaben im KFZA sind freiwillig und dienen als
 > Gesprächsgrundlage – das wird auch im Formular selbst so angezeigt.

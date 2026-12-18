@@ -58,6 +58,22 @@ export interface KfzaPayload {
   totalQuestions: number;
 }
 
+/**
+ * Gespeicherte KFZA-Auswertung, wie sie `GET /api/cases/:id/kfza` liefert. `answers` und
+ * `customBelastungen` sind unverändertes JSON aus der Datenbank; ältere Datensätze können
+ * davon abweichen (z. B. `customBelastungen` fehlt oder ist `null`).
+ */
+export interface KfzaAssessment {
+  id: number;
+  caseId: number;
+  sektor: string;
+  answers: unknown;
+  customBelastungen: unknown;
+  criticalCount: number;
+  totalQuestions: number;
+  createdAt: string;
+}
+
 @Injectable({ providedIn: 'root' })
 export class ApiService {
   private readonly http = inject(HttpClient);
@@ -111,6 +127,11 @@ export class ApiService {
   /** Eine KFZA-Auswertung speichern */
   saveKfza(caseId: number, data: KfzaPayload): Observable<unknown> {
     return this.http.post(`${API_BASE}/cases/${caseId}/kfza`, data);
+  }
+
+  /** Alle KFZA-Auswertungen eines Falls (neueste zuerst) */
+  getKfza(caseId: number): Observable<KfzaAssessment[]> {
+    return this.http.get<KfzaAssessment[]>(`${API_BASE}/cases/${caseId}/kfza`);
   }
 
   /** Hochgeladene Dokumente eines BEM-Schritts abrufen */
