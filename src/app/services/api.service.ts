@@ -105,6 +105,11 @@ export class ApiService {
     };
   }
 
+  /** Fall mit allen zugehörigen Daten löschen (204) */
+  deleteCase(id: number): Observable<unknown> {
+    return this.http.delete(`${API_BASE}/cases/${id}`);
+  }
+
   getCases(): Observable<BemCase[]> {
     return this.http
       .get<ApiCase[]>(`${API_BASE}/cases`)

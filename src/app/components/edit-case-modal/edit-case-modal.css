@@ -33,3 +33,12 @@
   .ff.full{grid-column:auto;}
   .factions{flex-direction:column;}
 }
+
+/* Fall löschen (#26, DeleteCaseModal nutzt diese Datei mit) */
+.loeschen-warnung{background:rgba(122,35,82,.07);border-left:4px solid var(--plum);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.85rem 1rem;font-size:.82rem;line-height:1.55;}
+.loeschen-warnung strong{display:block;margin-bottom:.25rem;}
+.loeschen-warnung ul{margin:.4rem 0 0 1.1rem;padding:0;}
+.loeschen-fehler{margin-top:1rem;font-size:.82rem;font-weight:700;color:var(--plum);}
+.btn-gefahr{background:#a3242f;}
+.btn-gefahr:hover{background:#7f1b24;}
+.btn-gefahr[disabled]{opacity:.6;cursor:default;}

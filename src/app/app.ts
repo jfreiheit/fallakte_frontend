@@ -11,6 +11,7 @@ import { FormView } from './components/form-view/form-view';
 import { Templates } from './components/templates/templates';
 import { NewCaseModal } from './components/new-case-modal/new-case-modal';
 import { EditCaseModal } from './components/edit-case-modal/edit-case-modal';
+import { DeleteCaseModal } from './components/delete-case-modal/delete-case-modal';
 import { UserManagement } from './components/user-management/user-management';
 
 @Component({
@@ -26,6 +27,7 @@ import { UserManagement } from './components/user-management/user-management';
     Templates,
     NewCaseModal,
     EditCaseModal,
+    DeleteCaseModal,
     UserManagement,
   ],
   templateUrl: './app.html',

@@ -80,6 +80,7 @@ export class CaseService {
   // Overlays
   readonly modalOpen = signal(false);
   readonly editModalOpen = signal(false);
+  readonly deleteModalOpen = signal(false);
   readonly bannerVisible = signal(true);
 
   /** Nach Filter und Suche eingeschränkte Fälle */
@@ -167,6 +168,14 @@ export class CaseService {
     this.editModalOpen.set(false);
   }
 
+  openDeleteModal(): void {
+    this.deleteModalOpen.set(true);
+  }
+
+  closeDeleteModal(): void {
+    this.deleteModalOpen.set(false);
+  }
+
   dismissBanner(): void {
     this.bannerVisible.set(false);
   }
@@ -180,6 +189,23 @@ export class CaseService {
         next: (created) => {
           this.cases.update((list) => [...list, created]);
           resolve(created);
+        },
+        error: reject,
+      });
+    });
+  }
+
+  /**
+   * Fall endgültig löschen (samt Formularen, KFZA, Dokumenten und Terminen – erledigt das Backend) und aus der Liste
+   * entfernen; die Fallakte schließt sich.
+   */
+  deleteCase(id: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.api.deleteCase(id).subscribe({
+        next: () => {
+          this.cases.update((list) => list.filter((c) => c.id !== id));
+          if (this.selectedId() === id) this.closePanel();
+          resolve();
         },
         error: reject,
       });

@@ -1,0 +1,29 @@
+<div class="modal-overlay" [class.open]="svc.deleteModalOpen()" role="dialog" aria-modal="true" aria-labelledby="fall-loeschen-titel">
+  @if (svc.selectedCase(); as c) {
+    <div class="modal">
+      <button class="modal-close" (click)="svc.closeDeleteModal()" aria-label="Abbrechen">✕</button>
+      <h2 id="fall-loeschen-titel">Fall endgültig löschen?</h2>
+      <div class="modal-sub">BEM-Fall von <strong class="loeschen-name">{{ c.v }} {{ c.n }}</strong></div>
+
+      <div class="loeschen-warnung">
+        <strong>Das lässt sich nicht rückgängig machen.</strong>
+        Mit dem Fall werden auch gelöscht:
+        <ul>
+          <li>alle gespeicherten Formulare (Anschreiben, Gespräche, Analyse, Maßnahmen, Vereinbarung, Beendigung)</li>
+          <li>alle KFZA-Auswertungen und ein angefangener KFZA-Entwurf</li>
+          <li>alle hochgeladenen Dokumente (Word/PDF)</li>
+          <li>alle Termine unter „Status und Planung“</li>
+        </ul>
+      </div>
+
+      @if (fehler()) {
+        <div class="loeschen-fehler" role="alert">Der Fall konnte nicht gelöscht werden. Bitte versuchen Sie es erneut.</div>
+      }
+
+      <div class="factions">
+        <button class="btn-s btn-gefahr" [disabled]="loescht()" (click)="loeschen()">{{ loescht() ? 'Wird gelöscht…' : 'Endgültig löschen' }}</button>
+        <button class="btn-d" (click)="svc.closeDeleteModal()">Abbrechen</button>
+      </div>
+    </div>
+  }
+</div>

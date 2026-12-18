@@ -45,6 +45,9 @@
         }
         <div class="panel-sec">Status und Planung</div>
         <app-status-planung [caseId]="c.id"/>
+        <div class="panel-loeschen">
+          <button type="button" class="loeschen-btn" (click)="svc.openDeleteModal()">Fall löschen …</button>
+        </div>
       }
     </div>
   </div>
