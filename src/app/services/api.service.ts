@@ -50,10 +50,17 @@ export interface ApiFormDocument {
   updatedAt: string;
 }
 
+/** Vereinbarte Maßnahme zu einer kritischen KFZA-Frage (Schlüssel: Frage-ID) */
+export interface KfzaMassnahme {
+  vereinbart: boolean | null;
+  titel: string;
+}
+
 export interface KfzaPayload {
   sektor: string;
   answers: Record<string, number>;
   customBelastungen: { desc: string; value: number | null }[];
+  massnahmen?: Record<string, KfzaMassnahme>;
   criticalCount: number;
   totalQuestions: number;
 }
@@ -72,6 +79,9 @@ export interface KfzaAssessment {
   criticalCount: number;
   totalQuestions: number;
   createdAt: string;
+  /** Seit Backend #83; ältere Antworten können es nicht enthalten */
+  massnahmen?: unknown;
+  updatedAt?: string;
 }
 
 @Injectable({ providedIn: 'root' })
@@ -132,6 +142,26 @@ export class ApiService {
   /** Alle KFZA-Auswertungen eines Falls (neueste zuerst) */
   getKfza(caseId: number): Observable<KfzaAssessment[]> {
     return this.http.get<KfzaAssessment[]>(`${API_BASE}/cases/${caseId}/kfza`);
+  }
+
+  /** KFZA-Entwurf eines Falls (null, wenn es keinen gibt: 204) */
+  getKfzaEntwurf(caseId: number): Observable<KfzaAssessment | null> {
+    return this.http.get<KfzaAssessment | null>(`${API_BASE}/cases/${caseId}/kfza/entwurf`);
+  }
+
+  /** KFZA-Entwurf anlegen oder ersetzen (automatisches Speichern) */
+  putKfzaEntwurf(caseId: number, data: KfzaPayload): Observable<KfzaAssessment> {
+    return this.http.put<KfzaAssessment>(`${API_BASE}/cases/${caseId}/kfza/entwurf`, data);
+  }
+
+  /** KFZA-Entwurf verwerfen */
+  deleteKfzaEntwurf(caseId: number): Observable<unknown> {
+    return this.http.delete(`${API_BASE}/cases/${caseId}/kfza/entwurf`);
+  }
+
+  /** Vereinbarte Maßnahmen einer gespeicherten Auswertung ersetzen */
+  patchKfzaMassnahmen(caseId: number, id: number, massnahmen: Record<string, KfzaMassnahme>): Observable<KfzaAssessment> {
+    return this.http.patch<KfzaAssessment>(`${API_BASE}/cases/${caseId}/kfza/${id}/massnahmen`, { massnahmen });
   }
 
   /** Hochgeladene Dokumente eines BEM-Schritts abrufen */

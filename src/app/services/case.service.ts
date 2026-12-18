@@ -2,7 +2,7 @@ import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { BemCase, BemStatus } from '../models/case.model';
 import { Attachment, DocType } from '../models/document.model';
 import { Termin, TerminStatus } from '../models/termin.model';
-import { ApiService, KfzaAssessment, KfzaPayload, NewCaseInput } from './api.service';
+import { ApiService, KfzaAssessment, KfzaMassnahme, KfzaPayload, NewCaseInput } from './api.service';
 import { AuthService } from './auth.service';
 
 export type ViewName = 'list' | 'form' | 'templates';
@@ -231,6 +231,34 @@ export class CaseService {
   loadKfza(caseId: number): Promise<KfzaAssessment[]> {
     return new Promise((resolve, reject) => {
       this.api.getKfza(caseId).subscribe({ next: resolve, error: reject });
+    });
+  }
+
+  /** KFZA-Entwurf laden (null, wenn es keinen gibt) */
+  loadKfzaEntwurf(caseId: number): Promise<KfzaAssessment | null> {
+    return new Promise((resolve, reject) => {
+      this.api.getKfzaEntwurf(caseId).subscribe({ next: (e) => resolve(e ?? null), error: reject });
+    });
+  }
+
+  /** KFZA-Entwurf speichern (anlegen oder ersetzen) */
+  saveKfzaEntwurf(caseId: number, data: KfzaPayload): Promise<KfzaAssessment> {
+    return new Promise((resolve, reject) => {
+      this.api.putKfzaEntwurf(caseId, data).subscribe({ next: resolve, error: reject });
+    });
+  }
+
+  /** KFZA-Entwurf verwerfen */
+  discardKfzaEntwurf(caseId: number): Promise<void> {
+    return new Promise((resolve, reject) => {
+      this.api.deleteKfzaEntwurf(caseId).subscribe({ next: () => resolve(), error: reject });
+    });
+  }
+
+  /** Vereinbarte Maßnahmen einer gespeicherten KFZA-Auswertung ersetzen */
+  saveKfzaMassnahmen(caseId: number, id: number, massnahmen: Record<string, KfzaMassnahme>): Promise<KfzaAssessment> {
+    return new Promise((resolve, reject) => {
+      this.api.patchKfzaMassnahmen(caseId, id, massnahmen).subscribe({ next: resolve, error: reject });
     });
   }
 

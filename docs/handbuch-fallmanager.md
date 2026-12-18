@@ -366,14 +366,40 @@ umfangreicheres Formular mit Ampel-Bewertung:
    Gesprächsimpulsen und Maßnahmenvorschlägen je Frage.
 6. Über die beiden Reiter **„Gesprächsgrundlage"** und
    **„Gesprächsimpulse & Maßnahmen"** wechseln Sie zwischen der reinen
-   Auswertung und der Erfassung vereinbarter Maßnahmen.
-7. Klicken Sie abschließend auf **„Ergebnisse speichern"**.
+   Auswertung und der Erfassung vereinbarter Maßnahmen. Zu jeder Frage mit
+   Handlungsbedarf können Sie festhalten, ob eine Maßnahme vereinbart wurde
+   („Ja"/„Nein"), und ihr einen Titel geben.
+7. Klicken Sie abschließend auf **„Ergebnisse speichern"**. Damit ist die
+   Auswertung abgeschlossen.
 
 Über **„Neu ausfüllen"** in der Ergebnisansicht können Sie den Fragebogen
 zurücksetzen und erneut beginnen (z. B. für eine erneute Erhebung zu
 einem späteren Zeitpunkt).
 
-### 10.1 Gespeicherte Auswertungen ansehen
+### 10.1 Unterbrechen und später weitermachen
+
+Sie müssen den Fragebogen nicht in einem Zug ausfüllen. **Jede Eingabe wird
+automatisch gespeichert** – als Entwurf, kurz nachdem Sie geklickt oder
+getippt haben. Unten neben den Knöpfen sehen Sie z. B. „Entwurf gespeichert
+16:51". Einen eigenen Knopf zum Speichern des Entwurfs gibt es nicht.
+
+![KFZA-Entwurf wird fortgesetzt](handbuch-fallmanager/bilder/14-kfza-entwurf.png)
+
+- Öffnen Sie den KFZA später wieder – auch nach dem Abmelden oder an einem
+  anderen Rechner –, geht es **an derselben Stelle weiter**. Oben steht
+  „Entwurf vom … wird fortgesetzt".
+- **„Entwurf verwerfen"** löscht den Entwurf nach einer Sicherheitsabfrage.
+  Danach sehen Sie wieder die zuletzt gespeicherte Auswertung oder einen
+  leeren Fragebogen.
+- Je Fall gibt es **einen** Entwurf. Erst „Ergebnisse speichern" macht aus
+  ihm eine Auswertung, die in der Liste erscheint (Kapitel 10.2).
+
+> **Hinweis:** Erscheint „Entwurf konnte nicht gespeichert werden", ist
+> z. B. die Verbindung kurz unterbrochen. Die Anwendung versucht es nach
+> einigen Sekunden erneut; Ihre Eingaben bleiben auf dem Bildschirm
+> erhalten.
+
+### 10.2 Gespeicherte Auswertungen ansehen
 
 Jedes Speichern legt eine **neue Auswertung** an; frühere Auswertungen
 bleiben erhalten. So können Sie eine erneute Erhebung später mit der
@@ -394,11 +420,27 @@ ersten vergleichen.
   speichern dann – dabei entsteht eine neue Auswertung, die alte bleibt
   unverändert.
 - **„Neu ausfüllen"** öffnet einen leeren Fragebogen.
+- Gibt es schon einen Entwurf mit Antworten, fragt die Anwendung bei „Als
+  Vorlage übernehmen" und „Neu ausfüllen" nach, ob er ersetzt werden soll.
 
-> **Hinweis:** Gespeicherte Auswertungen lassen sich nicht nachträglich
-> ändern. Die Einträge im Reiter „Gesprächsimpulse & Maßnahmen"
-> (vereinbarte Maßnahmen) werden derzeit noch **nicht** gespeichert –
-> halten Sie diese bitte zusätzlich in der Dokumentation „Maßnahmen" fest.
+### 10.3 Maßnahmen nachtragen
+
+Maßnahmen werden oft erst im Gespräch über die Ergebnisse vereinbart. Sie
+können sie deshalb auch in einer **gespeicherten** Auswertung eintragen
+oder ändern:
+
+![Maßnahmen in einer gespeicherten Auswertung](handbuch-fallmanager/bilder/15-kfza-massnahmen.png)
+
+1. Öffnen Sie die Auswertung und wählen Sie den Reiter **„Gesprächsimpulse
+   & Maßnahmen"**.
+2. Tragen Sie bei den Fragen mit Handlungsbedarf „Ja"/„Nein" und den Titel
+   der Maßnahme ein.
+3. Klicken Sie unten auf **„Maßnahmen speichern"**. Daneben erscheint
+   „Maßnahmen gespeichert.".
+
+> **Hinweis:** Die Antworten einer gespeicherten Auswertung lassen sich
+> nicht mehr ändern – nur die Maßnahmen. Für eine neue Erhebung nutzen Sie
+> „Als Vorlage übernehmen".
 
 > **Hinweis:** Alle Angaben im KFZA sind freiwillig und dienen als
 > Gesprächsgrundlage – das wird auch im Formular selbst so angezeigt.
