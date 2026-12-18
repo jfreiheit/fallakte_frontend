@@ -95,6 +95,9 @@ export class CaseService {
     });
   });
 
+  /** Anzahl der eigenen Fälle gesamt und je Status (unabhängig von Suche und Filtern) */
+  readonly statusAnzahl = computed(() => zaehleFaelle(this.cases()));
+
   /** Unternehmen aller geladenen Fälle, alphabetisch sortiert (für Filter-Dropdown) */
   readonly companies = computed(() => {
     const set = new Set(this.cases().map((p) => p.firma).filter((f) => f));
@@ -348,4 +351,13 @@ export class CaseService {
       });
     });
   }
+}
+
+/** Fälle gesamt und je Status zählen (Kacheln über der Liste, Status-Filter der Seitenleiste). */
+export function zaehleFaelle(faelle: readonly BemCase[]): { gesamt: number } & Record<BemStatus, number> {
+  const anzahl = { gesamt: faelle.length, aktiv: 0, offen: 0, ausstehend: 0, abgeschlossen: 0 };
+  for (const f of faelle) {
+    if (f.s in anzahl) anzahl[f.s] += 1;
+  }
+  return anzahl;
 }
