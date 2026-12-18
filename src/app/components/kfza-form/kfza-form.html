@@ -1,6 +1,17 @@
 <div class="f-title">KFZA – Kurzfragebogen zur Arbeitsanalyse</div>
 <div class="f-sub">{{ case().v }} {{ case().n }} · {{ case().firma || case().ab }}</div>
 
+<ng-template #speicherAnzeige>
+  <span class="kfza-speicherstatus" [class.fehler]="speicherStatus() === 'fehler'" aria-live="polite">
+    @switch (speicherStatus()) {
+      @case ('speichert') { Entwurf wird gespeichert … }
+      @case ('gespeichert') { Entwurf gespeichert {{ gespeichertUm() }} }
+      @case ('fehler') { Entwurf konnte nicht gespeichert werden – erneuter Versuch läuft. }
+      @default { @if (case().id !== 0) { Eingaben werden automatisch als Entwurf gespeichert. } }
+    }
+  </span>
+</ng-template>
+
 <ng-template #auswertungsListe>
   @if (ladefehler()) {
     <div class="hint hint-fehler"><strong>Frühere Auswertungen konnten nicht geladen werden.</strong>Sie können den Bogen trotzdem ausfüllen und speichern.</div>
@@ -47,6 +58,13 @@
   </div>
 
   <div class="kfza-wrap">
+    @if (fortgesetztVom(); as vom) {
+      <div class="hint kfza-entwurf-hinweis">
+        <strong>Entwurf vom {{ datum(vom) }} wird fortgesetzt.</strong>
+        Ihre Eingaben werden automatisch gespeichert.
+        <button type="button" class="btn-link" (click)="entwurfVerwerfen()">Entwurf verwerfen</button>
+      </div>
+    }
     <ng-container [ngTemplateOutlet]="auswertungsListe"/>
     <div class="hint"><strong>Hinweis</strong>Alle Angaben sind freiwillig und dienen als Gesprächsgrundlage. 1-2 = grün (kein Handlungsbedarf), 3 = gelb, 4-5 = rot (Handlungsbedarf).</div>
 
@@ -112,7 +130,7 @@
 
     <div class="factions" style="margin-top:2rem">
       <button class="btn-s" [disabled]="!submitEnabled()" [style.opacity]="submitEnabled() ? '1' : '.5'" (click)="submit()">Zu den Ergebnissen</button>
-      <button class="btn-d">Entwurf speichern</button>
+      <ng-container [ngTemplateOutlet]="speicherAnzeige"/>
     </div>
   </div>
 } @else {
@@ -185,18 +203,20 @@
     @if (activeTab() === 'mass') {
       <div>
         @if (critCount() > 0) {
-          <div class="hint"><strong>Maßnahmen dokumentieren</strong>Vereinbarte Maßnahmen gemeinsam im Gespräch festhalten.</div>
+          <div class="hint"><strong>Maßnahmen dokumentieren</strong>Vereinbarte Maßnahmen gemeinsam im Gespräch festhalten.
+            @if (angezeigt()) { Sie können sie auch später nachtragen und mit „Maßnahmen speichern“ sichern. }</div>
           <table class="measures-table">
             <thead><tr><th>Frage mit Handlungsbedarf</th><th>Maßnahme vereinbart?</th><th>Titel der Maßnahme</th></tr></thead>
             <tbody>
               @for (q of criticalQs(); track q.id) {
                 <tr>
                   <td>{{ q.id }}: {{ q.text }}</td>
+                  @let m = massnahme(q.id);
                   <td>
-                    <label style="margin-right:.5rem;cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="ja" style="accent-color:var(--plum)"/> Ja</label>
-                    <label style="cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="nein" style="accent-color:var(--plum)"/> Nein</label>
+                    <label style="margin-right:.5rem;cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="ja" [checked]="m.vereinbart === true" (change)="setVereinbart(q.id, true)" style="accent-color:var(--plum)"/> Ja</label>
+                    <label style="cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="nein" [checked]="m.vereinbart === false" (change)="setVereinbart(q.id, false)" style="accent-color:var(--plum)"/> Nein</label>
                   </td>
-                  <td><input type="text" placeholder="Maßnahme..." style="width:100%;padding:.4rem .65rem;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);font-family:var(--font);font-size:.82rem;background:var(--cream)"/></td>
+                  <td><input type="text" class="kfza-massnahme-titel" placeholder="Maßnahme..." maxlength="500" [value]="m.titel" (input)="setTitel(q.id, $any($event.target).value)" style="width:100%;padding:.4rem .65rem;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);font-family:var(--font);font-size:.82rem;background:var(--cream)"/></td>
                 </tr>
               }
             </tbody>
@@ -207,11 +227,26 @@
 
     <div class="factions" style="margin-top:1.5rem">
       @if (angezeigt()) {
-        <button class="btn-s" (click)="alsVorlage()">Als Vorlage übernehmen</button>
+        @if (activeTab() === 'mass' || massnahmenGeaendert()) {
+          <button class="btn-s" [disabled]="!massnahmenGeaendert() || massnahmenStatus() === 'speichert'" (click)="massnahmenSpeichern()">Maßnahmen speichern</button>
+        }
+        <button class="btn-d" (click)="alsVorlage()">Als Vorlage übernehmen</button>
       } @else {
         <button class="btn-s" (click)="saved()">Ergebnisse speichern</button>
       }
       <button class="btn-d" (click)="reset()">Neu ausfüllen</button>
+      @if (angezeigt()) {
+        <span class="kfza-speicherstatus" [class.fehler]="massnahmenStatus() === 'fehler'">
+          @switch (massnahmenStatus()) {
+            @case ('speichert') { Maßnahmen werden gespeichert … }
+            @case ('gespeichert') { Maßnahmen gespeichert. }
+            @case ('fehler') { Maßnahmen konnten nicht gespeichert werden. Bitte erneut versuchen. }
+            @default { @if (massnahmenGeaendert()) { Ungespeicherte Änderungen an den Maßnahmen. } }
+          }
+        </span>
+      } @else {
+        <ng-container [ngTemplateOutlet]="speicherAnzeige"/>
+      }
     </div>
   </div>
 }

@@ -138,3 +138,9 @@
 .kv-datum { font-weight: 700; min-width: 9.5rem; }
 .kv-sektor { color: #3a8a7e; }
 .kv-krit { margin-left: auto; color: rgba(0,0,0,.55); }
+
+/* Entwurf und Maßnahmen (#31) */
+.kfza-speicherstatus { align-self: center; font-size: .78rem; color: rgba(0,0,0,.5); }
+.kfza-speicherstatus.fehler { color: var(--plum); font-weight: 700; }
+.kfza-entwurf-hinweis .btn-link { background: none; border: none; padding: 0; margin-left: .5rem; color: var(--plum); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.btn-s[disabled] { opacity: .5; cursor: default; }
