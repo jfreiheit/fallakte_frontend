@@ -1,6 +1,29 @@
 <div class="f-title">KFZA – Kurzfragebogen zur Arbeitsanalyse</div>
 <div class="f-sub">{{ case().v }} {{ case().n }} · {{ case().firma || case().ab }}</div>
 
+<ng-template #auswertungsListe>
+  @if (ladefehler()) {
+    <div class="hint hint-fehler"><strong>Frühere Auswertungen konnten nicht geladen werden.</strong>Sie können den Bogen trotzdem ausfüllen und speichern.</div>
+  }
+  @if (auswertungen().length > 1 || (auswertungen().length > 0 && !angezeigt())) {
+    <div class="kfza-verlauf">
+      <h4>Gespeicherte Auswertungen</h4>
+      <ul>
+        @for (a of auswertungen(); track a.id) {
+          <li>
+            <button type="button" class="kfza-verlauf-eintrag" [class.aktiv]="angezeigt()?.id === a.id" (click)="anzeigen(a)">
+              <span class="kv-datum">{{ datum(a.createdAt) }}</span>
+              @if (a.sektor) { <span class="kv-sektor">{{ sectorNames[a.sektor] ?? a.sektor }}</span> }
+              <span class="kv-krit">{{ a.criticalCount }} von {{ a.totalQuestions }} kritisch</span>
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</ng-template>
+
+
 @if (!submitted()) {
   <!-- Fortschrittspanel -->
   <div class="kfza-progress-panel">
@@ -24,6 +47,7 @@
   </div>
 
   <div class="kfza-wrap">
+    <ng-container [ngTemplateOutlet]="auswertungsListe"/>
     <div class="hint"><strong>Hinweis</strong>Alle Angaben sind freiwillig und dienen als Gesprächsgrundlage. 1-2 = grün (kein Handlungsbedarf), 3 = gelb, 4-5 = rot (Handlungsbedarf).</div>
 
     <div class="sector-bar">
@@ -94,6 +118,10 @@
 } @else {
   <!-- Ergebnisansicht -->
   <div class="kfza-results">
+    @if (angezeigt(); as a) {
+      <div class="kfza-gespeichert">Gespeichert am {{ datum(a.createdAt) }} · nur zum Lesen</div>
+    }
+    <ng-container [ngTemplateOutlet]="auswertungsListe"/>
     <div class="kfza-tabs">
       <button class="kfza-tab" [class.active]="activeTab() === 'gesp'" (click)="switchTab('gesp')">Gesprächsgrundlage</button>
       <button class="kfza-tab" [class.active]="activeTab() === 'mass'" (click)="switchTab('mass')">Gesprächsimpulse &amp; Maßnahmen</button>
@@ -134,6 +162,23 @@
         } @else {
           <div class="hint"><strong>Kein kritischer Handlungsbedarf.</strong> Alle Bereiche wurden positiv bewertet.</div>
         }
+
+        @if (beschriebeneBelastungen().length > 0) {
+          <div class="measures-group-hd">Weitere Belastungen</div>
+          <table class="measures-table kfza-weitere">
+            <thead><tr><th>Beschreibung</th><th>Bewertung</th><th>Handlungsbedarf?</th></tr></thead>
+            <tbody>
+              @for (b of beschriebeneBelastungen(); track $index) {
+                @let wb = customHb(b.value);
+                <tr>
+                  <td>{{ b.desc || '–' }}</td>
+                  <td>{{ b.value ?? 'keine' }}</td>
+                  <td><span class="kfza-handlung" [class]="wb.cls">{{ wb.text }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
       </div>
     }
 
@@ -161,7 +206,11 @@
     }
 
     <div class="factions" style="margin-top:1.5rem">
-      <button class="btn-s" (click)="saved()">Ergebnisse speichern</button>
+      @if (angezeigt()) {
+        <button class="btn-s" (click)="alsVorlage()">Als Vorlage übernehmen</button>
+      } @else {
+        <button class="btn-s" (click)="saved()">Ergebnisse speichern</button>
+      }
       <button class="btn-d" (click)="reset()">Neu ausfüllen</button>
     </div>
   </div>

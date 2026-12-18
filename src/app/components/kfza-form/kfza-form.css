@@ -125,3 +125,16 @@
   .measures-table{font-size:.8rem;}
   .measures-table td:first-child{width:auto;}
 }
+
+/* Gespeicherte Auswertungen (#27) */
+.kfza-gespeichert { font-size: .8rem; color: rgba(0,0,0,.55); margin-bottom: .75rem; }
+.hint-fehler { background: rgba(122,35,82,.08); border-left-color: var(--plum); }
+.kfza-verlauf { background: var(--white); border: 1.5px solid rgba(0,0,0,.08); border-radius: var(--r-md); padding: .75rem 1rem; margin-bottom: 1.25rem; }
+.kfza-verlauf h4 { font-size: .8rem; font-weight: 700; margin: 0 0 .5rem; }
+.kfza-verlauf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .25rem; }
+.kfza-verlauf-eintrag { width: 100%; display: flex; gap: 1rem; align-items: center; text-align: left; padding: .4rem .6rem; border-radius: var(--r-sm); background: none; border: 1.5px solid transparent; font-size: .8rem; cursor: pointer; }
+.kfza-verlauf-eintrag:hover { background: var(--cream); }
+.kfza-verlauf-eintrag.aktiv { border-color: var(--plum); background: var(--cream); }
+.kv-datum { font-weight: 700; min-width: 9.5rem; }
+.kv-sektor { color: #3a8a7e; }
+.kv-krit { margin-left: auto; color: rgba(0,0,0,.55); }
