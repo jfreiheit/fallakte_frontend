@@ -16,10 +16,12 @@
   </div>
   <div class="sb-sec">
     <div class="sb-lbl">Status-Filter</div>
-    <div class="sb-item" (click)="setFilter('aktiv')"><div class="sb-dot" style="background:#3a8a7e"></div>Aktiv (3)</div>
-    <div class="sb-item" (click)="setFilter('offen')"><div class="sb-dot" style="background:var(--plum)"></div>Offen (2)</div>
-    <div class="sb-item" (click)="setFilter('ausstehend')"><div class="sb-dot" style="background:#8a7a00"></div>Ausstehend (1)</div>
-    <div class="sb-item" (click)="setFilter('abgeschlossen')"><div class="sb-dot" style="background:rgba(0,0,0,.3)"></div>Abgeschlossen (2)</div>
-    <div class="sb-item" (click)="setFilter(null)"><div class="sb-dot" style="background:rgba(0,0,0,.15)"></div>Alle anzeigen</div>
+    @let n = svc.statusAnzahl();
+    @let f = svc.filter();
+    <div class="sb-item" [class.active]="f === 'aktiv'" (click)="setFilter('aktiv')"><div class="sb-dot" style="background:#3a8a7e"></div>Aktiv ({{ n.aktiv }})</div>
+    <div class="sb-item" [class.active]="f === 'offen'" (click)="setFilter('offen')"><div class="sb-dot" style="background:var(--plum)"></div>Offen ({{ n.offen }})</div>
+    <div class="sb-item" [class.active]="f === 'ausstehend'" (click)="setFilter('ausstehend')"><div class="sb-dot" style="background:#8a7a00"></div>Ausstehend ({{ n.ausstehend }})</div>
+    <div class="sb-item" [class.active]="f === 'abgeschlossen'" (click)="setFilter('abgeschlossen')"><div class="sb-dot" style="background:rgba(0,0,0,.3)"></div>Abgeschlossen ({{ n.abgeschlossen }})</div>
+    <div class="sb-item" [class.active]="f === null && listActive()" (click)="setFilter(null)"><div class="sb-dot" style="background:rgba(0,0,0,.15)"></div>Alle anzeigen ({{ n.gesamt }})</div>
   </div>
 </nav>

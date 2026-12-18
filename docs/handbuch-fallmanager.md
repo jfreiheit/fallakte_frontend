@@ -121,7 +121,11 @@ Fälle mit genau diesem Status zu sehen. Über **„Alle anzeigen"** heben Sie
 diesen Filter wieder auf.
 
 > **Tipp:** Die Zahl in Klammern hinter jedem Status zeigt an, wie viele
-> Fälle diesen Status aktuell haben.
+> Ihrer Fälle diesen Status aktuell haben; der gewählte Status ist farbig
+> hinterlegt. Diese Zahlen und die Kacheln über der Liste zählen immer
+> **alle** Ihre Fälle – unabhängig von Suche und Filtern – und passen sich
+> sofort an, wenn Sie einen Fall anlegen, seinen Status ändern oder ihn
+> löschen.
 
 ---
 

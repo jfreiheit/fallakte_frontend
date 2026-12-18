@@ -23,10 +23,11 @@
 
 <div class="tbl-wrap">
   <div class="stats">
-    <div class="stat"><strong>8</strong>Gesamt</div>
-    <div class="stat ct"><strong>3</strong>Aktiv</div>
-    <div class="stat cp"><strong>2</strong>Offen</div>
-    <div class="stat cg"><strong>1</strong>Ausstehend</div>
+    @let n = svc.statusAnzahl();
+    <div class="stat"><strong>{{ n.gesamt }}</strong>Gesamt</div>
+    <div class="stat ct"><strong>{{ n.aktiv }}</strong>Aktiv</div>
+    <div class="stat cp"><strong>{{ n.offen }}</strong>Offen</div>
+    <div class="stat cg"><strong>{{ n.ausstehend }}</strong>Ausstehend</div>
   </div>
   <table>
     <thead>
