@@ -212,6 +212,11 @@ export class CaseService {
     });
   }
 
+  /** Abgeschlossenen Fall wieder öffnen: Status „Aktiv“, danach wieder bearbeitbar (#36) */
+  reopenCase(id: number): Promise<BemCase> {
+    return this.updateCaseProfile(id, { status: 'aktiv' });
+  }
+
   /** Profildaten eines bestehenden Falls aktualisieren */
   updateCaseProfile(id: number, patch: Partial<NewCaseInput>): Promise<BemCase> {
     return new Promise((resolve, reject) => {
@@ -386,4 +391,17 @@ export function zaehleFaelle(faelle: readonly BemCase[]): { gesamt: number } & R
     if (f.s in anzahl) anzahl[f.s] += 1;
   }
   return anzahl;
+}
+
+/** Ein abgeschlossener Fall ist nur lesbar (#36, Backend ADR 0008). */
+export function istAbgeschlossen(c: Pick<BemCase, 's'> | null | undefined): boolean {
+  return c?.s === 'abgeschlossen';
+}
+
+/** Meldung, wenn der Server das Schreiben ablehnt, weil der Fall abgeschlossen ist (409). */
+export const NUR_LESEN_MELDUNG = 'Der Fall ist abgeschlossen und kann nur gelesen werden.';
+
+/** Fehlertext für eine fehlgeschlagene Änderung: bei 409 der Hinweis auf den abgeschlossenen Fall, sonst `sonst`. */
+export function fehlerText(fehler: unknown, sonst: string): string {
+  return (fehler as { status?: number } | null)?.status === 409 ? NUR_LESEN_MELDUNG : sonst;
 }

@@ -1,5 +1,5 @@
 import { Component, effect, inject, input, signal } from '@angular/core';
-import { CaseService } from '../../services/case.service';
+import { CaseService, fehlerText } from '../../services/case.service';
 import { DocType } from '../../models/document.model';
 import { TERMIN_STATUS_LABELS, TERMIN_STEPS, Termin, TerminStatus } from '../../models/termin.model';
 
@@ -20,6 +20,8 @@ interface Draft {
 })
 export class StatusPlanung {
   readonly caseId = input.required<number>();
+  /** Abgeschlossener Fall: Termine nur anzeigen (#36) */
+  readonly nurLesen = input(false);
 
   private readonly svc = inject(CaseService);
 
@@ -110,8 +112,8 @@ export class StatusPlanung {
         this.termine.update((list) => list.map((t) => (t.id === updated.id ? updated : t)));
       }
       this.draft.set(null);
-    } catch {
-      alert('Termin konnte nicht gespeichert werden. Läuft der API-Server?');
+    } catch (e) {
+      alert(fehlerText(e, 'Termin konnte nicht gespeichert werden. Läuft der API-Server?'));
     } finally {
       this.saving.set(false);
     }
@@ -122,8 +124,8 @@ export class StatusPlanung {
     try {
       await this.svc.deleteTermin(this.caseId(), t.id);
       this.termine.update((list) => list.filter((x) => x.id !== t.id));
-    } catch {
-      alert('Termin konnte nicht gelöscht werden.');
+    } catch (e) {
+      alert(fehlerText(e, 'Termin konnte nicht gelöscht werden.'));
     }
   }
 

@@ -1,6 +1,6 @@
 import { Component, effect, inject, signal } from '@angular/core';
-import { CaseService } from '../../services/case.service';
-import { INTERESSENVERTRETUNG_OPTIONS } from '../../models/case.model';
+import { CaseService, fehlerText } from '../../services/case.service';
+import { BemStatus, INTERESSENVERTRETUNG_OPTIONS, STATUS_LABELS } from '../../models/case.model';
 
 @Component({
   selector: 'app-edit-case-modal',
@@ -11,6 +11,13 @@ export class EditCaseModal {
   protected readonly svc = inject(CaseService);
 
   protected readonly interessenvertretungOptions = INTERESSENVERTRETUNG_OPTIONS;
+  protected readonly statusOptionen = (Object.keys(STATUS_LABELS) as BemStatus[]).map((s) => ({ s, label: STATUS_LABELS[s] }));
+
+  protected readonly status = signal<BemStatus>('offen');
+  /** Datum der BEM-Berechtigung als yyyy-mm-dd (für <input type="date">); leer, wenn unbekannt */
+  protected readonly berechtigtSeit = signal('');
+  /** Stand beim Öffnen: Das Datum wird nur gesendet, wenn es geändert wurde (Anzeige-String bleibt sonst unberührt) */
+  private berechtigtSeitVorher = '';
 
   protected readonly firma = signal('');
   protected readonly sektor = signal('');
@@ -34,6 +41,9 @@ export class EditCaseModal {
       this.sektor.set(c.sektor);
       this.email.set(c.email);
       this.interessenvertretung.set(c.interessenvertretung);
+      this.status.set(c.s);
+      this.berechtigtSeitVorher = alsIsoDatum(c.d);
+      this.berechtigtSeit.set(this.berechtigtSeitVorher);
     });
   }
 
@@ -62,12 +72,28 @@ export class EditCaseModal {
         sektor: this.sektor(),
         email: this.email().trim(),
         interessenvertretung: this.interessenvertretung(),
+        status: this.status(),
+        ...(this.berechtigtSeit() !== this.berechtigtSeitVorher && this.berechtigtSeit()
+          ? { berechtigtSeit: alsAnzeigeDatum(this.berechtigtSeit()) }
+          : {}),
       });
       this.svc.closeEditModal();
-    } catch {
-      alert('Die Änderungen konnten nicht gespeichert werden. Läuft der API-Server?');
+    } catch (e) {
+      alert(fehlerText(e, 'Die Änderungen konnten nicht gespeichert werden. Läuft der API-Server?'));
     } finally {
       this.saving.set(false);
     }
   }
+}
+
+/** „3.12.2026“ oder „03.12.2026“ → „2026-12-03“; unlesbar → '' */
+export function alsIsoDatum(anzeige: string): string {
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(anzeige.trim());
+  return m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : '';
+}
+
+/** „2026-12-03“ → „03.12.2026“ (wie beim Anlegen eines Falls) */
+export function alsAnzeigeDatum(iso: string): string {
+  const [y, m, d] = iso.split('-');
+  return y && m && d ? `${d}.${m}.${y}` : '';
 }

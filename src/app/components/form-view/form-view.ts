@@ -1,6 +1,6 @@
 import { ChangeDetectorRef, Component, computed, effect, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CaseService } from '../../services/case.service';
+import { CaseService, fehlerText, istAbgeschlossen } from '../../services/case.service';
 import { ATTACHMENT_DOC_TYPES, DocType } from '../../models/document.model';
 import { KfzaForm } from '../kfza-form/kfza-form';
 import { Attachments } from '../attachments/attachments';
@@ -19,6 +19,9 @@ export class FormView {
   protected readonly showAttachments = computed(() =>
     ATTACHMENT_DOC_TYPES.includes(this.svc.formType() as DocType),
   );
+
+  /** Abgeschlossener Fall: Formulare nur lesen (#36) */
+  protected readonly nurLesen = computed(() => istAbgeschlossen(this.svc.formCase()));
 
   /** Auswahl der Teilnahmeoption im Anschreiben ('a' | 'b' | null) */
   protected readonly selectedOption = signal<'a' | 'b' | null>(null);
@@ -71,6 +74,7 @@ export class FormView {
   }
 
   protected selectOption(o: 'a' | 'b'): void {
+    if (this.nurLesen()) return;
     this.selectedOption.set(o);
   }
 
@@ -87,8 +91,8 @@ export class FormView {
       await this.svc.saveDocument(caseId, type as DocType, data);
       alert('Gespeichert.');
       this.svc.showList();
-    } catch {
-      alert('Speichern fehlgeschlagen. Läuft der API-Server?');
+    } catch (e) {
+      alert(fehlerText(e, 'Speichern fehlgeschlagen. Läuft der API-Server?'));
     }
   }
 }

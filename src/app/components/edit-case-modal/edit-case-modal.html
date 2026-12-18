@@ -4,7 +4,22 @@
     <h2>Profil bearbeiten</h2>
     <div class="modal-sub">Ändern Sie die Stammdaten der/des BEM-Berechtigten.</div>
 
-    <div class="fsec" style="margin-top:0;">Unternehmen &amp; Kontext</div>
+    <div class="fsec" style="margin-top:0;">BEM-Verfahren</div>
+    <div class="fg">
+      <div class="ff"><label for="bem-status">BEM-Status</label>
+        <select id="bem-status" [value]="status()" (change)="status.set($any($event.target).value)">
+          @for (o of statusOptionen; track o.s) {
+            <option [value]="o.s" [selected]="o.s === status()">{{ o.label }}</option>
+          }
+        </select>
+      </div>
+      <div class="ff"><label for="bem-seit">BEM-berechtigt seit</label><input id="bem-seit" type="date" [value]="berechtigtSeit()" (input)="berechtigtSeit.set($any($event.target).value)"/></div>
+    </div>
+    @if (status() === 'abgeschlossen' && svc.selectedCase()?.s !== 'abgeschlossen') {
+      <div class="status-hinweis">Ein abgeschlossener Fall kann danach nur noch gelesen werden.</div>
+    }
+
+    <div class="fsec">Unternehmen &amp; Kontext</div>
     <div class="fg">
       <div class="ff"><label>Unternehmen / Auftraggeber</label><input type="text" placeholder="z. B. Musterbetrieb GmbH" [value]="firma()" (input)="firma.set($any($event.target).value)"/></div>
       <div class="ff"><label>Branche / Sektor</label>

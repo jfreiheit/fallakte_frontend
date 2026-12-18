@@ -35,7 +35,15 @@
 </ng-template>
 
 
-@if (!submitted()) {
+@if (nurLesen() && !angezeigt()) {
+  <div class="kfza-wrap">
+    @if (ladefehler()) {
+      <div class="hint">Die gespeicherten Auswertungen konnten nicht geladen werden.</div>
+    } @else {
+      <div class="hint kfza-keine-auswertung">Für diesen Fall wurde keine KFZA-Auswertung gespeichert.</div>
+    }
+  </div>
+} @else if (!submitted()) {
   <!-- Fortschrittspanel -->
   <div class="kfza-progress-panel">
     <h4>Fortschritt</h4>
@@ -204,7 +212,7 @@
       <div>
         @if (critCount() > 0) {
           <div class="hint"><strong>Maßnahmen dokumentieren</strong>Vereinbarte Maßnahmen gemeinsam im Gespräch festhalten.
-            @if (angezeigt()) { Sie können sie auch später nachtragen und mit „Maßnahmen speichern“ sichern. }</div>
+            @if (angezeigt() && !nurLesen()) { Sie können sie auch später nachtragen und mit „Maßnahmen speichern“ sichern. }</div>
           <table class="measures-table">
             <thead><tr><th>Frage mit Handlungsbedarf</th><th>Maßnahme vereinbart?</th><th>Titel der Maßnahme</th></tr></thead>
             <tbody>
@@ -213,10 +221,10 @@
                   <td>{{ q.id }}: {{ q.text }}</td>
                   @let m = massnahme(q.id);
                   <td>
-                    <label style="margin-right:.5rem;cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="ja" [checked]="m.vereinbart === true" (change)="setVereinbart(q.id, true)" style="accent-color:var(--plum)"/> Ja</label>
-                    <label style="cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="nein" [checked]="m.vereinbart === false" (change)="setVereinbart(q.id, false)" style="accent-color:var(--plum)"/> Nein</label>
+                    <label style="margin-right:.5rem;cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="ja" [checked]="m.vereinbart === true" [disabled]="nurLesen()" (change)="setVereinbart(q.id, true)" style="accent-color:var(--plum)"/> Ja</label>
+                    <label style="cursor:pointer"><input type="radio" [name]="'hb-' + q.id" value="nein" [checked]="m.vereinbart === false" [disabled]="nurLesen()" (change)="setVereinbart(q.id, false)" style="accent-color:var(--plum)"/> Nein</label>
                   </td>
-                  <td><input type="text" class="kfza-massnahme-titel" placeholder="Maßnahme..." maxlength="500" [value]="m.titel" (input)="setTitel(q.id, $any($event.target).value)" style="width:100%;padding:.4rem .65rem;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);font-family:var(--font);font-size:.82rem;background:var(--cream)"/></td>
+                  <td><input type="text" class="kfza-massnahme-titel" placeholder="Maßnahme..." maxlength="500" [value]="m.titel" [disabled]="nurLesen()" (input)="setTitel(q.id, $any($event.target).value)" style="width:100%;padding:.4rem .65rem;border:1.5px solid rgba(0,0,0,.1);border-radius:var(--r-sm);font-family:var(--font);font-size:.82rem;background:var(--cream)"/></td>
                 </tr>
               }
             </tbody>
@@ -225,6 +233,7 @@
       </div>
     }
 
+    @if (!nurLesen()) {
     <div class="factions" style="margin-top:1.5rem">
       @if (angezeigt()) {
         @if (activeTab() === 'mass' || massnahmenGeaendert()) {
@@ -248,5 +257,6 @@
         <ng-container [ngTemplateOutlet]="speicherAnzeige"/>
       }
     </div>
+    }
   </div>
 }

@@ -7,7 +7,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { CaseService } from '../../services/case.service';
+import { CaseService, fehlerText } from '../../services/case.service';
 import { Attachment, DocType } from '../../models/document.model';
 
 const ALLOWED_EXTENSIONS = ['.pdf', '.doc', '.docx'];
@@ -21,6 +21,8 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB, muss zum Backend-Limit passen
 export class Attachments {
   readonly caseId = input.required<number>();
   readonly docType = input.required<DocType>();
+  /** Abgeschlossener Fall: nur anzeigen und herunterladen (#36) */
+  readonly nurLesen = input(false);
 
   private readonly svc = inject(CaseService);
   private readonly fileInput = viewChild<ElementRef<HTMLInputElement>>('fileInput');
@@ -75,7 +77,7 @@ export class Attachments {
     this.svc
       .uploadAttachment(this.caseId(), this.docType(), file)
       .then((created) => this.items.update((list) => [created, ...list]))
-      .catch(() => this.error.set('Hochladen fehlgeschlagen. Läuft der API-Server?'))
+      .catch((e) => this.error.set(fehlerText(e, 'Hochladen fehlgeschlagen. Läuft der API-Server?')))
       .finally(() => {
         this.uploading.set(false);
         input.value = '';
@@ -101,7 +103,7 @@ export class Attachments {
     this.svc
       .deleteAttachment(this.caseId(), item.id)
       .then(() => this.items.update((list) => list.filter((i) => i.id !== item.id)))
-      .catch(() => this.error.set('Löschen fehlgeschlagen.'));
+      .catch((e) => this.error.set(fehlerText(e, 'Löschen fehlgeschlagen.')));
   }
 
   protected formatSize(bytes: number): string {

@@ -199,8 +199,9 @@ Ein Klick auf einen Eintrag unter „Vor BEM-Beginn" oder „Dokumentation"
 ## 6. Das Profil einer/eines BEM-Berechtigten bearbeiten
 
 Stammdaten wie Name, Unternehmen, Funktion, E-Mail-Adresse und die
-gewünschten Interessenvertretungen lassen sich jederzeit nachträglich
-ändern:
+gewünschten Interessenvertretungen sowie den **BEM-Status** und das Datum
+der BEM-Berechtigung können Sie nachträglich ändern, solange der Fall
+nicht abgeschlossen ist:
 
 1. Öffnen Sie die Fallakte der betreffenden Person (siehe Kapitel 5).
 2. Klicken Sie oben rechts im Panel auf das **Stift-Symbol**
@@ -218,9 +219,18 @@ Die Änderungen erscheinen sofort in der Fallübersicht und in der
 Fallakte – ein Neuladen der Seite ist nicht nötig. Über **„Abbrechen"**
 oder das **✕** verwerfen Sie Ihre Eingaben.
 
-> **Hinweis:** Der BEM-Status (Aktiv/Offen/Ausstehend/Abgeschlossen) sowie
-> das Datum der BEM-Berechtigung lassen sich über dieses Fenster aktuell
-> **nicht** ändern.
+Ganz oben im Fenster, unter „BEM-Verfahren", stehen der **BEM-Status** und
+das Datum **„BEM-berechtigt seit"**:
+
+![BEM-Status im Fenster Profil bearbeiten](handbuch-fallmanager/bilder/17-status-bearbeiten.png)
+
+Zur Auswahl stehen Offen, Ausstehend, Aktiv und Abgeschlossen. Ändern Sie
+den Status, sobald sich der Stand des Verfahrens ändert – die Zahlen in der
+Fallübersicht passen sich sofort an.
+
+> **Wichtig:** Ein **abgeschlossener** Fall lässt sich danach nur noch
+> lesen (Kapitel 6.2). Wählen Sie „Abgeschlossen" erst, wenn alle
+> Unterlagen vollständig sind.
 
 ### 6.1 Einen Fall löschen
 
@@ -246,6 +256,28 @@ sich.
 > **Hinweis:** Ein abgeschlossenes BEM ist für sich kein Grund zum
 > Löschen. Löschen Sie einen Fall nur, wenn er versehentlich angelegt
 > wurde oder die Aufbewahrungsregeln Ihres Betriebs das vorsehen.
+
+### 6.2 Abgeschlossene Fälle
+
+Hat ein Fall den Status **„Abgeschlossen"**, ist er **nur noch lesbar**.
+In der Fallakte steht unter dem Status „Abgeschlossen – nur zum Lesen":
+
+![Abgeschlossener Fall in der Fallakte](handbuch-fallmanager/bilder/18-fall-abgeschlossen.png)
+
+- Formulare, KFZA-Auswertungen, Dokumente und Termine können Sie öffnen,
+  lesen und Dokumente herunterladen.
+- Ändern, Speichern, Hochladen und Löschen einzelner Einträge ist nicht
+  mehr möglich; die Knöpfe dafür sind ausgeblendet. Auch das Stift-Symbol
+  „Profil bearbeiten" fehlt.
+- Den ganzen Fall können Sie weiterhin löschen (Kapitel 6.1).
+
+**Versehentlich abgeschlossen?** Ganz unten in der Fallakte, rechts neben
+„Fall löschen …", steht klein **„Fall wieder öffnen …"**:
+
+![Fall wieder öffnen](handbuch-fallmanager/bilder/19-fall-wieder-oeffnen.png)
+
+Nach einer Sicherheitsabfrage erhält der Fall den Status **„Aktiv"** und
+lässt sich wieder bearbeiten.
 
 ---
 
@@ -576,7 +608,7 @@ wenden Sie sich an Ihre IT-Abteilung.
 | **BEM-Berechtigte/r** | Die Person, der aufgrund der gesetzlichen Voraussetzungen (i. d. R. mehr als sechs Wochen Arbeitsunfähigkeit innerhalb von zwölf Monaten) ein BEM angeboten wird. |
 | **KFZA** | Kurzfragebogen zur Arbeitsanalyse – ein strukturiertes Instrument zur Erfassung von Arbeitsinhalten, Stressoren und Ressourcen. |
 | **Interessenvertretung** | Sammelbegriff für Betriebsrat/Personalrat, Gleichstellungsbeauftragte und Schwerbehindertenvertretung, die auf Wunsch der/des Beschäftigten am BEM beteiligt werden können. |
-| **BEM-Status** | Der Bearbeitungsstand eines Falls: *Offen*, *Aktiv*, *Ausstehend* oder *Abgeschlossen*. |
+| **BEM-Status** | Der Bearbeitungsstand eines Falls: *Offen*, *Aktiv*, *Ausstehend* oder *Abgeschlossen*. Abgeschlossene Fälle sind nur lesbar (Kapitel 6.2). |
 | **Fallakte** | Die vollständige, digitale Akte einer/eines BEM-Berechtigten mit allen Formularen, Dokumenten und Terminen. |
 | **Dropdown-Menü / Auswahlfeld** | Ein Eingabefeld, das sich beim Anklicken zu einer Liste auswählbarer Werte öffnet (z. B. die Unternehmens- oder Branchenauswahl). |
 

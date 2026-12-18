@@ -5,6 +5,12 @@
 
 @let p = svc.formCase();
 
+@if (nurLesen()) {
+  <div class="nurlesen-banner" role="note"><strong>Abgeschlossen – nur zum Lesen.</strong> Der BEM-Fall ist abgeschlossen; Eingaben lassen sich nicht mehr ändern.</div>
+}
+
+<!-- Abgeschlossener Fall: alle Eingaben gesperrt, Speichern ausgeblendet (#36). Der KFZA regelt das selbst. -->
+<fieldset class="fv-felder" [disabled]="nurLesen() && svc.formType() !== 'kfza'" [class.nurlesen]="nurLesen()">
 @switch (svc.formType()) {
 
   @case ('anschreiben') {
@@ -105,8 +111,9 @@
     </div>
   }
 }
+</fieldset>
 
 @if (showAttachments() && p.id !== 0) {
   <div class="fsec">Dokumente</div>
-  <app-attachments [caseId]="p.id" [docType]="svc.formType()!"/>
+  <app-attachments [caseId]="p.id" [docType]="svc.formType()!" [nurLesen]="nurLesen()"/>
 }
