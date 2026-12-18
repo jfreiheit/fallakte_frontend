@@ -12,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { CaseService } from '../../services/case.service';
+import { CaseService, fehlerText, istAbgeschlossen, NUR_LESEN_MELDUNG } from '../../services/case.service';
 import { BemCase } from '../../models/case.model';
 import { API_BASE, KfzaAssessment, KfzaMassnahme, KfzaPayload } from '../../services/api.service';
 import { AuthService } from '../../services/auth.service';
@@ -38,6 +38,9 @@ interface CustomBel {
 })
 export class KfzaForm implements OnDestroy {
   readonly case = input.required<BemCase>();
+
+  /** Abgeschlossener Fall: nur gespeicherte Auswertungen lesen, kein Entwurf, keine Maßnahmen (#36) */
+  protected readonly nurLesen = computed(() => istAbgeschlossen(this.case()));
   private readonly svc = inject(CaseService);
   private readonly auth = inject(AuthService);
 
@@ -105,7 +108,7 @@ export class KfzaForm implements OnDestroy {
     // Automatisches Speichern des Entwurfs: kurz nach jeder Änderung am Bogen (nicht beim Lesen einer Auswertung)
     effect(() => {
       const stand = JSON.stringify(this.entwurfDaten());
-      const bearbeiten = this.geladen() && !this.angezeigt() && this.case().id !== 0;
+      const bearbeiten = this.geladen() && !this.angezeigt() && this.case().id !== 0 && !this.nurLesen();
       untracked(() => {
         if (bearbeiten && stand !== this.zuletztGesendet) this.planen(KfzaForm.SPEICHERN_NACH_MS);
       });
@@ -231,7 +234,10 @@ export class KfzaForm implements OnDestroy {
       // Fall inzwischen gewechselt: Antwort verwerfen
       if (this.case().id !== caseId) return;
       this.auswertungen.set(liste);
-      if (entwurf) {
+      if (this.nurLesen()) {
+        // Abgeschlossen: neueste Auswertung zeigen; ein liegengebliebener Entwurf wird nicht geöffnet
+        if (liste.length > 0) this.anzeigen(liste[0]);
+      } else if (entwurf) {
         this.entwurfFortsetzen(entwurf);
       } else if (liste.length > 0 && !this.submitted() && this.answeredCount() === 0) {
         // Neueste anzeigen, solange noch nichts eingegeben wurde
@@ -430,8 +436,9 @@ export class KfzaForm implements OnDestroy {
       this.angezeigt.set(aktualisiert);
       this.auswertungen.update((l) => l.map((x) => (x.id === a.id ? aktualisiert : x)));
       this.massnahmenStatus.set('gespeichert');
-    } catch {
+    } catch (e) {
       this.massnahmenStatus.set('fehler');
+      if ((e as { status?: number } | null)?.status === 409) alert(NUR_LESEN_MELDUNG);
     }
   }
 
@@ -461,8 +468,8 @@ export class KfzaForm implements OnDestroy {
       this.geladen.set(false);
       alert('Ergebnisse gespeichert.');
       this.svc.showList();
-    } catch {
-      alert('Speichern fehlgeschlagen. Läuft der API-Server?');
+    } catch (e) {
+      alert(fehlerText(e, 'Speichern fehlgeschlagen. Läuft der API-Server?'));
       // Entwurf weiter automatisch sichern
       this.planen(KfzaForm.SPEICHERN_NACH_MS);
     }

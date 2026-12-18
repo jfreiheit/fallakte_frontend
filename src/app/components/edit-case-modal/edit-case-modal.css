@@ -42,3 +42,5 @@
 .btn-gefahr{background:#a3242f;}
 .btn-gefahr:hover{background:#7f1b24;}
 .btn-gefahr[disabled]{opacity:.6;cursor:default;}
+
+.status-hinweis{margin:-.3rem 0 .4rem;font-size:.78rem;color:var(--plum);}

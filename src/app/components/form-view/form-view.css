@@ -42,3 +42,10 @@
   .factions{flex-direction:column;}
   .btn-s,.btn-y{text-align:center;}
 }
+
+/* Abgeschlossener Fall (#36) */
+.fv-felder{border:0;margin:0;padding:0;min-width:0;}
+.fv-felder.nurlesen > .factions{display:none;}
+.fv-felder[disabled] .popt{cursor:default;}
+.nurlesen-banner{background:var(--cream);border-left:4px solid rgba(0,0,0,.35);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:.7rem 1rem;font-size:.82rem;margin:0 0 1.2rem;}
+.nurlesen-banner strong{margin-right:.3rem;}

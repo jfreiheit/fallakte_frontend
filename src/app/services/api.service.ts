@@ -38,6 +38,8 @@ export interface NewCaseInput {
   email?: string;
   berechtigtSeit?: string;
   interessenvertretung?: string[];
+  /** Nur beim Ändern; ein abgeschlossener Fall nimmt nur noch den Status an (#36) */
+  status?: BemStatus;
 }
 
 /** Ein zu einem Fall gespeichertes Formulardokument */

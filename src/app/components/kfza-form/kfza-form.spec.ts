@@ -463,3 +463,71 @@ describe('KfzaForm – Entwurf und Maßnahmen (#31)', () => {
     expect(svc.saveKfzaEntwurf).toHaveBeenCalledWith(7, expect.objectContaining({ answers: { F3: 1 } }));
   });
 });
+
+describe('KfzaForm – abgeschlossener Fall (#36)', () => {
+  const ALLE_IDS = KFZA_GROUPS.flatMap((g) => g.subs.flatMap((s) => s.questions.map((q) => q.id)));
+  const ABGESCHLOSSEN: BemCase = { ...FALL, s: 'abgeschlossen' };
+  const GESPEICHERT: KfzaAssessment = {
+    id: 12, caseId: 7, sektor: '', answers: Object.fromEntries(ALLE_IDS.map((id) => [id, 5])), criticalCount: 9,
+    totalQuestions: ALLE_IDS.length, customBelastungen: [],
+    massnahmen: Object.fromEntries(ALLE_IDS.map((id) => [id, { vereinbart: true, titel: 'Gespräch' }])),
+    createdAt: '2026-12-01T10:00:00Z', updatedAt: '2026-12-01T10:00:00Z',
+  };
+  const ENTWURF: KfzaAssessment = { ...GESPEICHERT, id: 40, answers: { F1: 2 }, massnahmen: {} };
+
+  let fixture: ComponentFixture<KfzaForm>;
+  let el: HTMLElement;
+  let svc: ReturnType<typeof entwurfMocks> & Record<string, ReturnType<typeof vi.fn>>;
+
+  async function starten(liste: KfzaAssessment[]) {
+    svc = {
+      saveKfza: vi.fn(), showList: vi.fn(), loadKfza: vi.fn().mockResolvedValue(liste), ...entwurfMocks(),
+    };
+    svc.loadKfzaEntwurf.mockResolvedValue(ENTWURF);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await TestBed.configureTestingModule({
+      imports: [KfzaForm],
+      providers: [{ provide: CaseService, useValue: svc }],
+    }).compileComponents();
+    fixture = TestBed.createComponent(KfzaForm);
+    fixture.componentRef.setInput('case', ABGESCHLOSSEN);
+    await fixture.whenStable();
+    await vi.advanceTimersByTimeAsync(0);
+    await fixture.whenStable();
+    el = fixture.nativeElement as HTMLElement;
+  }
+
+  afterEach(() => vi.useRealTimers());
+
+  const text = () => el.textContent!.replace(/\s+/g, ' ');
+  const knopf = (t: string) =>
+    Array.from(el.querySelectorAll<HTMLButtonElement>('button')).find((b) => b.textContent!.trim() === t);
+
+  it('zeigt die neueste Auswertung nur zum Lesen; der Entwurf wird nicht geöffnet und nichts gespeichert', async () => {
+    await starten([GESPEICHERT]);
+    expect(text()).toContain('nur zum Lesen');
+    expect(text()).not.toContain('wird fortgesetzt');
+    for (const t of ['Als Vorlage übernehmen', 'Neu ausfüllen', 'Maßnahmen speichern', 'Ergebnisse speichern']) {
+      expect(knopf(t)).toBeUndefined();
+    }
+    knopf('Gesprächsimpulse & Maßnahmen')!.click();
+    await fixture.whenStable();
+    const titel = el.querySelector<HTMLInputElement>('.kfza-massnahme-titel')!;
+    expect(titel.value).toBe('Gespräch');
+    expect(titel.disabled).toBe(true);
+    expect(Array.from(el.querySelectorAll<HTMLInputElement>('input[type=radio]')).every((r) => r.disabled)).toBe(true);
+    expect(text()).not.toContain('später nachtragen');
+
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(svc.saveKfzaEntwurf).not.toHaveBeenCalled();
+    expect(svc.saveKfzaMassnahmen).not.toHaveBeenCalled();
+  });
+
+  it('ohne gespeicherte Auswertung: Hinweis statt Fragebogen', async () => {
+    await starten([]);
+    expect(el.querySelector('.kfza-keine-auswertung')!.textContent).toContain('keine KFZA-Auswertung');
+    expect(el.querySelectorAll('.kfza-q-row').length).toBe(0);
+    await vi.advanceTimersByTimeAsync(20000);
+    expect(svc.saveKfzaEntwurf).not.toHaveBeenCalled();
+  });
+});
