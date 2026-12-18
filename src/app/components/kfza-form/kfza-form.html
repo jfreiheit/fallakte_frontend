@@ -68,18 +68,18 @@
     <div class="kfza-section-title">Sonstiges</div>
     <div class="hint" style="font-size:.8rem"><strong>Weitere Belastungen</strong>Weitere Belastungen beschreiben und bewerten.</div>
     <div>
-      @for (bel of customBels(); track $index) {
+      @for (bel of customBels(); track $index; let zeile = $index) {
         <div class="custom-bel">
-          <input type="text" placeholder="Beschreibung der psychischen Belastung" style="flex:1" [value]="bel.desc" (input)="setCustomDesc($index, $any($event.target).value)"/>
+          <input type="text" placeholder="Beschreibung der psychischen Belastung" style="flex:1" [value]="bel.desc" (input)="setCustomDesc(zeile, $any($event.target).value)"/>
           <div class="kfza-scale-row">
             @for (v of scale; track v) {
-              <button class="kfza-btn" [attr.data-v]="v" [class.sel]="bel.value === v" (click)="setCustomValue($index, v)">{{ v }}</button>
+              <button class="kfza-btn" [attr.data-v]="v" [class.sel]="bel.value === v" (click)="setCustomValue(zeile, v)">{{ v }}</button>
             }
           </div>
           @let chb = customHb(bel.value);
           <span class="kfza-handlung" [class]="chb.cls">{{ chb.text }}</span>
-          @if ($index > 0) {
-            <button class="btn-remove" (click)="removeCustomBel($index)">✕</button>
+          @if (zeile > 0) {
+            <button class="btn-remove" (click)="removeCustomBel(zeile)">✕</button>
           }
         </div>
       }
