@@ -32,14 +32,12 @@
   <table>
     <thead>
       <tr>
-        <th style="width:36px"><input type="checkbox" style="accent-color:var(--plum)"/></th>
         <th>Name</th><th>Unternehmen</th><th>BEM-Status</th><th>Berechtigung seit</th><th>Letzte Aktivität</th>
       </tr>
     </thead>
     <tbody>
       @for (p of svc.filteredCases(); track p.id) {
         <tr (click)="svc.selectCase(p.id)" [class.sel]="p.id === svc.selectedId()">
-          <td><input type="checkbox" style="accent-color:var(--plum)" (click)="$event.stopPropagation()"/></td>
           <td>
             <span style="font-weight:500">{{ p.v }} {{ p.n }}</span><br/>
             <span style="font-size:.72rem;color:rgba(0,0,0,.4)">{{ p.ab }}</span>

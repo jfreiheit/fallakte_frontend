@@ -124,8 +124,8 @@ diesen Filter wieder auf.
 > Ihrer Fälle diesen Status aktuell haben; der gewählte Status ist farbig
 > hinterlegt. Diese Zahlen und die Kacheln über der Liste zählen immer
 > **alle** Ihre Fälle – unabhängig von Suche und Filtern – und passen sich
-> sofort an, wenn Sie einen Fall anlegen, seinen Status ändern oder ihn
-> löschen.
+> sofort an, wenn ein Fall hinzukommt, seinen Status wechselt oder
+> gelöscht wird.
 
 ---
 
@@ -168,8 +168,7 @@ das Fenster, ohne einen Fall anzulegen.
 
 ## 5. Eine Fallakte öffnen: Aufbau der rechten Spalte
 
-Klicken Sie in der Fallübersicht auf eine Zeile (nicht auf die
-Checkbox), um die **Fallakte** der jeweiligen Person als Panel am rechten
+Klicken Sie in der Fallübersicht auf eine Zeile, um die **Fallakte** der jeweiligen Person als Panel am rechten
 Bildschirmrand zu öffnen:
 
 ![Vollständige Fallakte mit allen drei Bereichen](handbuch-fallmanager/bilder/06-fallakte-gesamt.png)
@@ -222,6 +221,31 @@ oder das **✕** verwerfen Sie Ihre Eingaben.
 > **Hinweis:** Der BEM-Status (Aktiv/Offen/Ausstehend/Abgeschlossen) sowie
 > das Datum der BEM-Berechtigung lassen sich über dieses Fenster aktuell
 > **nicht** ändern.
+
+### 6.1 Einen Fall löschen
+
+Wurde ein Fall versehentlich oder doppelt angelegt, können Sie ihn
+löschen. **Das lässt sich nicht rückgängig machen.**
+
+1. Öffnen Sie die Fallakte der betreffenden Person (siehe Kapitel 5).
+2. Scrollen Sie in der Fallakte ganz nach unten und klicken Sie auf
+   **„Fall löschen …"**.
+3. Ein Fenster nennt den Namen und zählt auf, was mit gelöscht wird:
+   alle Formulare, alle KFZA-Auswertungen und ein angefangener
+   KFZA-Entwurf, alle hochgeladenen Dokumente und alle Termine.
+
+   ![Sicherheitsabfrage beim Löschen eines Falls](handbuch-fallmanager/bilder/16-fall-loeschen.png)
+
+4. Prüfen Sie den Namen. Klicken Sie dann auf **„Endgültig löschen"** –
+   oder auf **„Abbrechen"**, wenn Sie den Fall behalten möchten.
+
+Der Fall verschwindet sofort aus der Fallübersicht, die Zahlen in den
+Kacheln und im Status-Filter passen sich an, und die Fallakte schließt
+sich.
+
+> **Hinweis:** Ein abgeschlossenes BEM ist für sich kein Grund zum
+> Löschen. Löschen Sie einen Fall nur, wenn er versehentlich angelegt
+> wurde oder die Aufbewahrungsregeln Ihres Betriebs das vorsehen.
 
 ---
 
@@ -528,6 +552,9 @@ das Stift-Symbol und korrigieren Sie das Datum (Kapitel 9.2).
 Beides lässt sich über das Papierkorb-Symbol wieder löschen (Kapitel 8
 bzw. 9.3), jeweils mit einer Sicherheitsabfrage, damit nichts versehentlich
 gelöscht wird.
+
+**Ich habe einen Fall versehentlich oder doppelt angelegt.**
+Löschen Sie ihn in der Fallakte über „Fall löschen …" (Kapitel 6.1).
 
 **Ich habe mein Passwort vergessen.**
 Fallmanager können ihr Passwort in dieser Anwendung nicht selbst
