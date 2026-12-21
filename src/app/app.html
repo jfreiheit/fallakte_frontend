@@ -1,6 +1,9 @@
 @if (!auth.isAuthenticated()) {
   <!-- Kein Login → Login-Seite -->
   <app-login/>
+} @else if (auth.mustChangePassword()) {
+  <!-- Startpasswort: erst eigenes Passwort vergeben (ADR 0009) -->
+  <app-change-password [pflicht]="true"/>
 } @else if (auth.isAdmin()) {
   <!-- Admin: nur Benutzerverwaltung, keine Fallakten -->
   <app-topbar/>
@@ -53,4 +56,8 @@
   <app-new-case-modal/>
   <app-edit-case-modal/>
   <app-delete-case-modal/>
+}
+
+@if (auth.passwordDialogOpen() && auth.isAuthenticated() && !auth.mustChangePassword()) {
+  <app-change-password/>
 }
