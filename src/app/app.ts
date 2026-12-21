@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { AuthService } from './services/auth.service';
 import { CaseService } from './services/case.service';
 import { Login } from './components/login/login';
@@ -33,6 +33,7 @@ import { ChangePassword } from './components/change-password/change-password';
     ChangePassword,
   ],
   templateUrl: './app.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './app.css',
 })
 export class App {

@@ -10,6 +10,7 @@ import {
   signal,
   untracked,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { CaseService, fehlerText, istAbgeschlossen, NUR_LESEN_MELDUNG } from '../../services/case.service';
@@ -34,6 +35,7 @@ interface CustomBel {
   imports: [NgTemplateOutlet],
   host: { '(window:pagehide)': 'beimVerlassen()' },
   templateUrl: './kfza-form.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './kfza-form.css',
 })
 export class KfzaForm implements OnDestroy {

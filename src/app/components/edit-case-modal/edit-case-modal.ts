@@ -1,10 +1,11 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService, fehlerText } from '../../services/case.service';
 import { BemStatus, INTERESSENVERTRETUNG_OPTIONS, STATUS_LABELS } from '../../models/case.model';
 
 @Component({
   selector: 'app-edit-case-modal',
   templateUrl: './edit-case-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './edit-case-modal.css',
 })
 export class EditCaseModal {

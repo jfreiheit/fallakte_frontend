@@ -6,6 +6,7 @@ import {
   input,
   signal,
   viewChild,
+  ChangeDetectionStrategy
 } from '@angular/core';
 import { CaseService, fehlerText } from '../../services/case.service';
 import { Attachment, DocType } from '../../models/document.model';
@@ -16,6 +17,7 @@ const MAX_FILE_SIZE = 20 * 1024 * 1024; // 20 MB, muss zum Backend-Limit passen
 @Component({
   selector: 'app-attachments',
   templateUrl: './attachments.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './attachments.css',
 })
 export class Attachments {

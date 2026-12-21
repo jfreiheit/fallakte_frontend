@@ -1,10 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService } from '../../services/case.service';
 import { INTERESSENVERTRETUNG_OPTIONS } from '../../models/case.model';
 
 @Component({
   selector: 'app-new-case-modal',
   templateUrl: './new-case-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './new-case-modal.css',
 })
 export class NewCaseModal {

@@ -22,6 +22,10 @@ Angular-Frontend der BEM-Fallakte. Backend: `../fallakte_backend` bzw. https://g
 
 - **Zoneless Angular (kein zone.js):** Änderungen an normalen (Nicht-Signal-)Feldern in asynchronem Code lösen keine
   Change Detection aus → Signals verwenden oder `ChangeDetectorRef.markForCheck()` aufrufen.
+- **Angular 22 (seit #5):** Standard-Change-Detection ist jetzt OnPush. `ng update` hat allen Komponenten
+  `changeDetection: ChangeDetectionStrategy.Eager` gegeben (bisheriges Verhalten). Neue Komponenten ebenfalls `Eager`
+  setzen oder bewusst OnPush mit Signals schreiben. Change Detection läuft per Timer: Tests mit `vi.useFakeTimers` müssen
+  die Uhr vorspulen, sonst wartet `whenStable()` ewig (siehe `stabilMitFalscherUhr` in `kfza-form.spec.ts`).
 - `BemCase` nutzt Kurzschlüssel (`v`, `n`, `s`, `d`, `la`, `ab`); das Mapping Backend ↔ Frontend steckt in `services/api.service.ts`.
 - API-Basis ist relativ (`/api`): lokal per `proxy.conf.json` an `localhost:3000`, in Produktion per Apache-Reverse-Proxy.
 - Das Handbuch existiert derzeit doppelt (`docs/handbuch-fallmanager.md` und `public/handbuch/index.html`); US-08 führt beides auf eine Quelle zusammen.

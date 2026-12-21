@@ -1,4 +1,4 @@
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../services/auth.service';
 
@@ -15,6 +15,7 @@ export const MIN_PASSWORT = 12;
   selector: 'app-change-password',
   imports: [FormsModule],
   templateUrl: './change-password.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './change-password.css',
 })
 export class ChangePassword {

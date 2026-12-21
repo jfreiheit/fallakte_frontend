@@ -20,6 +20,17 @@ const FALL: BemCase = {
   interessenvertretung: [],
 };
 
+/**
+ * Angular 22 plant die Change Detection per Timer. Mit gefälschten Timern würde whenStable() ewig warten:
+ * deshalb in 1-ms-Schritten vorspulen, bis Angular stabil meldet (höchstens 50 ms – weit unter den 1,5 s Wartezeit).
+ */
+async function stabilMitFalscherUhr(f: ComponentFixture<unknown>) {
+  let fertig = false;
+  const stabilGemeldet = f.whenStable().then(() => (fertig = true));
+  for (let i = 0; i < 50 && !fertig; i++) await vi.advanceTimersByTimeAsync(1);
+  await stabilGemeldet;
+}
+
 describe('KfzaForm – Weitere Belastungen (#25)', () => {
   let fixture: ComponentFixture<KfzaForm>;
   let el: HTMLElement;
@@ -297,14 +308,10 @@ describe('KfzaForm – Entwurf und Maßnahmen (#31)', () => {
 
   afterEach(() => vi.useRealTimers());
 
-  async function stabil() {
-    await fixture.whenStable();
-    await vi.advanceTimersByTimeAsync(0);
-    await fixture.whenStable();
-  }
+  const stabil = () => stabilMitFalscherUhr(fixture);
   async function warten(ms: number) {
     await vi.advanceTimersByTimeAsync(ms);
-    await fixture.whenStable();
+    await stabil();
   }
   async function klick(b: HTMLElement) {
     b.click();
@@ -491,9 +498,7 @@ describe('KfzaForm – abgeschlossener Fall (#36)', () => {
     }).compileComponents();
     fixture = TestBed.createComponent(KfzaForm);
     fixture.componentRef.setInput('case', ABGESCHLOSSEN);
-    await fixture.whenStable();
-    await vi.advanceTimersByTimeAsync(0);
-    await fixture.whenStable();
+    await stabilMitFalscherUhr(fixture);
     el = fixture.nativeElement as HTMLElement;
   }
 
@@ -511,7 +516,7 @@ describe('KfzaForm – abgeschlossener Fall (#36)', () => {
       expect(knopf(t)).toBeUndefined();
     }
     knopf('Gesprächsimpulse & Maßnahmen')!.click();
-    await fixture.whenStable();
+    await stabilMitFalscherUhr(fixture);
     const titel = el.querySelector<HTMLInputElement>('.kfza-massnahme-titel')!;
     expect(titel.value).toBe('Gespräch');
     expect(titel.disabled).toBe(true);

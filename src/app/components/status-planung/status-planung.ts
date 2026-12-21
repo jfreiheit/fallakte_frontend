@@ -1,4 +1,4 @@
-import { Component, effect, inject, input, signal } from '@angular/core';
+import { Component, effect, inject, input, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService, fehlerText } from '../../services/case.service';
 import { DocType } from '../../models/document.model';
 import { TERMIN_STATUS_LABELS, TERMIN_STEPS, Termin, TerminStatus } from '../../models/termin.model';
@@ -16,6 +16,7 @@ interface Draft {
 @Component({
   selector: 'app-status-planung',
   templateUrl: './status-planung.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './status-planung.css',
 })
 export class StatusPlanung {

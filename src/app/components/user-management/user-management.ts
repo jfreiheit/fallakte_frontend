@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SlicePipe } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
@@ -9,6 +9,7 @@ import { API_BASE } from '../../services/api.service';
   selector: 'app-user-management',
   imports: [FormsModule, SlicePipe],
   templateUrl: './user-management.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './user-management.css',
 })
 export class UserManagement implements OnInit {

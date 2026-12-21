@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 22   # wie in Produktion (gaw: Node 22.22)
+          node-version: 26   # aktuelles LTS; Angular 22 braucht ≥ 22.22.3 / 24.15 / 26. Auf gaw läuft kein Node (nur statische Dateien).
           cache: npm
       - run: npm ci
       - name: Unit-Tests
