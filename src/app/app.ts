@@ -13,6 +13,7 @@ import { NewCaseModal } from './components/new-case-modal/new-case-modal';
 import { EditCaseModal } from './components/edit-case-modal/edit-case-modal';
 import { DeleteCaseModal } from './components/delete-case-modal/delete-case-modal';
 import { UserManagement } from './components/user-management/user-management';
+import { ChangePassword } from './components/change-password/change-password';
 
 @Component({
   selector: 'app-root',
@@ -29,6 +30,7 @@ import { UserManagement } from './components/user-management/user-management';
     EditCaseModal,
     DeleteCaseModal,
     UserManagement,
+    ChangePassword,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',

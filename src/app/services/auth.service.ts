@@ -36,27 +36,44 @@ export class AuthService {
   });
 
   readonly isAuthenticated = computed(() => this.currentUser() !== null);
-  readonly isAdmin = computed(() => this.currentUser()?.role === 'admin');
-  readonly isFallmanager = computed(() => this.currentUser()?.role === 'fallmanager');
+  /** Startpasswort: Das Backend sperrt alles außer dem Passwortwechsel (ADR 0009). */
+  readonly mustChangePassword = computed(() => this.currentUser()?.mustChangePassword === true);
+  // Rollen gelten erst nach dem Passwortwechsel – sonst würden Fälle geladen, die das Backend mit 403 verweigert.
+  readonly isAdmin = computed(() => this.currentUser()?.role === 'admin' && !this.mustChangePassword());
+  readonly isFallmanager = computed(() => this.currentUser()?.role === 'fallmanager' && !this.mustChangePassword());
+
+  /** Freiwilliger Dialog „Passwort ändern“ aus dem Benutzermenü */
+  readonly passwordDialogOpen = signal(false);
 
   /** Anmelden: holt Token vom Backend und speichert ihn */
   login(username: string, password: string): Promise<void> {
+    return this.tokenHolen(`${API_BASE}/auth/login`, { username, password });
+  }
+
+  /**
+   * Eigenes Passwort ändern. Das Backend liefert ein neues Token (ohne Startpasswort-Sperre).
+   * Fehler: `err.error.error` enthält eine verständliche Meldung (z. B. „mindestens 12 Zeichen“).
+   */
+  changePassword(currentPassword: string, newPassword: string): Promise<void> {
+    return this.tokenHolen(`${API_BASE}/auth/change-password`, { currentPassword, newPassword });
+  }
+
+  private tokenHolen(url: string, body: object): Promise<void> {
     return new Promise((resolve, reject) => {
-      this.http
-        .post<{ token: string }>(`${API_BASE}/auth/login`, { username, password })
-        .subscribe({
-          next: ({ token }) => {
-            localStorage.setItem(TOKEN_KEY, token);
-            this._token.set(token);
-            resolve();
-          },
-          error: (err) => reject(err),
-        });
+      this.http.post<{ token: string }>(url, body).subscribe({
+        next: ({ token }) => {
+          localStorage.setItem(TOKEN_KEY, token);
+          this._token.set(token);
+          resolve();
+        },
+        error: (err) => reject(err),
+      });
     });
   }
 
   /** Abmelden: Token löschen */
   logout(): void {
+    this.passwordDialogOpen.set(false);
     localStorage.removeItem(TOKEN_KEY);
     this._token.set(null);
   }

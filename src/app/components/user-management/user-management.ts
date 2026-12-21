@@ -28,6 +28,12 @@ export class UserManagement implements OnInit {
   // Lösch-Bestätigung
   protected deletingId = signal<number | null>(null);
 
+  // Neues Startpasswort vergeben (Passwort vergessen, AK4 in Story #38)
+  protected resetId = signal<number | null>(null);
+  protected resetPassword = '';
+  protected resetLoading = signal(false);
+  protected resetError = signal('');
+
   ngOnInit(): void {
     this.loadUsers();
   }
@@ -73,7 +79,42 @@ export class UserManagement implements OnInit {
       });
   }
 
+  protected startReset(id: number): void {
+    this.deletingId.set(null);
+    this.resetPassword = '';
+    this.resetError.set('');
+    this.resetId.set(id);
+  }
+
+  protected cancelReset(): void {
+    this.resetId.set(null);
+  }
+
+  protected saveReset(id: number): void {
+    if (!this.resetPassword) return;
+    const user = this.users().find((u) => u.id === id);
+    this.resetLoading.set(true);
+    this.resetError.set('');
+    this.success.set('');
+    this.http.post(`${API_BASE}/users/${id}/password`, { password: this.resetPassword }).subscribe({
+      next: () => {
+        this.users.update((list) => list.map((u) => (u.id === id ? { ...u, mustChangePassword: true } : u)));
+        this.resetId.set(null);
+        this.resetPassword = '';
+        this.resetLoading.set(false);
+        this.success.set(
+          `Neues Startpasswort für „${user?.username}" gespeichert. Beim nächsten Login muss ein eigenes Passwort vergeben werden.`,
+        );
+      },
+      error: (err) => {
+        this.resetError.set(err?.error?.error ?? 'Das Passwort konnte nicht zurückgesetzt werden.');
+        this.resetLoading.set(false);
+      },
+    });
+  }
+
   protected confirmDelete(id: number): void {
+    this.resetId.set(null);
     this.deletingId.set(id);
   }
 

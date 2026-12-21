@@ -116,3 +116,15 @@
   .um-fg { grid-template-columns: 1fr; }
   .btn-create { align-self: stretch; justify-content: center; }
 }
+
+/* Startpasswort (Story jfreiheit/fallakte_backend#38) */
+.um-badge { font-size: .65rem; font-weight: 700; padding: .12rem .5rem; border-radius: 100px; background: rgba(200,140,0,.14); color: #7a5600; white-space: nowrap; }
+td:last-child { white-space: nowrap; }
+.um-actions { display: flex; gap: .35rem; justify-content: flex-end; }
+.um-reset { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .78rem; }
+.um-reset input { font-family: var(--font); font-size: .8rem; padding: .35rem .55rem; border: 1.5px solid rgba(0,0,0,.12); border-radius: var(--r-sm); width: 11rem; }
+.um-reset input:focus { outline: none; border-color: var(--plum); }
+.btn-reset-save { font-size: .75rem; font-weight: 700; padding: .3rem .7rem; border-radius: var(--r-sm); border: none; background: var(--plum); color: #fff; cursor: pointer; }
+.btn-reset-save:disabled { opacity: .6; cursor: not-allowed; }
+.um-reset-err { flex-basis: 100%; color: var(--plum); }
+.um-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
