@@ -14,16 +14,17 @@ Anmeldeseite und den Menüpunkt „Hilfe“ erreichbar.
 
 | Bereich | Technologie |
 |---------|-------------|
-| Framework | Angular 21 (Standalone-Komponenten, Signals, **ohne zone.js**) |
-| Sprache | TypeScript |
+| Framework | Angular 22 (Standalone-Komponenten, Signals, **ohne zone.js**) |
+| Sprache | TypeScript 6.0 |
 | Styling | reines CSS je Komponente, globale Design-Tokens in `src/styles.css` |
-| Tests | Vitest (`ng test`) |
+| Tests | Vitest 5 mit jsdom (`ng test`) |
 
-Ein Update auf Angular 22 ist geplant ([US-05](https://github.com/jfreiheit/fallakte_frontend/issues/4)).
+Seit Dezember 2026 auf Angular 22 ([US-05](https://github.com/jfreiheit/fallakte_frontend/issues/4)). TypeScript 7 unterstützt
+Angular 22 noch nicht (verlangt `>=6.0 <6.1`).
 
 ## Lokal starten
 
-Voraussetzungen: Node.js 22+ und ein laufendes Backend auf `http://localhost:3000`
+Voraussetzungen: Node.js 26 (LTS; mindestens 22.22.3 oder 24.15) und ein laufendes Backend auf `http://localhost:3000`
 (siehe [fallakte_backend](https://github.com/jfreiheit/fallakte_backend#lokal-starten)).
 
 ```bash

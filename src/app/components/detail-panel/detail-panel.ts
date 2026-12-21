@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { CaseService, istAbgeschlossen } from '../../services/case.service';
 import { INTERESSENVERTRETUNG_LABELS, STATUS_CLASSES, STATUS_LABELS } from '../../models/case.model';
@@ -17,6 +17,7 @@ interface PanelDoc {
   selector: 'app-detail-panel',
   imports: [StatusPlanung],
   templateUrl: './detail-panel.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './detail-panel.css',
 })
 export class DetailPanel {

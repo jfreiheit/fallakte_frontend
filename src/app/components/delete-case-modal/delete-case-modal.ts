@@ -1,10 +1,11 @@
-import { Component, effect, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService } from '../../services/case.service';
 
 /** Sicherheitsabfrage vor dem endgültigen Löschen eines Falls (#26). */
 @Component({
   selector: 'app-delete-case-modal',
   templateUrl: './delete-case-modal.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: '../edit-case-modal/edit-case-modal.css',
 })
 export class DeleteCaseModal {

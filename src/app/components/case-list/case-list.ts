@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService } from '../../services/case.service';
 import { STATUS_CLASSES, STATUS_LABELS } from '../../models/case.model';
 
 @Component({
   selector: 'app-case-list',
   templateUrl: './case-list.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './case-list.css',
 })
 export class CaseList {

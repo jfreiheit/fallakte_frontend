@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, computed, effect, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CaseService, fehlerText, istAbgeschlossen } from '../../services/case.service';
 import { ATTACHMENT_DOC_TYPES, DocType } from '../../models/document.model';
@@ -9,6 +9,7 @@ import { Attachments } from '../attachments/attachments';
   selector: 'app-form-view',
   imports: [KfzaForm, Attachments, FormsModule],
   templateUrl: './form-view.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './form-view.css',
 })
 export class FormView {

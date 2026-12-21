@@ -64,10 +64,10 @@ tbody tr:last-child td{border-bottom:none;}
   }
   tbody tr.sel{box-shadow:inset 3px 0 0 var(--plum),0 1px 4px rgba(0,0,0,.06);}
   td{padding:0;border-bottom:none;font-size:.84rem;}
-  td:first-child{display:none;}   /* Checkbox */
-  td:nth-child(2){flex:1;min-width:0;}
-  td:nth-child(3){display:none;}  /* Unternehmen */
-  td:nth-child(4){flex-shrink:0;}
-  td:nth-child(5){display:none;}  /* Berechtigung seit */
-  td:nth-child(6){display:none;}  /* Letzte Aktivität */
+  /* Spalten: Name | Unternehmen | BEM-Status | Berechtigung seit | Letzte Aktivität */
+  td:nth-child(1){flex:1;min-width:0;}   /* Name und Funktion */
+  td:nth-child(2){display:none;}         /* Unternehmen */
+  td:nth-child(3){flex-shrink:0;}        /* BEM-Status */
+  td:nth-child(4){display:none;}         /* Berechtigung seit */
+  td:nth-child(5){display:none;}         /* Letzte Aktivität */
 }

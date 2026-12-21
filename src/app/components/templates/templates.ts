@@ -1,10 +1,11 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectionStrategy } from '@angular/core';
 import { CaseService } from '../../services/case.service';
 import { DocType } from '../../models/document.model';
 
 @Component({
   selector: 'app-templates',
   templateUrl: './templates.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './templates.css',
 })
 export class Templates {
